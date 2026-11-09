@@ -1,0 +1,2071 @@
+{
+  "base": "http://127.0.0.1:4404",
+  "capturedAt": "2026-11-01T07:43:13.416Z",
+  "shots": [
+    {
+      "name": "home",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/home-1440.png"
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/home-768.png"
+    },
+    {
+      "name": "home",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/home-375.png"
+    },
+    {
+      "name": "resource-detail",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/resource-detail-1440.png"
+    },
+    {
+      "name": "resource-detail",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/resource-detail-768.png"
+    },
+    {
+      "name": "resource-detail",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/resource-detail-375.png"
+    },
+    {
+      "name": "guides-index",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/guides-index-1440.png"
+    },
+    {
+      "name": "guides-index",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/guides-index-768.png"
+    },
+    {
+      "name": "guides-index",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/guides-index-375.png"
+    },
+    {
+      "name": "about",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/about-1440.png"
+    },
+    {
+      "name": "about",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/about-768.png"
+    },
+    {
+      "name": "about",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/about-375.png"
+    },
+    {
+      "name": "updates",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/updates-1440.png"
+    },
+    {
+      "name": "updates",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/updates-768.png"
+    },
+    {
+      "name": "updates",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/updates-375.png"
+    },
+    {
+      "name": "feedback",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/feedback-1440.png"
+    },
+    {
+      "name": "feedback",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/feedback-768.png"
+    },
+    {
+      "name": "feedback",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/feedback-375.png"
+    },
+    {
+      "name": "scenario",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/scenario-1440.png"
+    },
+    {
+      "name": "scenario",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/scenario-768.png"
+    },
+    {
+      "name": "scenario",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/scenario-375.png"
+    },
+    {
+      "name": "404",
+      "width": 1440,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/404-1440.png"
+    },
+    {
+      "name": "404",
+      "width": 768,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/404-768.png"
+    },
+    {
+      "name": "404",
+      "width": 375,
+      "file": "/media/sunhao/F/Project/sanjiang-resources-site/reports/ui-audit/r2/before/404-375.png"
+    }
+  ],
+  "metrics": {
+    "home@1440": {
+      "h1": "为学习，找到好工具。",
+      "h1Size": "37.44px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 1438,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 77,
+      "portalRules": 46,
+      "ledgerRules": 290,
+      "h2": [
+        {
+          "text": "资源目录",
+          "size": "16px"
+        }
+      ]
+    },
+    "home@768": {
+      "h1": "为学习，找到好工具。",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 1785,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 183,
+      "portalRules": 46,
+      "ledgerRules": 290,
+      "h2": [
+        {
+          "text": "资源目录",
+          "size": "16px"
+        }
+      ]
+    },
+    "home@375": {
+      "h1": "为学习，找到好工具。",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 2589,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 160,
+      "portalRules": 46,
+      "ledgerRules": 290,
+      "h2": [
+        {
+          "text": "资源目录",
+          "size": "16px"
+        }
+      ]
+    },
+    "resource-detail@1440": {
+      "h1": "Zotero 文献管理",
+      "h1Size": "44px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 2252,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 13,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "先看看是否适合你",
+          "size": "22px"
+        },
+        {
+          "text": "从这里开始",
+          "size": "22px"
+        },
+        {
+          "text": "我们核对了什么",
+          "size": "22px"
+        },
+        {
+          "text": "信息不对，告诉我们",
+          "size": "22px"
+        },
+        {
+          "text": "也可以看看",
+          "size": "22px"
+        }
+      ]
+    },
+    "resource-detail@768": {
+      "h1": "Zotero 文献管理",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 2748,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 13,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "先看看是否适合你",
+          "size": "22px"
+        },
+        {
+          "text": "从这里开始",
+          "size": "22px"
+        },
+        {
+          "text": "我们核对了什么",
+          "size": "22px"
+        },
+        {
+          "text": "信息不对，告诉我们",
+          "size": "22px"
+        },
+        {
+          "text": "也可以看看",
+          "size": "22px"
+        }
+      ]
+    },
+    "resource-detail@375": {
+      "h1": "Zotero 文献管理",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 3468,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 533,
+      "portalRules": 13,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "先看看是否适合你",
+          "size": "20px"
+        },
+        {
+          "text": "从这里开始",
+          "size": "20px"
+        },
+        {
+          "text": "我们核对了什么",
+          "size": "20px"
+        },
+        {
+          "text": "信息不对，告诉我们",
+          "size": "20px"
+        },
+        {
+          "text": "也可以看看",
+          "size": "20px"
+        }
+      ]
+    },
+    "guides-index@1440": {
+      "h1": "从任务出发的用法说明。",
+      "h1Size": "46px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 900,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "指南还在整理中",
+          "size": "22px"
+        }
+      ]
+    },
+    "guides-index@768": {
+      "h1": "从任务出发的用法说明。",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 907,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "指南还在整理中",
+          "size": "22px"
+        }
+      ]
+    },
+    "guides-index@375": {
+      "h1": "从任务出发的用法说明。",
+      "h1Size": "28px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 1242,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 200,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "指南还在整理中",
+          "size": "22px"
+        }
+      ]
+    },
+    "about@1440": {
+      "h1": "好资源，也要说清楚。",
+      "h1Size": "46px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 3454,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "收录什么，不收录什么",
+          "size": "22px"
+        },
+        {
+          "text": "如何理解核验状态",
+          "size": "22px"
+        },
+        {
+          "text": "你的反馈，如何到达维护者",
+          "size": "22px"
+        },
+        {
+          "text": "浏览与隐私",
+          "size": "22px"
+        },
+        {
+          "text": "赞助与广告",
+          "size": "22px"
+        },
+        {
+          "text": "图片、版权与下架",
+          "size": "22px"
+        }
+      ]
+    },
+    "about@768": {
+      "h1": "好资源，也要说清楚。",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 3711,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "收录什么，不收录什么",
+          "size": "22px"
+        },
+        {
+          "text": "如何理解核验状态",
+          "size": "22px"
+        },
+        {
+          "text": "你的反馈，如何到达维护者",
+          "size": "22px"
+        },
+        {
+          "text": "浏览与隐私",
+          "size": "22px"
+        },
+        {
+          "text": "赞助与广告",
+          "size": "22px"
+        },
+        {
+          "text": "图片、版权与下架",
+          "size": "22px"
+        }
+      ]
+    },
+    "about@375": {
+      "h1": "好资源，也要说清楚。",
+      "h1Size": "28px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 5225,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 200,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "收录什么，不收录什么",
+          "size": "22px"
+        },
+        {
+          "text": "如何理解核验状态",
+          "size": "22px"
+        },
+        {
+          "text": "你的反馈，如何到达维护者",
+          "size": "22px"
+        },
+        {
+          "text": "浏览与隐私",
+          "size": "22px"
+        },
+        {
+          "text": "赞助与广告",
+          "size": "22px"
+        },
+        {
+          "text": "图片、版权与下架",
+          "size": "22px"
+        }
+      ]
+    },
+    "updates@1440": {
+      "h1": "反馈处理记录。",
+      "h1Size": "46px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 900,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "11111111111111",
+          "size": "17px"
+        }
+      ]
+    },
+    "updates@768": {
+      "h1": "反馈处理记录。",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 900,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "11111111111111",
+          "size": "17px"
+        }
+      ]
+    },
+    "updates@375": {
+      "h1": "反馈处理记录。",
+      "h1Size": "28px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 1123,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 200,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "11111111111111",
+          "size": "17px"
+        }
+      ]
+    },
+    "feedback@1440": {
+      "h1": "一起把书架整理好。",
+      "h1Size": "46px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 1293,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 13,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "提交前，先确认",
+          "size": "20px"
+        }
+      ]
+    },
+    "feedback@768": {
+      "h1": "一起把书架整理好。",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 1525,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 13,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "提交前，先确认",
+          "size": "20px"
+        }
+      ]
+    },
+    "feedback@375": {
+      "h1": "一起把书架整理好。",
+      "h1Size": "28px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 1845,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 200,
+      "portalRules": 13,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "提交前，先确认",
+          "size": "20px"
+        }
+      ]
+    },
+    "scenario@1440": {
+      "h1": "写好一篇报告",
+      "h1Size": "46px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 1053,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 11,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "资源（2）",
+          "size": "22px"
+        },
+        {
+          "text": "换个场景",
+          "size": "22px"
+        }
+      ]
+    },
+    "scenario@768": {
+      "h1": "写好一篇报告",
+      "h1Size": "30px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 1077,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 137,
+      "portalRules": 11,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "资源（2）",
+          "size": "22px"
+        },
+        {
+          "text": "换个场景",
+          "size": "22px"
+        }
+      ]
+    },
+    "scenario@375": {
+      "h1": "写好一篇报告",
+      "h1Size": "28px",
+      "h1Weight": "600",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 1498,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 200,
+      "portalRules": 11,
+      "ledgerRules": 0,
+      "h2": [
+        {
+          "text": "资源（2）",
+          "size": "22px"
+        },
+        {
+          "text": "换个场景",
+          "size": "22px"
+        }
+      ]
+    },
+    "404@1440": {
+      "h1": "这一格书架，还是空的。",
+      "h1Size": "32px",
+      "h1Weight": "700",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docHeight": 900,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 197,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": []
+    },
+    "404@768": {
+      "h1": "这一格书架，还是空的。",
+      "h1Size": "32px",
+      "h1Weight": "700",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "docHeight": 900,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 197,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": []
+    },
+    "404@375": {
+      "h1": "这一格书架，还是空的。",
+      "h1Size": "32px",
+      "h1Weight": "700",
+      "h1Color": "rgb(23, 24, 26)",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "docHeight": 1124,
+      "bodyClass": "",
+      "shellClass": "",
+      "firstTextTop": 260,
+      "portalRules": 12,
+      "ledgerRules": 0,
+      "h2": []
+    }
+  },
+  "tabOrder": {
+    "404": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-button",
+        "text": "浏览资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "反馈失效页面",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "处理记录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "管理入口",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "三匠资源站",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "Commit 9f54530",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "MIT 协议",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "home": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "ledger-rail__brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "filter-button active",
+        "text": "全部资源12",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "filter-button",
+        "text": "写作阅读2",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "filter-button",
+        "text": "编程开发3",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "filter-button",
+        "text": "设计创作3",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "filter-button",
+        "text": "课程学习2",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "filter-button",
+        "text": "效率协作2",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "了解收录标准",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "管理入口 ↗",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "input",
+        "id": "search",
+        "cls": "",
+        "text": "",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "",
+        "text": "搜索",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "select",
+        "id": "portal-kind",
+        "cls": "",
+        "text": "所有类型开源工具免费课程公共资源学生权益",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "select",
+        "id": "portal-platform",
+        "cls": "",
+        "text": "所有平台WindowsmacOSLinux网",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": "reset-search",
+        "cls": "ledger-reset",
+        "text": "重置",
+        "outline": "solid 2px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "resource-detail": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "写作阅读",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用条件",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "如何开始",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "核验说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "问题反馈",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "来源说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "版权与下架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "打开官方页面 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "查看官方信息来源 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-button",
+        "text": "报告资源问题",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "guides-index": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "current",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-button",
+        "text": "浏览资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "推荐指南题目",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "处理记录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "管理入口",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "三匠资源站",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "Commit 9f54530",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "MIT 协议",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "about": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "current",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "Zotero 文献管理",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "LibreOffice 办公套件",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "GIMP 图像编辑",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "VLC 媒体播放器",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "OBS Studio 录屏直播",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈页的“版权与下架”",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "MIT 协议",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "github.com/CreateCN/sa",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-button",
+        "text": "回到资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "updates": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "Blender 三维创作 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-button",
+        "text": "报告问题或推荐资源",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "回到资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "处理记录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "管理入口",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "三匠资源站",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "Commit 9f54530",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "feedback": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "current",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "select",
+        "id": "feedback-resource",
+        "cls": "",
+        "text": "其他问题或推荐新资源Zotero 文献管理L",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "select",
+        "id": "feedback-kind",
+        "cls": "",
+        "text": "链接失效费用或资格变化信息有误推荐资源版权与",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "input",
+        "id": "feedback-title",
+        "cls": "",
+        "text": "",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "textarea",
+        "id": "feedback-body",
+        "cls": "",
+        "text": "",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "button",
+        "id": null,
+        "cls": "portal-button",
+        "text": "提交站内反馈",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "text-link",
+        "text": "反馈与隐私说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "处理记录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ],
+    "scenario": [
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "资源目录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "首页",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "related-link scenario-resource",
+        "text": "Zotero 文献管理把论文、网页和阅读笔记",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "related-link scenario-resource",
+        "text": "LibreOffice 办公套件用 Writ",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "scenario-link",
+        "text": "码开始写代码编程、版本与开发",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "scenario-link",
+        "text": "创把想法做出来图像、视频与模型",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "scenario-link",
+        "text": "学选一门公开课课程、讲义与练习",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "scenario-link",
+        "text": "用让作业更顺手效率、录屏与协作",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "使用指南",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "处理记录",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "收录说明",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      },
+      {
+        "tag": "a",
+        "id": null,
+        "cls": "",
+        "text": "反馈与推荐",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "boxShadow": "none"
+      }
+    ]
+  },
+  "densities": {
+    "home": {
+      "rows": 12,
+      "cost": {
+        "": 12
+      },
+      "platform": {
+        "平台：Windows · macOS +3": 2,
+        "平台：Windows · macOS +1": 7,
+        "平台：网页": 3
+      },
+      "state": {
+        "核验：官方信息已核对": 10,
+        "核验：资料待核对": 2
+      }
+    }
+  },
+  "arrowLinks": [
+    {
+      "href": "/admin/",
+      "text": "管理入口 ↗",
+      "internal": true
+    },
+    {
+      "href": "/resources/zotero/",
+      "text": "精选Zotero 文献管理把论文、网页和阅读笔记整理进同一个文献库，",
+      "internal": true
+    },
+    {
+      "href": "/resources/zotero/",
+      "text": "Zotero 文献管理↗",
+      "internal": true
+    },
+    {
+      "href": "https://www.zotero.org/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/libreoffice/",
+      "text": "LibreOffice 办公套件↗",
+      "internal": true
+    },
+    {
+      "href": "https://zh-cn.libreoffice.org/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/gimp/",
+      "text": "GIMP 图像编辑↗",
+      "internal": true
+    },
+    {
+      "href": "https://www.gimp.org/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/inkscape/",
+      "text": "Inkscape 矢量绘图↗",
+      "internal": true
+    },
+    {
+      "href": "https://inkscape.org/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/blender/",
+      "text": "Blender 三维创作↗",
+      "internal": true
+    },
+    {
+      "href": "https://www.blender.org/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/vlc/",
+      "text": "VLC 媒体播放器↗",
+      "internal": true
+    },
+    {
+      "href": "https://www.videolan.org/vlc/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/obs-studio/",
+      "text": "OBS Studio 录屏直播↗",
+      "internal": true
+    },
+    {
+      "href": "https://obsproject.com/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/git/",
+      "text": "Git 版本管理↗",
+      "internal": true
+    },
+    {
+      "href": "https://git-scm.com/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/python/",
+      "text": "Python 编程语言↗",
+      "internal": true
+    },
+    {
+      "href": "https://www.python.org/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/mit-ocw/",
+      "text": "MIT OpenCourseWare 开放课程↗",
+      "internal": true
+    },
+    {
+      "href": "https://ocw.mit.edu/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/smart-education/",
+      "text": "国家高等教育智慧教育平台↗",
+      "internal": true
+    },
+    {
+      "href": "https://higher.smartedu.cn/",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    },
+    {
+      "href": "/resources/github-education/",
+      "text": "GitHub Education 学生权益↗",
+      "internal": true
+    },
+    {
+      "href": "https://github.com/education",
+      "text": "前往官方资源 ↗",
+      "internal": false
+    }
+  ],
+  "outline": {},
+  "brand": {
+    "375": {
+      "brandVisible": true,
+      "brandText": "三三江资源同学们的开放工具书架",
+      "brandAriaLabel": "三江资源首页",
+      "markText": "三",
+      "markAriaHidden": "true",
+      "railVisible": true,
+      "topBar": {
+        "top": 0,
+        "h": 45
+      }
+    },
+    "768": {
+      "brandVisible": true,
+      "brandText": "三三江资源同学们的开放工具书架",
+      "brandAriaLabel": "三江资源首页",
+      "markText": "三",
+      "markAriaHidden": "true",
+      "railVisible": true,
+      "topBar": {
+        "top": 0,
+        "h": 0
+      }
+    },
+    "1440": {
+      "brandVisible": true,
+      "brandText": "三三江资源同学们的开放工具书架",
+      "brandAriaLabel": "三江资源首页",
+      "markText": "三",
+      "markAriaHidden": "true",
+      "railVisible": true,
+      "topBar": {
+        "top": 0,
+        "h": 0
+      }
+    }
+  }
+}

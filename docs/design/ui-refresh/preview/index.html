@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SJRS 前台改造 · 三套方案示例页</title>
+    <style>
+      :root { color-scheme: light; --ink: #17181a; --ink-2: #4b4c50; --ink-3: #6b6d71; --line: #e7e6e1; --paper: #fcfcfb; --accent: #245c42; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink);
+        font: 400 15px/1.65 "Inter", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+      main { width: min(920px, 100% - 40px); margin-inline: auto; padding: 64px 0 80px; }
+      h1 { font-size: 30px; letter-spacing: -0.03em; margin: 0 0 10px; }
+      p.lead { color: var(--ink-2); margin: 0 0 36px; max-width: 60ch; }
+      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+      p.sub { margin: 34px 0 12px; font-size: 13px; color: var(--ink-3); letter-spacing: .02em; }
+      ul.variants .card { padding: 16px 20px; }
+      .card { display: grid; gap: 6px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 10px;
+        background: #fff; text-decoration: none; color: inherit; transition: border-color .15s; }
+      .card:hover { border-color: var(--ink-3); }
+      .tag { font: 500 11px/1 ui-monospace, monospace; letter-spacing: .12em; color: var(--accent); }
+      .card strong { font-size: 18px; letter-spacing: -0.01em; }
+      .card .lead { color: var(--ink-2); font-size: 14px; }
+      .card .go { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+      footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
+      code { font-family: ui-monospace, monospace; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>三套方案示例页</h1>
+      <p class="lead">同一份真实数据（12 条资源 / 5 个分类 / 品牌"三江资源"），三种信息架构。全部为静态页面，直接打开即可；也可在页内搜索、切分类、展开行。</p>
+      <ul>
+        <li>
+          <a class="card" href="./scheme-a.html?v=c6c899dc">
+            <span class="tag">A</span>
+            <strong>A · 索引</strong>
+            <span class="lead">搜索 + 对齐目录表，精选作为加权首行。密度最高，适合资源持续增长。</span>
+            <span class="go">打开示例页 ↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./scheme-b.html?v=c6c899dc">
+            <span class="tag">B</span>
+            <strong>B · 期刊</strong>
+            <span class="lead">衬线标题 + 分类章节，精选独立成版块。阅读节奏最好，品牌感最强。</span>
+            <span class="go">打开示例页 ↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./scheme-c.html?v=c6c899dc">
+            <span class="tag">C</span>
+            <strong>C · 档案</strong>
+            <span class="lead">左侧分类 + 可就地展开的目录表。一屏看 9 行，比对成本最低。</span>
+            <span class="go">打开示例页 ↗</span>
+          </a>
+        </li>
+      </ul>
+      <p class="sub">C 方案 · 三档动效（同一结构，只加运动）</p>
+      <ul class="variants">
+        <li><a class="card" href="./scheme-c-motion-1.html?v=c6c899dc"><span class="tag">C-1</span><strong>克制</strong><span class="lead">200ms 起止过渡、一次性入场、计数递增；筛选项直接切换。</span><span class="go">打开示例页 ↗</span></a></li>
+        <li><a class="card" href="./scheme-c-motion-2.html?v=c6c899dc"><span class="tag">C-2</span><strong>手感</strong><span class="lead">弹性曲线 + FLIP 重排 + 数字逐位滚动，展开 380ms 回弹。</span><span class="go">打开示例页 ↗</span></a></li>
+        <li><a class="card" href="./scheme-c-motion-3.html?v=c6c899dc"><span class="tag">C-3</span><strong>编排</strong><span class="lead">侧栏滑入、标题逐字、表格线生长、阅读进度条、展开 420ms 错峰。</span><span class="go">打开示例页 ↗</span></a></li>
+      </ul>
+      <p class="sub">附带：精选资源有可用截图时的版式</p>
+      <ul class="variants">
+        <li><a class="card" href="./scheme-b-media.html?v=c6c899dc"><span class="tag">B′</span><strong>期刊 · 精选配图</strong><span class="lead">精选变成双栏，图在右，文字仍在一栏阅读宽度内。</span><span class="go">打开示例页 ↗</span></a></li>
+        <li><a class="card" href="./scheme-c-media.html?v=c6c899dc"><span class="tag">C′</span><strong>档案 · 精选配图</strong><span class="lead">精选条右侧出现 96×60 缩略图，表格节奏不变。</span><span class="go">打开示例页 ↗</span></a></li>
+      </ul>
+      <footer>重新生成：<code>node docs/design/ui-refresh/build-preview.mjs</code> · 数据来自实例数据库导出，不含任何账号或隐私字段。</footer>
+    </main>
+  </body>
+</html>

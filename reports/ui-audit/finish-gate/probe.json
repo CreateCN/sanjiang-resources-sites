@@ -1,0 +1,394 @@
+{
+  "c": {
+    "h1": "资源目录",
+    "introP": "同学们的开放工具书架。展开任意一行即可就地看到使用门槛、适用范围与核验时间，不必跳转。",
+    "railLabel": "分类",
+    "railNote": "核验不等于实测 费用与资格以提供方最新说明为准；核验状态只代表我们核对过公开页面。 了解收录标准",
+    "brandMark": "三",
+    "brandText": "三三江资源同学们的开放工具书架",
+    "toolbarCount": "12 项",
+    "theadCells": [
+      "资源",
+      "费用",
+      "平台",
+      "核验",
+      ""
+    ],
+    "theadAriaHidden": "true",
+    "rowCount": 12,
+    "hiddenFeaturedRow": 1,
+    "firstRowTop": 331,
+    "firstRowHeight": 71,
+    "arrows": [
+      {
+        "text": "精选 Zotero 文献管理 把论文",
+        "top": 228
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 0
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 540
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 611
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 682
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 753
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 823
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 894
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 965
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1035
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1106
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1177
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1248
+      }
+    ],
+    "arrowCount": 13,
+    "brandMarkStyle": {
+      "border-radius": "6px",
+      "background-color": "rgb(36, 92, 66)",
+      "font-size": "11.5px"
+    },
+    "railLabelStyle": {
+      "font-family": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace",
+      "text-transform": "uppercase",
+      "letter-spacing": "1.26px",
+      "font-size": "10.5px"
+    },
+    "theadStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "0.66px",
+      "font-family": "Inter, \"Noto Sans CJK SC\", \"Noto Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "font-size": "11px"
+    },
+    "featuredLabelStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "1.26px",
+      "font-family": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    },
+    "panelDts": [
+      "使用门槛",
+      "适用范围",
+      "费用与许可",
+      "核验",
+      "需要注意"
+    ],
+    "panelDtStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "0.44px",
+      "font-size": "11px"
+    },
+    "collapsedRowText": "LibreOffice 办公套件用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必先购买办公软件订阅。 免费 Windows · macOS +1 官方信息已核对",
+    "hasAccessInCollapsedRow": false,
+    "emptyZero": "没有找到匹配的资源 换一个用途关键词，或清除分类、类型与平台限制再试试。 查看全部资源 推荐一个资源",
+    "scrollWidth": [
+      1440,
+      1440
+    ]
+  },
+  "c-media": {
+    "h1": "资源目录",
+    "introP": "同学们的开放工具书架。展开任意一行即可就地看到使用门槛、适用范围与核验时间，不必跳转。",
+    "railLabel": "分类",
+    "railNote": "核验不等于实测 费用与资格以提供方最新说明为准；核验状态只代表我们核对过公开页面。 了解收录标准",
+    "brandMark": "三",
+    "brandText": "三三江资源同学们的开放工具书架",
+    "toolbarCount": "12 项",
+    "theadCells": [
+      "资源",
+      "费用",
+      "平台",
+      "核验",
+      ""
+    ],
+    "theadAriaHidden": "true",
+    "rowCount": 12,
+    "hiddenFeaturedRow": 1,
+    "firstRowTop": 346,
+    "firstRowHeight": 71,
+    "arrows": [
+      {
+        "text": "精选 LibreOffice 办公套",
+        "top": 235
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 555
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 0
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 626
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 697
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 767
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 838
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 909
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 980
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1050
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1121
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1192
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1263
+      }
+    ],
+    "arrowCount": 13,
+    "brandMarkStyle": {
+      "border-radius": "6px",
+      "background-color": "rgb(36, 92, 66)",
+      "font-size": "11.5px"
+    },
+    "railLabelStyle": {
+      "font-family": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace",
+      "text-transform": "uppercase",
+      "letter-spacing": "1.26px",
+      "font-size": "10.5px"
+    },
+    "theadStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "0.66px",
+      "font-family": "Inter, \"Noto Sans CJK SC\", \"Noto Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "font-size": "11px"
+    },
+    "featuredLabelStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "1.26px",
+      "font-family": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    },
+    "panelDts": [
+      "使用门槛",
+      "适用范围",
+      "费用与许可",
+      "核验",
+      "需要注意"
+    ],
+    "panelDtStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "0.44px",
+      "font-size": "11px"
+    },
+    "collapsedRowText": "Zotero 文献管理把论文、网页和阅读笔记整理进同一个文献库，写课程论文时快速生成引用与参考文献。 软件免费；扩容另计 Windows · macOS +3 官方信息已核对",
+    "hasAccessInCollapsedRow": false,
+    "emptyZero": "没有找到匹配的资源 换一个用途关键词，或清除分类、类型与平台限制再试试。 查看全部资源 推荐一个资源",
+    "scrollWidth": [
+      1440,
+      1440
+    ]
+  },
+  "m2": {
+    "h1": "资源目录",
+    "introP": "同学们的开放工具书架。展开任意一行即可就地看到使用门槛、适用范围与核验时间，不必跳转。",
+    "railLabel": "分类",
+    "railNote": "核验不等于实测 费用与资格以提供方最新说明为准；核验状态只代表我们核对过公开页面。 了解收录标准",
+    "brandMark": "三",
+    "brandText": "三三江资源同学们的开放工具书架",
+    "toolbarCount": "12 项",
+    "theadCells": [
+      "资源",
+      "费用",
+      "平台",
+      "核验",
+      ""
+    ],
+    "theadAriaHidden": "true",
+    "rowCount": 12,
+    "hiddenFeaturedRow": 1,
+    "firstRowTop": 331,
+    "firstRowHeight": 71,
+    "arrows": [
+      {
+        "text": "精选 Zotero 文献管理 把论文",
+        "top": 228
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 0
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 546
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 617
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 688
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 759
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 829
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 900
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 971
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1041
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1112
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1183
+      },
+      {
+        "text": "前往官方资源 ↗",
+        "top": 1254
+      }
+    ],
+    "arrowCount": 13,
+    "brandMarkStyle": {
+      "border-radius": "6px",
+      "background-color": "rgb(36, 92, 66)",
+      "font-size": "11.5px"
+    },
+    "railLabelStyle": {
+      "font-family": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace",
+      "text-transform": "uppercase",
+      "letter-spacing": "1.26px",
+      "font-size": "10.5px"
+    },
+    "theadStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "0.66px",
+      "font-family": "Inter, \"Noto Sans CJK SC\", \"Noto Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "font-size": "11px"
+    },
+    "featuredLabelStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "1.26px",
+      "font-family": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace"
+    },
+    "panelDts": [
+      "使用门槛",
+      "适用范围",
+      "费用与许可",
+      "核验",
+      "需要注意"
+    ],
+    "panelDtStyle": {
+      "text-transform": "uppercase",
+      "letter-spacing": "0.44px",
+      "font-size": "11px"
+    },
+    "collapsedRowText": "LibreOffice 办公套件用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必先购买办公软件订阅。 免费 Windows · macOS +1 官方信息已核对",
+    "hasAccessInCollapsedRow": false,
+    "emptyZero": "没有找到匹配的资源 换一个用途关键词，或清除分类、类型与平台限制再试试。 查看全部资源 推荐一个资源",
+    "scrollWidth": [
+      1440,
+      1440
+    ]
+  },
+  "w375": {
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "rowsInFirstViewport": 3,
+    "toolbarHeight": 95,
+    "railHidden": false,
+    "h1Size": "26px"
+  },
+  "w768": {
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "rowsInFirstViewport": 5,
+    "toolbarHeight": 61,
+    "railHidden": false,
+    "h1Size": "26px"
+  },
+  "hoverC2": {
+    "before": {
+      "h": 71,
+      "radius": "0px",
+      "shadow": "none",
+      "bg": "rgba(0, 0, 0, 0)",
+      "translate": "none",
+      "z": "auto"
+    },
+    "after": {
+      "h": 71,
+      "radius": "8px",
+      "shadow": "rgb(231, 230, 225) 0px 0px 0px 1px, rgba(23, 24, 26, 0.5) 0px 18px 30px -20px",
+      "bg": "rgb(255, 255, 255)",
+      "translate": "0px -3px",
+      "z": "3",
+      "belowShift": 3,
+      "underlineScale": ""
+    }
+  },
+  "c3title": {
+    "html": "<span class=\"char\" style=\"--m-delay: 60ms;\">资</span><span class=\"char\" style=\"--m-delay: 115ms;\">源</span><span class=\"char\" style=\"--m-delay: 170ms;\">目</span><span class=\"char\" style=\"--m-delay: 225ms;\">录</span>",
+    "charCount": 4,
+    "text": "资源目录"
+  }
+}

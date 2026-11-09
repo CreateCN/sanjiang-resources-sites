@@ -1,0 +1,260 @@
+{
+ "base": "http://127.0.0.1:4321",
+ "ranAt": "2026-10-31T16:26:59.838Z",
+ "desktop1440": {
+  "pageHeight": 1381,
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "totalDataResource": 13,
+  "visibleDataResource": 12,
+  "countText": "共 12 项",
+  "firstRowTop": 217,
+  "rowHeight": 67,
+  "rowsInFirstViewport": 10,
+  "modules": [
+   "ledger-intro is-in",
+   "ledger-featured is-in",
+   "ledger-catalog"
+  ],
+  "fonts": {
+   "name": "14px/550",
+   "summary": "12.5px",
+   "cost": "12.5px",
+   "state": null
+  },
+  "chipRows": 6,
+  "h1": "为学习，找到好工具。",
+  "headingCount": 15,
+  "headerPresent": false
+ },
+ "tablet768": {
+  "pageHeight": 1688,
+  "scrollWidth": 768,
+  "innerWidth": 768,
+  "totalDataResource": 13,
+  "visibleDataResource": 12,
+  "countText": "共 12 项",
+  "firstRowTop": 316,
+  "rowHeight": 67,
+  "rowsInFirstViewport": 9,
+  "modules": [
+   "ledger-intro is-in",
+   "ledger-featured is-in",
+   "ledger-catalog"
+  ],
+  "fonts": {
+   "name": "14px/550",
+   "summary": "12.5px",
+   "cost": "12.5px",
+   "state": null
+  },
+  "chipRows": 1,
+  "h1": "为学习，找到好工具。",
+  "headingCount": 15,
+  "headerPresent": false
+ },
+ "mobile375": {
+  "pageHeight": 2587,
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "totalDataResource": 13,
+  "visibleDataResource": 12,
+  "countText": "共 12 项",
+  "firstRowTop": 343,
+  "rowHeight": 150,
+  "rowsInFirstViewport": 4,
+  "modules": [
+   "ledger-intro is-in",
+   "ledger-featured is-in",
+   "ledger-catalog"
+  ],
+  "fonts": {
+   "name": "14px/550",
+   "summary": "12.5px",
+   "cost": "12.5px",
+   "state": null
+  },
+  "chipRows": 1,
+  "h1": "为学习，找到好工具。",
+  "headingCount": 15,
+  "headerPresent": false
+ },
+ "tab": {
+  "pressesToFirstRow": 22,
+  "stops": [
+   {
+    "tag": "A",
+    "text": "跳到主要内容",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "三三江资源同学们的开放工具书架",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "全部资源12",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "写作阅读2",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "编程开发3",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "设计创作3",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "课程学习2",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "效率协作2",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "了解收录标准",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "使用指南",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "收录说明",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "反馈与推荐",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "管理入口 ↗",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "INPUT",
+    "text": "",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "搜索",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "SELECT",
+    "text": "所有类型开源工具免费课程公共资源学生权益",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "SELECT",
+    "text": "所有平台WindowsmacOSLinu",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "重置",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "论文写作",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "编程入门",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "录屏",
+    "inRow": false,
+    "outline": "solid"
+   },
+   {
+    "tag": "A",
+    "text": "精选Zotero 文献管理把论文、网页和",
+    "inRow": true,
+    "outline": "solid"
+   }
+  ]
+ },
+ "ariaRow": "",
+ "headings": [
+  "为学习，找到好工具。",
+  "资源目录",
+  "LibreOffice 办公套件\n↗",
+  "GIMP 图像编辑\n↗",
+  "Inkscape 矢量绘图\n↗",
+  "Blender 三维创作\n↗",
+  "VLC 媒体播放器\n↗",
+  "OBS Studio 录屏直播\n↗",
+  "Git 版本管理\n↗",
+  "Python 编程语言\n↗",
+  "MIT OpenCourseWare 开放课程\n↗",
+  "国家高等教育智慧教育平台\n↗",
+  "GitHub Education 学生权益\n↗"
+ ],
+ "mobileSearch": {
+  "scrollY": 0,
+  "countText": "共 1 项",
+  "countTop": 112,
+  "visibleRows": 1,
+  "anythingInViewport": true
+ },
+ "mobileEmpty": {
+  "scrollY": 0,
+  "emptyVisible": {
+   "hidden": false,
+   "top": 362,
+   "inViewport": true
+  }
+ },
+ "noJs": {
+  "rows": 13,
+  "visible": 12,
+  "countText": "共 12 项",
+  "searchValue": "",
+  "categoryButtons": 6,
+  "categoryAnchors": 1,
+  "detailsCount": 12,
+  "h3Links": 12
+ }
+}

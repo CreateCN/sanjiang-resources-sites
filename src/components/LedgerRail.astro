@@ -1,0 +1,35 @@
+---
+import SponsorSlot from './SponsorSlot.astro';
+import type { PublicSponsor } from '../server/sponsors';
+
+interface RailCategory {
+  id: string;
+  name: string;
+  count: number;
+}
+interface Props {
+  categories: RailCategory[];
+  total: number;
+  sponsor?: PublicSponsor;
+}
+const { categories, total, sponsor } = Astro.props;
+---
+{/* 浏览器测试按 .portal-sidebar 定位赞助位。 */}
+<aside class="ledger-rail portal-sidebar" aria-label="资源导航">
+  <p class="ledger-rail__label">分类</p>
+  <nav class="ledger-nav" id="ledger-nav" aria-label="按分类筛选">
+    <span class="ledger-nav__pill" aria-hidden="true"></span>
+    <span class="ledger-nav__indicator" aria-hidden="true"></span>
+    <button type="button" class="filter-button" data-category="all" aria-pressed="true"><span>全部资源</span><b>{total}</b></button>
+    {categories.map((category) => (
+      <button type="button" class="filter-button" data-category={category.id} aria-pressed="false"><span>{category.name}</span><b>{category.count}</b></button>
+    ))}
+  </nav>
+
+  <div class="ledger-rail__note">
+    <strong>核验不等于实测</strong>
+    <span>费用与资格以提供方最新说明为准；收录标准见「收录说明」页。</span>
+  </div>
+
+  {sponsor && <SponsorSlot sponsor={sponsor} variant="sidebar" />}
+</aside>

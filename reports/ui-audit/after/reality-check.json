@@ -1,0 +1,1873 @@
+{
+  "base": "http://127.0.0.1:4517",
+  "at": "2026-10-31T16:29:11.153Z",
+  "sections": {
+    "contrast": [
+      {
+        "ratio": 3.59,
+        "need": 4.5,
+        "fontSize": 11,
+        "weight": 550,
+        "fg": "#86878b",
+        "bg": "#ffffff",
+        "bgFrom": "div.ledger-body > section#catalog.ledger-catalog > div.ledger-table > div#resource-list > details.ledger-row.is-in",
+        "text": "↗",
+        "where": "summary.ledger-row__summary > span.ledger-row__name > h3 > a > span.ledger-row__out",
+        "hasBgImage": false
+      }
+    ],
+    "tabOrder": {
+      "stops": 46,
+      "sequence": [
+        "1. a [跳到主要内容] outline=rgb(36, 92, 66) solid 3px ring=1.22 inView=true",
+        "2. a [三江资源首页] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "3. button [全部资源 12] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "4. button [写作阅读 2] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "5. button [编程开发 3] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "6. button [设计创作 3] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "7. button [课程学习 2] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "8. button [效率协作 2] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "9. a [了解收录标准] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "10. a [使用指南] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "11. a [收录说明] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "12. a [反馈与推荐] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "13. a [管理入口 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "14. input#search [] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "15. button [搜索] outline=rgb(36, 92, 66) solid 2px ring=1 inView=true",
+        "16. select#portal-kind [所有类型 开源工具 免费课程 公共资源 学生权益] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "17. select#portal-platform [所有平台 Windows macOS Linux 网页 iOS Android] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "18. button#reset-search [重置] outline=rgb(36, 92, 66) solid 2px ring=7.78 inView=true",
+        "19. button [论文写作] outline=rgb(36, 92, 66) solid 2px ring=7.62 inView=true",
+        "20. button [编程入门] outline=rgb(36, 92, 66) solid 2px ring=7.62 inView=true",
+        "21. button [录屏] outline=rgb(36, 92, 66) solid 2px ring=7.62 inView=true",
+        "22. a [精选 Zotero 文献管理 把论文、网页和阅读笔记整理进同一个文献库，写课程论文时快速生成引用与参考文献。 软件免费；] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "23. summary [LibreOffice 办公套件 ↗ 用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "24. a [LibreOffice 办公套件 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "25. summary [GIMP 图像编辑 ↗ 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 免费范围待确认 Win] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "26. a [GIMP 图像编辑 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "27. summary [Inkscape 矢量绘图 ↗ 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放的课程插图。 免费范围待确认 Win] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "28. a [Inkscape 矢量绘图 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "29. summary [Blender 三维创作 ↗ 从三维建模到动画与渲染，为产品设计练习、空间表达和创意短片提供开放工具。 免费范围待确认 ] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "30. a [Blender 三维创作 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "31. summary [VLC 媒体播放器 ↗ 播放课程视频、录音和常见多媒体文件，适合整理本地学习资料与检查视频作业。 免费范围待确认 Win] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "32. a [VLC 媒体播放器 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "33. summary [OBS Studio 录屏直播 ↗ 录制答辩演示、操作教程与社团活动，用场景和音频混音组织屏幕、摄像头等画面来源。 免费] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "34. a [OBS Studio 录屏直播 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "35. summary [Git 版本管理 ↗ 记录课程代码与文档的修改历史，为小组开发建立可追踪、可协作的版本管理习惯。 免费范围待确认 Win] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "36. a [Git 版本管理 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "37. summary [Python 编程语言 ↗ 从第一个脚本开始，逐步学习编程基础、数据整理与重复任务自动化。 免费范围待确认 Window] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "38. a [Python 编程语言 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "39. summary [MIT OpenCourseWare 开放课程 ↗ 免费查阅麻省理工学院公开的讲义、习题和部分课程视频，补充数学、计算机] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=false",
+        "40. a [MIT OpenCourseWare 开放课程 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=true",
+        "41. summary [国家高等教育智慧教育平台 ↗ 查找高校在线课程与教学资源，为专业课预习、复习和跨学科探索寻找中文学习入口。 开放资源免费] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=false",
+        "42. a [国家高等教育智慧教育平台 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=false",
+        "43. summary [GitHub Education 学生权益 ↗ 符合条件的学生可提交个人申请，审核通过后探索开发工具与学习资源权益。 审] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=false",
+        "44. a [GitHub Education 学生权益 ↗] outline=rgb(36, 92, 66) solid 2px ring=7.82 inView=false",
+        "45. a [如何理解状态] outline=rgb(36, 92, 66) solid 2px ring=7.62 inView=false",
+        "46. a [使用指南] outline=rgb(36, 92, 66) solid 3px ring=7.29 inView=false"
+      ],
+      "focusFailures": [],
+      "lowRingContrast": [
+        {
+          "i": 1,
+          "tag": "a",
+          "id": null,
+          "cls": "portal-skip",
+          "name": "跳到主要内容",
+          "outline": "rgb(36, 92, 66) solid 3px",
+          "shadow": "none",
+          "ringContrast": 1.22,
+          "offset": "4px",
+          "inViewport": true,
+          "size": {
+            "w": 136,
+            "h": 50
+          }
+        },
+        {
+          "i": 15,
+          "tag": "button",
+          "id": null,
+          "cls": "",
+          "name": "搜索",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 1,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 44,
+            "h": 28
+          }
+        }
+      ],
+      "offscreenFocus": [
+        {
+          "i": 39,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "MIT OpenCourseWare 开放课程 ↗ 免费查阅麻省理工学院公开的讲义、习题和部分课程视频，补充数学、计算机",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 41,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "国家高等教育智慧教育平台 ↗ 查找高校在线课程与教学资源，为专业课预习、复习和跨学科探索寻找中文学习入口。 开放资源免费",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 42,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "国家高等教育智慧教育平台 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 183,
+            "h": 20
+          }
+        },
+        {
+          "i": 43,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "GitHub Education 学生权益 ↗ 符合条件的学生可提交个人申请，审核通过后探索开发工具与学习资源权益。 审",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 44,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "GitHub Education 学生权益 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 192,
+            "h": 20
+          }
+        },
+        {
+          "i": 45,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "如何理解状态",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.62,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 69,
+            "h": 20
+          }
+        },
+        {
+          "i": 46,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "使用指南",
+          "outline": "rgb(36, 92, 66) solid 3px",
+          "shadow": "none",
+          "ringContrast": 7.29,
+          "offset": "4px",
+          "inViewport": false,
+          "size": {
+            "w": 48,
+            "h": 40
+          }
+        }
+      ],
+      "raw": [
+        {
+          "i": 1,
+          "tag": "a",
+          "id": null,
+          "cls": "portal-skip",
+          "name": "跳到主要内容",
+          "outline": "rgb(36, 92, 66) solid 3px",
+          "shadow": "none",
+          "ringContrast": 1.22,
+          "offset": "4px",
+          "inViewport": true,
+          "size": {
+            "w": 136,
+            "h": 50
+          }
+        },
+        {
+          "i": 2,
+          "tag": "a",
+          "id": null,
+          "cls": "ledger-rail__brand",
+          "name": "三江资源首页",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 183,
+            "h": 33
+          }
+        },
+        {
+          "i": 3,
+          "tag": "button",
+          "id": null,
+          "cls": "filter-button.active",
+          "name": "全部资源 12",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 195,
+            "h": 35
+          }
+        },
+        {
+          "i": 4,
+          "tag": "button",
+          "id": null,
+          "cls": "filter-button",
+          "name": "写作阅读 2",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 195,
+            "h": 35
+          }
+        },
+        {
+          "i": 5,
+          "tag": "button",
+          "id": null,
+          "cls": "filter-button",
+          "name": "编程开发 3",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 195,
+            "h": 35
+          }
+        },
+        {
+          "i": 6,
+          "tag": "button",
+          "id": null,
+          "cls": "filter-button",
+          "name": "设计创作 3",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 195,
+            "h": 35
+          }
+        },
+        {
+          "i": 7,
+          "tag": "button",
+          "id": null,
+          "cls": "filter-button",
+          "name": "课程学习 2",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 195,
+            "h": 35
+          }
+        },
+        {
+          "i": 8,
+          "tag": "button",
+          "id": null,
+          "cls": "filter-button",
+          "name": "效率协作 2",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 195,
+            "h": 35
+          }
+        },
+        {
+          "i": 9,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "了解收录标准",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 183,
+            "h": 20
+          }
+        },
+        {
+          "i": 10,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "使用指南",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 183,
+            "h": 34
+          }
+        },
+        {
+          "i": 11,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "收录说明",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 183,
+            "h": 34
+          }
+        },
+        {
+          "i": 12,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "反馈与推荐",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 183,
+            "h": 34
+          }
+        },
+        {
+          "i": 13,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "管理入口 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 183,
+            "h": 34
+          }
+        },
+        {
+          "i": 14,
+          "tag": "input",
+          "id": "search",
+          "cls": "",
+          "name": "",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 326,
+            "h": 34
+          }
+        },
+        {
+          "i": 15,
+          "tag": "button",
+          "id": null,
+          "cls": "",
+          "name": "搜索",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 1,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 44,
+            "h": 28
+          }
+        },
+        {
+          "i": 16,
+          "tag": "select",
+          "id": "portal-kind",
+          "cls": "",
+          "name": "所有类型 开源工具 免费课程 公共资源 学生权益",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 89,
+            "h": 36
+          }
+        },
+        {
+          "i": 17,
+          "tag": "select",
+          "id": "portal-platform",
+          "cls": "",
+          "name": "所有平台 Windows macOS Linux 网页 iOS Android",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 92,
+            "h": 36
+          }
+        },
+        {
+          "i": 18,
+          "tag": "button",
+          "id": "reset-search",
+          "cls": "ledger-reset",
+          "name": "重置",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.78,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 47,
+            "h": 36
+          }
+        },
+        {
+          "i": 19,
+          "tag": "button",
+          "id": null,
+          "cls": "",
+          "name": "论文写作",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.62,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 50,
+            "h": 33
+          }
+        },
+        {
+          "i": 20,
+          "tag": "button",
+          "id": null,
+          "cls": "",
+          "name": "编程入门",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.62,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 50,
+            "h": 33
+          }
+        },
+        {
+          "i": 21,
+          "tag": "button",
+          "id": null,
+          "cls": "",
+          "name": "录屏",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.62,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 25,
+            "h": 33
+          }
+        },
+        {
+          "i": 22,
+          "tag": "a",
+          "id": null,
+          "cls": "ledger-featured.is-in",
+          "name": "精选 Zotero 文献管理 把论文、网页和阅读笔记整理进同一个文献库，写课程论文时快速生成引用与参考文献。 软件免费；",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 67
+          }
+        },
+        {
+          "i": 23,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "LibreOffice 办公套件 ↗ 用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 24,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "LibreOffice 办公套件 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 147,
+            "h": 20
+          }
+        },
+        {
+          "i": 25,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "GIMP 图像编辑 ↗ 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 免费范围待确认 Win",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 26,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "GIMP 图像编辑 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 109,
+            "h": 20
+          }
+        },
+        {
+          "i": 27,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "Inkscape 矢量绘图 ↗ 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放的课程插图。 免费范围待确认 Win",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 28,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "Inkscape 矢量绘图 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 134,
+            "h": 20
+          }
+        },
+        {
+          "i": 29,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "Blender 三维创作 ↗ 从三维建模到动画与渲染，为产品设计练习、空间表达和创意短片提供开放工具。 免费范围待确认 ",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 30,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "Blender 三维创作 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 127,
+            "h": 20
+          }
+        },
+        {
+          "i": 31,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "VLC 媒体播放器 ↗ 播放课程视频、录音和常见多媒体文件，适合整理本地学习资料与检查视频作业。 免费范围待确认 Win",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 32,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "VLC 媒体播放器 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 113,
+            "h": 20
+          }
+        },
+        {
+          "i": 33,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "OBS Studio 录屏直播 ↗ 录制答辩演示、操作教程与社团活动，用场景和音频混音组织屏幕、摄像头等画面来源。 免费",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 34,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "OBS Studio 录屏直播 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 149,
+            "h": 20
+          }
+        },
+        {
+          "i": 35,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "Git 版本管理 ↗ 记录课程代码与文档的修改历史，为小组开发建立可追踪、可协作的版本管理习惯。 免费范围待确认 Win",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 36,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "Git 版本管理 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 94,
+            "h": 20
+          }
+        },
+        {
+          "i": 37,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "Python 编程语言 ↗ 从第一个脚本开始，逐步学习编程基础、数据整理与重复任务自动化。 免费范围待确认 Window",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 38,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "Python 编程语言 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 123,
+            "h": 20
+          }
+        },
+        {
+          "i": 39,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "MIT OpenCourseWare 开放课程 ↗ 免费查阅麻省理工学院公开的讲义、习题和部分课程视频，补充数学、计算机",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 40,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "MIT OpenCourseWare 开放课程 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": true,
+          "size": {
+            "w": 217,
+            "h": 20
+          }
+        },
+        {
+          "i": 41,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "国家高等教育智慧教育平台 ↗ 查找高校在线课程与教学资源，为专业课预习、复习和跨学科探索寻找中文学习入口。 开放资源免费",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 42,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "国家高等教育智慧教育平台 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 183,
+            "h": 20
+          }
+        },
+        {
+          "i": 43,
+          "tag": "summary",
+          "id": null,
+          "cls": "ledger-row__summary",
+          "name": "GitHub Education 学生权益 ↗ 符合条件的学生可提交个人申请，审核通过后探索开发工具与学习资源权益。 审",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 1152,
+            "h": 62
+          }
+        },
+        {
+          "i": 44,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "GitHub Education 学生权益 ↗",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.82,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 192,
+            "h": 20
+          }
+        },
+        {
+          "i": 45,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "如何理解状态",
+          "outline": "rgb(36, 92, 66) solid 2px",
+          "shadow": "none",
+          "ringContrast": 7.62,
+          "offset": "2px",
+          "inViewport": false,
+          "size": {
+            "w": 69,
+            "h": 20
+          }
+        },
+        {
+          "i": 46,
+          "tag": "a",
+          "id": null,
+          "cls": "",
+          "name": "使用指南",
+          "outline": "rgb(36, 92, 66) solid 3px",
+          "shadow": "none",
+          "ringContrast": 7.29,
+          "offset": "4px",
+          "inViewport": false,
+          "size": {
+            "w": 48,
+            "h": 40
+          }
+        }
+      ]
+    },
+    "semantics": {
+      "h1": [
+        "为学习，找到好工具。"
+      ],
+      "headings": [
+        {
+          "level": "H1",
+          "text": "为学习，找到好工具。"
+        },
+        {
+          "level": "H2",
+          "text": "资源目录"
+        },
+        {
+          "level": "H3",
+          "text": "Zotero 文献管理↗"
+        },
+        {
+          "level": "H3",
+          "text": "LibreOffice 办公套件\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "GIMP 图像编辑\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "Inkscape 矢量绘图\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "Blender 三维创作\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "VLC 媒体播放器\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "OBS Studio 录屏直播\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "Git 版本管理\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "Python 编程语言\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "MIT OpenCourseWare 开放课程\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "国家高等教育智慧教育平台\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "GitHub Education 学生权益\n↗"
+        },
+        {
+          "level": "H3",
+          "text": "没有找到匹配的资源"
+        }
+      ],
+      "headingSkips": [],
+      "theadAriaHidden": "true",
+      "theadText": "资源 费用 平台 核验",
+      "rowCellLabels": [
+        {
+          "cls": "ledger-row__name",
+          "text": "Zotero 文献管理↗把论文、网页和阅读笔记整理进同一个文献库，写课程论文时快",
+          "ariaLabel": null,
+          "title": null
+        },
+        {
+          "cls": "ledger-row__cell",
+          "text": "软件免费；扩容另计范围待确认",
+          "ariaLabel": null,
+          "title": null
+        },
+        {
+          "cls": "ledger-row__cell ledger-row__cell--muted",
+          "text": "Windows · macOS +3",
+          "ariaLabel": null,
+          "title": null
+        },
+        {
+          "cls": "ledger-state",
+          "text": "官方信息已核对",
+          "ariaLabel": null,
+          "title": null
+        },
+        {
+          "cls": "ledger-row__chev",
+          "text": "",
+          "ariaLabel": null,
+          "title": null
+        }
+      ],
+      "rowCount": 12,
+      "visibleRows": 11,
+      "listSemantics": {
+        "resourceListRole": "none (div)",
+        "detailsInside": "DIV"
+      },
+      "live": {
+        "id": "result-count",
+        "role": "status",
+        "live": "polite",
+        "text": "共 12 项"
+      },
+      "imgs": [],
+      "lang": "zh-CN",
+      "title": "为学习，找到好工具 · 三江资源",
+      "canonical": true,
+      "jsonLd": [
+        [
+          "WebSite",
+          "ItemList"
+        ]
+      ],
+      "skipLink": "#main",
+      "headers": 0
+    },
+    "ax": {
+      "roleCounts": {
+        "link": 28,
+        "main": 1,
+        "contentinfo": 1,
+        "navigation": 2,
+        "complementary": 1,
+        "region": 1,
+        "search": 1,
+        "button": 11,
+        "status": 1,
+        "heading": 13,
+        "group": 11,
+        "DisclosureTriangle": 11
+      },
+      "sample": [
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "navigation",
+          "name": "页脚导航"
+        },
+        {
+          "role": "navigation",
+          "name": "按分类筛选"
+        },
+        {
+          "role": "status",
+          "name": ""
+        },
+        {
+          "role": "heading",
+          "name": "为学习，找到好工具。",
+          "level": 1
+        },
+        {
+          "role": "heading",
+          "name": "资源目录",
+          "level": 2
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "LibreOffice 办公套件 用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必先购",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 免费 范围待确认 Wind",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放的课程插图。 免费 范围待确认 Wind",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意短片提供开放工具。 免费 范围待确认 W",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "VLC 媒体播放器 播放课程视频、录音和常见多媒体文件，适合整理本地学习资料与检查视频作业。 免费 范围待确认 Wind",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "OBS Studio 录屏直播 录制答辩演示、操作教程与社团活动，用场景和音频混音组织屏幕、摄像头等画面来源。 免费 范",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Git 版本管理 记录课程代码与文档的修改历史，为小组开发建立可追踪、可协作的版本管理习惯。 免费 范围待确认 Wind",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Python 编程语言 从第一个脚本开始，逐步学习编程基础、数据整理与重复任务自动化。 免费 范围待确认 Windows",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "MIT OpenCourseWare 开放课程 免费查阅麻省理工学院公开的讲义、习题和部分课程视频，补充数学、计算机与跨",
+          "expanded": false
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "国家高等教育智慧教育平台 查找高校在线课程与教学资源，为专业课预习、复习和跨学科探索寻找中文学习入口。 开放资源免费；以",
+          "expanded": false
+        }
+      ]
+    },
+    "breakpoints": {
+      "375": {
+        "innerWidth": 375,
+        "docScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": false,
+        "offenders": [
+          {
+            "where": "main#main > div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div",
+            "left": 0,
+            "right": 638,
+            "width": 638,
+            "overflowX": "visible",
+            "scrollable": false
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js",
+            "left": 0,
+            "right": 638,
+            "width": 638,
+            "overflowX": "auto",
+            "scrollable": true
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "left": 325,
+            "right": 421,
+            "width": 97,
+            "overflowX": "visible",
+            "scrollable": false
+          },
+          {
+            "where": "aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button > b",
+            "left": 404,
+            "right": 410,
+            "width": 7,
+            "overflowX": "visible",
+            "scrollable": false
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "left": 425,
+            "right": 522,
+            "width": 97,
+            "overflowX": "visible",
+            "scrollable": false
+          },
+          {
+            "where": "aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button > b",
+            "left": 504,
+            "right": 511,
+            "width": 7,
+            "overflowX": "visible",
+            "scrollable": false
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "left": 526,
+            "right": 622,
+            "width": 97,
+            "overflowX": "visible",
+            "scrollable": false
+          },
+          {
+            "where": "aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button > b",
+            "left": 605,
+            "right": 611,
+            "width": 7,
+            "overflowX": "visible",
+            "scrollable": false
+          }
+        ],
+        "offenderCount": 8,
+        "below44": 67,
+        "below24": 15,
+        "smallSample": [
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button.active",
+            "w": 103,
+            "h": 33,
+            "text": "全部资源\n12"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 33,
+            "text": "写作阅读\n2"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 33,
+            "text": "编程开发\n3"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 33,
+            "text": "设计创作\n3"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 33,
+            "text": "课程学习\n2"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 33,
+            "text": "效率协作\n2"
+          },
+          {
+            "where": "div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > form#resource-search.ledger-search > input#search",
+            "w": 249,
+            "h": 38,
+            "text": ""
+          },
+          {
+            "where": "div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > form#resource-search.ledger-search > button",
+            "w": 44,
+            "h": 28,
+            "text": "搜索"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > select#portal-kind",
+            "w": 115,
+            "h": 34,
+            "text": "所有类型\n开源工具\n免费课程\n公共资源\n学生权益"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > select#portal-platform",
+            "w": 115,
+            "h": 34,
+            "text": "所有平台\nWindows\nmacOS\nLinux"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > button#reset-search.ledger-reset",
+            "w": 39,
+            "h": 34,
+            "text": "重置"
+          },
+          {
+            "where": "div.ledger-main > div.ledger-body > header.ledger-intro.is-in > div.ledger-hints > button",
+            "w": 50,
+            "h": 33,
+            "text": "论文写作"
+          },
+          {
+            "where": "div.ledger-main > div.ledger-body > header.ledger-intro.is-in > div.ledger-hints > button",
+            "w": 50,
+            "h": 33,
+            "text": "编程入门"
+          },
+          {
+            "where": "div.ledger-main > div.ledger-body > header.ledger-intro.is-in > div.ledger-hints > button",
+            "w": 25,
+            "h": 33,
+            "text": "录屏"
+          }
+        ],
+        "pageHeight": 2587,
+        "firstRowTop": 51,
+        "visibleRowsInViewport": 6,
+        "railVisible": {
+          "w": 375,
+          "h": 45,
+          "display": "flex"
+        }
+      },
+      "768": {
+        "innerWidth": 768,
+        "docScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": false,
+        "offenders": [],
+        "offenderCount": 0,
+        "below44": 68,
+        "below24": 15,
+        "smallSample": [
+          {
+            "where": "main#main > div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > a.ledger-rail__brand",
+            "w": 728,
+            "h": 33,
+            "text": "三\n三江资源\n同学们的开放工具书架"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button.active",
+            "w": 103,
+            "h": 35,
+            "text": "全部资源\n12"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 35,
+            "text": "写作阅读\n2"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 35,
+            "text": "编程开发\n3"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 35,
+            "text": "设计创作\n3"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 35,
+            "text": "课程学习\n2"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 97,
+            "h": 35,
+            "text": "效率协作\n2"
+          },
+          {
+            "where": "div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > form#resource-search.ledger-search > input#search",
+            "w": 307,
+            "h": 34,
+            "text": ""
+          },
+          {
+            "where": "div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > form#resource-search.ledger-search > button",
+            "w": 44,
+            "h": 28,
+            "text": "搜索"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > select#portal-kind",
+            "w": 89,
+            "h": 36,
+            "text": "所有类型\n开源工具\n免费课程\n公共资源\n学生权益"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > select#portal-platform",
+            "w": 92,
+            "h": 36,
+            "text": "所有平台\nWindows\nmacOS\nLinux"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > button#reset-search.ledger-reset",
+            "w": 47,
+            "h": 36,
+            "text": "重置"
+          },
+          {
+            "where": "div.ledger-main > div.ledger-body > header.ledger-intro.is-in > div.ledger-hints > button",
+            "w": 50,
+            "h": 33,
+            "text": "论文写作"
+          },
+          {
+            "where": "div.ledger-main > div.ledger-body > header.ledger-intro.is-in > div.ledger-hints > button",
+            "w": 50,
+            "h": 33,
+            "text": "编程入门"
+          }
+        ],
+        "pageHeight": 1688,
+        "firstRowTop": -27,
+        "visibleRowsInViewport": 11,
+        "railVisible": {
+          "w": 768,
+          "h": 106,
+          "display": "flex"
+        }
+      },
+      "1440": {
+        "innerWidth": 1440,
+        "docScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "offenders": [],
+        "offenderCount": 0,
+        "below44": 73,
+        "below24": 16,
+        "smallSample": [
+          {
+            "where": "main#main > div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > a.ledger-rail__brand",
+            "w": 183,
+            "h": 33,
+            "text": "三\n三江资源\n同学们的开放工具书架"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button.active",
+            "w": 195,
+            "h": 35,
+            "text": "全部资源\n12"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 195,
+            "h": 35,
+            "text": "写作阅读\n2"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 195,
+            "h": 35,
+            "text": "编程开发\n3"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 195,
+            "h": 35,
+            "text": "设计创作\n3"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 195,
+            "h": 35,
+            "text": "课程学习\n2"
+          },
+          {
+            "where": "div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div > nav#ledger-nav.ledger-nav.is-js > button.filter-button",
+            "w": 195,
+            "h": 35,
+            "text": "效率协作\n2"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div.ledger-rail__note > a",
+            "w": 183,
+            "h": 20,
+            "text": "了解收录标准"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div.ledger-rail__foot > a",
+            "w": 183,
+            "h": 34,
+            "text": "使用指南"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div.ledger-rail__foot > a",
+            "w": 183,
+            "h": 34,
+            "text": "收录说明"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div.ledger-rail__foot > a",
+            "w": 183,
+            "h": 34,
+            "text": "反馈与推荐"
+          },
+          {
+            "where": "div.ledger > div.ledger-shell > aside.ledger-rail.portal-sidebar.is-in > div.ledger-rail__foot > a",
+            "w": 183,
+            "h": 34,
+            "text": "管理入口 ↗"
+          },
+          {
+            "where": "div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > form#resource-search.ledger-search > input#search",
+            "w": 326,
+            "h": 34,
+            "text": ""
+          },
+          {
+            "where": "div.ledger-shell > div.ledger-main > div.ledger-toolbar.is-scrolled > form#resource-search.ledger-search > button",
+            "w": 44,
+            "h": 28,
+            "text": "搜索"
+          }
+        ],
+        "pageHeight": 1381,
+        "firstRowTop": -126,
+        "visibleRowsInViewport": 10,
+        "railVisible": {
+          "w": 224,
+          "h": 900,
+          "display": "flex"
+        }
+      }
+    },
+    "performance": {
+      "ttfb": 10,
+      "domContentLoaded": 164,
+      "load": 169,
+      "lcp": 188,
+      "lcpElement": "H1",
+      "cls": 0,
+      "shifts": [],
+      "longTasks": 0,
+      "longTaskMax": 0,
+      "paints": {
+        "first-paint": 188,
+        "first-contentful-paint": 188
+      },
+      "jsBytes": 8068,
+      "cssBytes": 51980,
+      "assetList": [
+        {
+          "name": "_astro/Layout.BxjWhlqz.css",
+          "bytes": 31657
+        },
+        {
+          "name": "_astro/index.DNKoD7Jd.css",
+          "bytes": 20323
+        },
+        {
+          "name": "_astro/index.astro_astro_type_script_index_0_lang.OycVt6eC.js",
+          "bytes": 8068
+        }
+      ],
+      "eventTiming": [],
+      "errors": []
+    },
+    "interaction": {
+      "category": "writing",
+      "before": "共 12 项",
+      "after": "共 2 项",
+      "paintDone": 9,
+      "visibleRows": 2,
+      "eventTiming": []
+    },
+    "motion": {
+      "normal": {
+        "peakAnimations": 1,
+        "samples": [
+          "49ms:0a/12r",
+          "131ms:1a/12r",
+          "139ms:1a/12r",
+          "155ms:1a/12r",
+          "172ms:1a/12r",
+          "188ms:1a/12r",
+          "205ms:1a/12r",
+          "222ms:1a/12r",
+          "238ms:1a/12r",
+          "255ms:1a/12r",
+          "272ms:0a/12r",
+          "288ms:0a/12r",
+          "305ms:0a/12r",
+          "322ms:0a/12r",
+          "340ms:0a/12r",
+          "355ms:0a/12r",
+          "372ms:0a/12r",
+          "388ms:0a/12r",
+          "405ms:0a/12r",
+          "422ms:0a/12r",
+          "438ms:0a/12r",
+          "455ms:0a/12r",
+          "472ms:0a/12r",
+          "488ms:0a/12r",
+          "505ms:0a/12r",
+          "522ms:0a/12r",
+          "538ms:0a/12r",
+          "555ms:0a/12r",
+          "572ms:0a/12r",
+          "588ms:0a/12r",
+          "605ms:0a/12r",
+          "622ms:0a/12r",
+          "638ms:0a/12r",
+          "655ms:0a/12r",
+          "672ms:0a/12r",
+          "688ms:0a/12r"
+        ]
+      },
+      "reduced": {
+        "atLoad": 0,
+        "afterOpen": {
+          "anims": 0,
+          "open": true
+        },
+        "afterFilter": {
+          "anims": 0,
+          "count": "共 2 项"
+        }
+      }
+    },
+    "contract": {
+      "ids": {
+        "#search": true,
+        "#catalog": true,
+        "#portal-kind": true,
+        "#portal-platform": true,
+        "#result-count": true,
+        "#reset-search": true,
+        "#empty-state": true,
+        "#empty-reset": true
+      },
+      "filterButtons": 6,
+      "resourceCount": 13,
+      "detailsRows": 12,
+      "rowAttrs": {
+        "data-category": true,
+        "data-kind": true,
+        "data-platforms": true,
+        "data-search": true
+      },
+      "outbound": 12,
+      "outboundSample": [
+        {
+          "id": "zotero",
+          "href": "https://www.zotero.org/",
+          "rel": "noopener noreferrer",
+          "target": "_blank"
+        },
+        {
+          "id": "libreoffice",
+          "href": "https://zh-cn.libreoffice.org/",
+          "rel": "noopener noreferrer",
+          "target": "_blank"
+        },
+        {
+          "id": "gimp",
+          "href": "https://www.gimp.org/",
+          "rel": "noopener noreferrer",
+          "target": "_blank"
+        }
+      ],
+      "searchRole": "search",
+      "searchAction": "/#catalog",
+      "countRole": "status",
+      "emptyResetType": "button",
+      "noscript": false
+    },
+    "pageErrors": [],
+    "desktop": {
+      "pageHeight": 1422,
+      "firstRowTop": 355
+    }
+  },
+  "states": {
+    "noResult": {
+      "count": "共 0 项",
+      "emptyVisible": true,
+      "visibleRows": 0,
+      "stripHidden": true,
+      "emptyHeading": "没有找到匹配的资源",
+      "resetVisible": true,
+      "remainingTabStops": 93
+    },
+    "expanded": {
+      "open": true,
+      "ariaExpanded": null,
+      "panelHeight": 217,
+      "facts": [
+        "使用门槛",
+        "适用范围",
+        "费用与许可",
+        "资格说明",
+        "核验",
+        "需要注意"
+      ],
+      "actions": [
+        {
+          "text": "前往官方资源\n↗",
+          "href": "https://zh-cn.libreoffice.org/",
+          "outbound": "libreoffice",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "text": "完整页面",
+          "href": "/resources/libreoffice/",
+          "outbound": null,
+          "target": null,
+          "rel": null
+        },
+        {
+          "text": "报告问题",
+          "href": "/feedback/?resource=libreoffice",
+          "outbound": null,
+          "target": null,
+          "rel": null
+        }
+      ],
+      "overflowX": false,
+      "tabbableInside": 5
+    },
+    "longText": {
+      "375": {
+        "docScrollWidth": 375,
+        "innerWidth": 375,
+        "overflow": false,
+        "rowHeight": 253,
+        "cells": [
+          {
+            "cls": "ledger-row__name",
+            "w": 291,
+            "right": 315
+          },
+          {
+            "cls": "ledger-row__cell",
+            "w": 291,
+            "right": 315
+          },
+          {
+            "cls": "ledger-row__cell ledger-row__cell--muted",
+            "w": 0,
+            "right": 0
+          },
+          {
+            "cls": "ledger-state",
+            "w": 291,
+            "right": 315
+          },
+          {
+            "cls": "ledger-row__chev",
+            "w": 12,
+            "right": 351
+          }
+        ],
+        "clipped": 0
+      },
+      "768": {
+        "docScrollWidth": 768,
+        "innerWidth": 768,
+        "overflow": false,
+        "rowHeight": 143,
+        "cells": [
+          {
+            "cls": "ledger-row__name",
+            "w": 412,
+            "right": 440
+          },
+          {
+            "cls": "ledger-row__cell",
+            "w": 120,
+            "right": 576
+          },
+          {
+            "cls": "ledger-row__cell ledger-row__cell--muted",
+            "w": 0,
+            "right": 0
+          },
+          {
+            "cls": "ledger-state",
+            "w": 108,
+            "right": 700
+          },
+          {
+            "cls": "ledger-row__chev",
+            "w": 12,
+            "right": 740
+          }
+        ],
+        "clipped": 0
+      },
+      "1440": {
+        "docScrollWidth": 1440,
+        "innerWidth": 1440,
+        "overflow": false,
+        "rowHeight": 103,
+        "cells": [
+          {
+            "cls": "ledger-row__name",
+            "w": 642,
+            "right": 906
+          },
+          {
+            "cls": "ledger-row__cell",
+            "w": 150,
+            "right": 1072
+          },
+          {
+            "cls": "ledger-row__cell ledger-row__cell--muted",
+            "w": 132,
+            "right": 1220
+          },
+          {
+            "cls": "ledger-state",
+            "w": 120,
+            "right": 1356
+          },
+          {
+            "cls": "ledger-row__chev",
+            "w": 12,
+            "right": 1400
+          }
+        ],
+        "clipped": 0
+      }
+    },
+    "noJs": {
+      "rows": 12,
+      "visibleRows": 11,
+      "formAction": "/#catalog",
+      "formMethod": "get",
+      "noscriptVisible": true,
+      "noscriptText": "未开启 JavaScript：目录、展开面板与详情链接照常可用；搜索与类型/平台下拉会整页刷新（提交到 /#catalog）。",
+      "countText": "共 12 项",
+      "detailsClickable": "pointer",
+      "emptyStateHiddenAttr": true,
+      "afterSubmit": {
+        "url": "http://127.0.0.1:4517/?q=Python#catalog",
+        "visibleRows": 11,
+        "countText": "共 12 项"
+      }
+    }
+  }
+}

@@ -1,0 +1,999 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "ranAt": "2026-10-31T16:19:31.242Z",
+  "tasks": {
+    "desktop1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pageHeight": 4516,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "catalogTop": 577,
+      "searchTop": 250,
+      "firstRowTop": 678,
+      "firstRowHeight": 173,
+      "rowCount": 12,
+      "modules": [
+        {
+          "id": null,
+          "cls": "portal-search-section",
+          "top": 114,
+          "height": 268
+        },
+        {
+          "id": null,
+          "cls": "portal-scenarios",
+          "top": 413,
+          "height": 128
+        },
+        {
+          "id": "catalog",
+          "cls": "portal-catalog",
+          "top": 577,
+          "height": 2235
+        },
+        {
+          "id": "updates",
+          "cls": "portal-updates",
+          "top": 2868,
+          "height": 213
+        },
+        {
+          "id": "featured",
+          "cls": "portal-featured",
+          "top": 3136,
+          "height": 420
+        },
+        {
+          "id": null,
+          "cls": "portal-tools",
+          "top": 3606,
+          "height": 331
+        },
+        {
+          "id": null,
+          "cls": "portal-trust",
+          "top": 3993,
+          "height": 204
+        }
+      ],
+      "duplicateTitles": [
+        [
+          "Zotero 文献管理",
+          3
+        ],
+        [
+          "LibreOffice 办公套件",
+          2
+        ],
+        [
+          "GIMP 图像编辑",
+          2
+        ],
+        [
+          "VLC 媒体播放器",
+          2
+        ]
+      ],
+      "rowClickableRatio": 0.017,
+      "rowWidth": 1093,
+      "linkWidth": 135,
+      "chipRows": 6,
+      "chipCount": 6,
+      "firstChipHeight": 47,
+      "fonts": [
+        {
+          "cls": "H3",
+          "size": "16px",
+          "weight": "600",
+          "sample": "Zotero 文献管理↗"
+        },
+        {
+          "cls": "P",
+          "size": "16px",
+          "weight": "400",
+          "sample": "把论文、网页和阅读笔记整"
+        },
+        {
+          "cls": "STRONG",
+          "size": "13px",
+          "weight": "500",
+          "sample": "软件免费；扩容另计"
+        },
+        {
+          "cls": "SPAN",
+          "size": "13px",
+          "weight": "400",
+          "sample": "开源工具"
+        },
+        {
+          "cls": "scope-chip",
+          "size": "13px",
+          "weight": "400",
+          "sample": "范围待确认"
+        },
+        {
+          "cls": "portal-state",
+          "size": "13px",
+          "weight": "400",
+          "sample": "官方信息已核对"
+        }
+      ]
+    },
+    "tablet768": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "pageHeight": 5162,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "catalogTop": 630,
+      "searchTop": 284,
+      "firstRowTop": 732,
+      "firstRowHeight": 173,
+      "rowCount": 12,
+      "modules": [
+        {
+          "id": null,
+          "cls": "portal-search-section",
+          "top": 150,
+          "height": 269
+        },
+        {
+          "id": null,
+          "cls": "portal-scenarios",
+          "top": 450,
+          "height": 145
+        },
+        {
+          "id": "catalog",
+          "cls": "portal-catalog",
+          "top": 630,
+          "height": 2254
+        },
+        {
+          "id": "updates",
+          "cls": "portal-updates",
+          "top": 2940,
+          "height": 213
+        },
+        {
+          "id": "featured",
+          "cls": "portal-featured",
+          "top": 3209,
+          "height": 447
+        },
+        {
+          "id": null,
+          "cls": "portal-tools",
+          "top": 3706,
+          "height": 741
+        },
+        {
+          "id": null,
+          "cls": "portal-trust",
+          "top": 4502,
+          "height": 311
+        }
+      ],
+      "duplicateTitles": [
+        [
+          "Zotero 文献管理",
+          3
+        ],
+        [
+          "LibreOffice 办公套件",
+          2
+        ],
+        [
+          "GIMP 图像编辑",
+          2
+        ],
+        [
+          "VLC 媒体播放器",
+          2
+        ]
+      ],
+      "rowClickableRatio": 0.026,
+      "rowWidth": 716,
+      "linkWidth": 135,
+      "chipRows": 1,
+      "chipCount": 6,
+      "firstChipHeight": 44,
+      "fonts": [
+        {
+          "cls": "H3",
+          "size": "16px",
+          "weight": "600",
+          "sample": "Zotero 文献管理↗"
+        },
+        {
+          "cls": "P",
+          "size": "16px",
+          "weight": "400",
+          "sample": "把论文、网页和阅读笔记整"
+        },
+        {
+          "cls": "STRONG",
+          "size": "13px",
+          "weight": "500",
+          "sample": "软件免费；扩容另计"
+        },
+        {
+          "cls": "SPAN",
+          "size": "13px",
+          "weight": "400",
+          "sample": "开源工具"
+        },
+        {
+          "cls": "scope-chip",
+          "size": "13px",
+          "weight": "400",
+          "sample": "范围待确认"
+        },
+        {
+          "cls": "portal-state",
+          "size": "13px",
+          "weight": "400",
+          "sample": "官方信息已核对"
+        }
+      ]
+    },
+    "mobile375": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "pageHeight": 6717,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "catalogTop": 877,
+      "searchTop": 408,
+      "firstRowTop": 976,
+      "firstRowHeight": 289,
+      "rowCount": 12,
+      "modules": [
+        {
+          "id": null,
+          "cls": "portal-search-section",
+          "top": 231,
+          "height": 324
+        },
+        {
+          "id": null,
+          "cls": "portal-scenarios",
+          "top": 580,
+          "height": 270
+        },
+        {
+          "id": "catalog",
+          "cls": "portal-catalog",
+          "top": 877,
+          "height": 3640
+        },
+        {
+          "id": "updates",
+          "cls": "portal-updates",
+          "top": 4572,
+          "height": 210
+        },
+        {
+          "id": "featured",
+          "cls": "portal-featured",
+          "top": 4817,
+          "height": 500
+        },
+        {
+          "id": null,
+          "cls": "portal-tools",
+          "top": 5352,
+          "height": 491
+        },
+        {
+          "id": null,
+          "cls": "portal-trust",
+          "top": 5878,
+          "height": 311
+        }
+      ],
+      "duplicateTitles": [
+        [
+          "Zotero 文献管理",
+          3
+        ],
+        [
+          "LibreOffice 办公套件",
+          2
+        ],
+        [
+          "GIMP 图像编辑",
+          2
+        ],
+        [
+          "VLC 媒体播放器",
+          2
+        ]
+      ],
+      "rowClickableRatio": 0.033,
+      "rowWidth": 339,
+      "linkWidth": 135,
+      "chipRows": 2,
+      "chipCount": 6,
+      "firstChipHeight": 44,
+      "fonts": [
+        {
+          "cls": "H3",
+          "size": "16px",
+          "weight": "600",
+          "sample": "Zotero 文献管理↗"
+        },
+        {
+          "cls": "P",
+          "size": "14px",
+          "weight": "400",
+          "sample": "把论文、网页和阅读笔记整"
+        },
+        {
+          "cls": "STRONG",
+          "size": "13px",
+          "weight": "500",
+          "sample": "软件免费；扩容另计"
+        },
+        {
+          "cls": "SPAN",
+          "size": "13px",
+          "weight": "400",
+          "sample": "开源工具"
+        },
+        {
+          "cls": "scope-chip",
+          "size": "13px",
+          "weight": "400",
+          "sample": "范围待确认"
+        },
+        {
+          "cls": "portal-state",
+          "size": "13px",
+          "weight": "400",
+          "sample": "官方信息已核对"
+        }
+      ]
+    },
+    "tabOrder": {
+      "stops": [
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "portal-skip",
+          "text": "跳到主要内容",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 8
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "portal-brand",
+          "text": "三三江资源同学们的开放工具书架",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 18
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "current",
+          "text": "资源目录",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 24
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "",
+          "text": "使用指南",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 24
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "",
+          "text": "收录说明",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 24
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "",
+          "text": "反馈与推荐",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 24
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "portal-admin",
+          "text": "管理入口 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 24
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "shelf-link filter-button active",
+          "text": "全部资源12",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 227
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "shelf-link filter-button",
+          "text": "写作阅读2",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 278
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "shelf-link filter-button",
+          "text": "编程开发3",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 329
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "shelf-link filter-button",
+          "text": "设计创作3",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 380
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "shelf-link filter-button",
+          "text": "课程学习2",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 431
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "shelf-link filter-button",
+          "text": "效率协作2",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 482
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "",
+          "text": "精选工具",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 549
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "",
+          "text": "核验与使用条件",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 593
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "",
+          "text": "了解收录标准",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 840
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "intro-about",
+          "text": "先看使用条件 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 172
+        },
+        {
+          "tag": "INPUT",
+          "id": "search",
+          "cls": "",
+          "text": "",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 258
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "",
+          "text": "查找资源",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 257
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "",
+          "text": "论文写作",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 326
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "",
+          "text": "编程入门",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 326
+        },
+        {
+          "tag": "BUTTON",
+          "id": null,
+          "cls": "",
+          "text": "录屏",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 326
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "scenario-link",
+          "text": "文写好一篇报告文献、阅读与排版",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 466
+        },
+        {
+          "tag": "A",
+          "id": null,
+          "cls": "scenario-link",
+          "text": "码开始写代码编程、版本与开发",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "boxShadow": "none",
+          "visible": true,
+          "top": 466
+        }
+      ]
+    },
+    "noJs": {
+      "rowsWhenPlainLoad": 12,
+      "emptyStateHidden": true,
+      "afterGetSubmit": {
+        "rows": 12,
+        "visibleRows": 12,
+        "countText": "共 12 项",
+        "categoryButtons": 6,
+        "categoryAnchors": 0,
+        "searchValue": ""
+      }
+    },
+    "decisionPath": {
+      "inRow": {
+        "rowText": "Zotero 文献管理↗ 把论文、网页和阅读笔记整理进同一个文献库，写课程论文时快速生成引用与参考文献。 写作阅读 门槛待确认 论文写作 文献管理 软件免费；扩容另计 开源工具 范围待确认 查看使用条件 官方信息已核对 2026-10-20",
+        "hasCost": true,
+        "hasCheckedDate": true,
+        "hasScope": true,
+        "linksInRow": [
+          {
+            "text": "Zotero 文献管理↗",
+            "href": "/resources/zotero/"
+          },
+          {
+            "text": "查看使用条件",
+            "href": "/resources/zotero/#conditions"
+          }
+        ]
+      },
+      "condHref": "/resources/zotero/#conditions",
+      "afterSearch": {
+        "scrollY": 0,
+        "countText": "共 1 项",
+        "countTop": 585,
+        "visibleRows": 1,
+        "liveRegionAnnounced": "polite"
+      },
+      "afterEmpty": {
+        "scrollY": 0,
+        "emptyVisible": true,
+        "emptyTop": 678
+      }
+    },
+    "semantics": {
+      "tables": 0,
+      "lists": 1,
+      "rowLands": [
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE",
+        "ARTICLE"
+      ],
+      "columnLabels": [
+        {
+          "ariaHidden": "true",
+          "text": "资源与用途费用与条件资料状态"
+        }
+      ],
+      "headingOutline": [
+        "H1:为学习，找到好工具。",
+        "H2:按你要做的事找",
+        "H2:资源目录",
+        "H3:Zotero 文献管理↗",
+        "H3:LibreOffice 办公套件↗",
+        "H3:GIMP 图像编辑↗",
+        "H3:Inkscape 矢量绘图↗",
+        "H3:Blender 三维创作↗",
+        "H3:VLC 媒体播放器↗",
+        "H3:OBS Studio 录屏直播↗",
+        "H3:Git 版本管理↗",
+        "H3:Python 编程语言↗",
+        "H3:MIT OpenCourseWare",
+        "H3:国家高等教育智慧教育平台↗",
+        "H3:GitHub Education 学",
+        "H3:没有找到匹配的资源",
+        "H2:反馈已处理",
+        "H3:11111111111111",
+        "H2:先认识一个好工具",
+        "H3:Zotero 文献管理",
+        "H2:打开之前，先看一眼",
+        "H3:Zotero 文献管理",
+        "H3:LibreOffice 办公套件",
+        "H3:GIMP 图像编辑",
+        "H3:VLC 媒体播放器",
+        "H2:条件透明，才值得收藏。"
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV[主要导航]",
+        "MAIN",
+        "ASIDE[资源导航]",
+        "NAV[按学习场景筛选]",
+        "FOOTER",
+        "NAV[页脚导航]"
+      ],
+      "anchorToFeaturedExists": true,
+      "categoryButtons": [
+        {
+          "tag": "BUTTON",
+          "pressed": "true",
+          "text": "全部资源12"
+        },
+        {
+          "tag": "BUTTON",
+          "pressed": "false",
+          "text": "写作阅读2"
+        },
+        {
+          "tag": "BUTTON",
+          "pressed": "false",
+          "text": "编程开发3"
+        },
+        {
+          "tag": "BUTTON",
+          "pressed": "false",
+          "text": "设计创作3"
+        },
+        {
+          "tag": "BUTTON",
+          "pressed": "false",
+          "text": "课程学习2"
+        },
+        {
+          "tag": "BUTTON",
+          "pressed": "false",
+          "text": "效率协作2"
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "contrast": {
+    "h1": {
+      "selector": "h1",
+      "fontSize": "36px",
+      "fontWeight": "600",
+      "color": "rgb(32, 59, 43)",
+      "backgrounds": [
+        {
+          "tag": "H1",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-intro",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "portal-search-section",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "为学习，找到好工具。",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 12.2,
+      "large": true,
+      "min": 3
+    },
+    "summary": {
+      "selector": ".portal-resource-description > p",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(82, 104, 90)",
+      "backgrounds": [
+        {
+          "tag": "P",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-description",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "portal-resource",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-list",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "把论文、网页和阅读笔记整理进同一个文献库，写课程论文时快速生",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.02,
+      "large": false,
+      "min": 4.5
+    },
+    "tag": {
+      "selector": ".portal-resource-tags > span",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(36, 92, 66)",
+      "backgrounds": [
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-tags",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-description",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "portal-resource",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-list",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "写作阅读",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.82,
+      "large": false,
+      "min": 4.5
+    },
+    "cost": {
+      "selector": ".portal-resource-cost strong",
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(32, 59, 43)",
+      "backgrounds": [
+        {
+          "tag": "STRONG",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-cost",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "portal-resource",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-list",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "软件免费；扩容另计",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 12.2,
+      "large": false,
+      "min": 4.5
+    },
+    "kind": {
+      "selector": ".portal-resource-cost > span",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(82, 104, 90)",
+      "backgrounds": [
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-cost",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "portal-resource",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-list",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "开源工具",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.02,
+      "large": false,
+      "min": 4.5
+    },
+    "state": {
+      "selector": ".portal-resource-state > span",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(82, 104, 90)",
+      "backgrounds": [
+        {
+          "tag": "SPAN",
+          "cls": "portal-state",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-state",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "portal-resource",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-list",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "官方信息已核对",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.02,
+      "large": false,
+      "min": 4.5
+    },
+    "date": {
+      "selector": ".portal-resource-state > span + span",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(82, 104, 90)",
+      "backgrounds": [
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-state",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "portal-resource",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "cls": "portal-resource-list",
+          "bg": "rgb(255, 255, 255)"
+        }
+      ],
+      "text": "2026-10-20",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.02,
+      "large": false,
+      "min": 4.5
+    },
+    "stateDot": {
+      "width": "137px",
+      "height": "21.4375px",
+      "display": "flex",
+      "before": "rgb(36, 92, 66)",
+      "color": "rgb(82, 104, 90)",
+      "font": "13px"
+    },
+    "focusStyle": [
+      "a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--portal-green); outline-offset: 4px; }",
+      ".portal-skip:focus { transform: none; color: var(--portal-white); }",
+      ".sponsor-slot a:focus-visible { outline: 3px solid var(--portal-green, #245c42); outline-offset: 3px; }"
+    ]
+  }
+}

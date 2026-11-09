@@ -1,0 +1,1493 @@
+/* ==========================================================================
+   前台内页 · C 视觉系统（R2）
+   --------------------------------------------------------------------------
+   作用对象：/about/ /updates/ /feedback/ /404 /guides/ /guides/[slug]/
+             /resources/[id]/ /scenarios/[id]/（含 admin 草稿预览，因为它用的是
+             公开 Layout + 同一批组件，预览就该长得跟公开页一样）。
+
+   三条硬约束（决定了下面所有写法）：
+   1) 只有「被内页页面 import」才生效 —— 首页 ledger.css 一行不动，后台
+      admin.css / sponsor.css 一行不动。回滚 = 删掉页面的 `import pages.css`。
+   2) 所有规则都挂在 `.page` 命名空间下（选择器形如 `.page .btn`，特异性 ≥
+      (0,2,0)），因此不可能覆盖旧的 `.portal-*` / `.page-title` / `.facts`
+      单片规则，包括 admin/security.astro 还在用的 `.facts`。
+   3) 新增 token 只在 `.page { }` 内声明，不写 `:root` —— 内页的排版刻度不会
+      泄漏到首页、内页之间互相独立，也不会改变后台任何计算样式。
+
+   视觉口径沿用 docs/design/ui-refresh/02-design-system.md：
+   - 层级靠字号与字重，颜色只降噪；正文 ≥ 4.5:1；
+   - 分区靠 1px 线（区块标题上方一条 `--ink` 实线 = 「档案线」签名元素），
+     不用整块色底；
+   - 圆角只给控件，列表行与表格保持直角；
+   - 标题区轻微入场，其余动效用于交互反馈；
+   - prefers-reduced-motion 由 site.css 的全局规则兜底，本文件再对
+     位移类反馈显式关一次（反馈保留、动画归零）。
+   ========================================================================== */
+
+.page {
+  /* ── 新增 token（仅内页作用域）─────────────────────────────────────────
+     与设计口 07-r2-visual-system.md §10 的对齐结果（6 项分歧逐条定案）：
+
+     | 项        | 定案                                                      |
+     |-----------|-----------------------------------------------------------|
+     | 行宽单位  | 用 em：34em = 34 个汉字；ch 依赖「0」字形，Inter/Noto 差 3 字|
+     | 正文字号  | 15px / 1.85 保留（与事实值同密度；h3 拉到 17 拉开层级）     |
+     | h3        | 17px（15.5 与正文只差 0.5px，层级只靠字重）                 |
+     | h2        | 19px，明确是「文档页例外」（02 §1.6 记 26、旧页 22）        |
+     | 页框      | 双档：列表/说明页 1120，长文页 1040                        |
+     | 危险色    | 文字 #92332d（纸面 7.48）、填充 #973434（白字 7.35）        |
+
+     字阶三级 40 / 19 / 17（2.1× / 1.12×），h1 与首页 .ledger-intro h1 同一
+     表达式，跨页切换不跳号；11.5px 是全站最小字号地板。 */
+  --page-max: 1120px; /* 列表/说明页（含右侧摘要） */
+  --page-max-doc: 1040px; /* 长文页（含右侧目次） */
+  --aside-w: 300px;
+  --toc-w: 188px;
+  --measure: 34em; /* 长文行宽 = 34 个汉字（em 在 CJK 恒等于 1 字） */
+  --measure-lead: 34em;
+  --fs-title: clamp(30px, 2.6vw, 40px);
+  --fs-h2: 19px;
+  --fs-h3: 17px;
+  --fs-lead: 16.5px;
+  --fs-body: 15px;
+  --fs-meta: 12.5px;
+  --fs-label: 11.5px;
+  --lh-body: 1.85;
+  --block: 56px; /* 区块之间 */
+  --block-sm: 40px; /* ≤860 的区块间距 */
+  --t-slow: 300ms; /* 标题下划线（与首页 300ms 对齐） */
+  --danger-ink: #92332d; /* 错误文字：纸面 7.48:1（= admin.css .error 文字色） */
+  --danger-fill: #973434; /* 危险按钮底：白字 7.35:1（= admin.css .danger 底色） */
+  --danger-line: #d8b4ae;
+  --h-control: 44px; /* 输入/选择/主按钮最小高 */
+
+  width: min(var(--page-max), 100%);
+  margin-inline: auto;
+  padding: var(--s6) var(--portal-gutter) var(--s10);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.page--doc {
+  width: min(var(--page-max-doc), 100%);
+}
+
+/* ---------------- 面包屑 ----------------
+   12.5px + 24px 触控高度：UX 走查在 /resources/<id>/ 上量到 12 个 20px 高的
+   独立入口（面包屑 2 + 本页目录 5 + 页脚 5），WCAG 2.5.8 要求 ≥24px。 */
+.page-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s2);
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+.page-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.page-crumbs li + li::before {
+  content: "/";
+  color: var(--ink-4);
+}
+.page-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page-crumbs a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+}
+.page-crumbs [aria-current="page"] {
+  color: var(--ink-2);
+}
+
+/* 编号/分类名小字：mono + tabular-nums，11.5px 仍是全站最小字号地板 */
+.page-eyebrow {
+  margin: 0 0 calc(var(--s2) * -1);
+  color: var(--ink-3);
+  font: 400 var(--fs-meta) / 1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------- 页头 ----------------
+   h1 只放标题文本：可访问名称、SEO 与 tests/browser.mjs:135 的
+   `h1.textContent === resource.title` 都依赖"h1 里没有别的字"。
+   分类、类型、门槛、范围一律放到 h1 之后的 .page-meta / .page-tags。 */
+.page-head {
+  display: grid;
+  gap: var(--s3);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page:not(.preview-bar + .page) .page-head > :is(.page-title, .page-lead) {
+    animation: page-heading-in 180ms var(--ease);
+  }
+}
+@keyframes page-heading-in {
+  from {
+    opacity: 0.9;
+    transform: translateY(4px);
+  }
+}
+.page-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.page-lead {
+  max-width: var(--measure-lead);
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+}
+.page-lead :where(a) {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page-lead :where(a):hover {
+  color: var(--accent);
+}
+
+/* 元数据行：分类 / 类型 / 计数 / 日期。12.5px，`·` 分隔，靠字号降噪不靠颜色 */
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+.page-meta > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.page-meta > *:not(:last-child)::after {
+  content: "·";
+  margin-left: var(--s3);
+  color: var(--ink-4);
+}
+.page-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page-meta a:hover {
+  color: var(--accent);
+}
+
+/* 标签行：分类 / 类型 / 门槛 / 范围 / 用途标签（无背景，只有分隔符） */
+.page-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+/* 不用 "·" 前缀分隔：窄屏换行时行首会多出一个孤立的点。
+   12px 间距 + 标签自身边界已经足够区分。 */
+
+/* ---------------- 主体骨架 ----------------
+   桌面：正文 + 右侧摘要/目次；≤1000 收成单列，摘要条移到正文之前
+   （与旧版 .detail-aside{order:-1} 行为一致，不新增阅读顺序缺口）。 */
+.page-body {
+  display: block;
+  margin-top: var(--block-sm);
+  min-width: 0;
+}
+.page-body--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  gap: clamp(28px, 3.4vw, 56px);
+  align-items: start;
+}
+.page-body--split > .page-aside {
+  grid-column: 2;
+  grid-row: 1;
+}
+.page-body--split > :not(.page-aside) {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.page-body--toc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--toc-w);
+  gap: clamp(28px, 3.4vw, 56px);
+  align-items: start;
+}
+/* 目次在 DOM 里排在正文之前（读屏与键盘先拿到"这一页有什么"），
+   但视觉上落在右列；≤1000 收成一列时自然回到正文上方。 */
+.page-body--toc > .page-toc {
+  grid-column: 2;
+  grid-row: 1;
+}
+.page-body--toc > .page-main {
+  grid-column: 1;
+  grid-row: 1;
+}
+.page-main {
+  min-width: 0;
+}
+
+/* ---------------- 区块 ----------------
+   「档案线」：每个 h2 上方一根 1px --ink 实线 + 8px 视觉留白。
+   长文页因此有一组稳定的水平刻度，和首页表格顶端那根线同源。 */
+.page-section + .page-section,
+.page-section + .page-aside,
+.page-actions-after {
+  margin-top: var(--block);
+}
+/* 动作行之后紧跟区块时也要留白，否则按钮会贴在下一根实线上（404 实测） */
+.page-actions + .page-section,
+.page-actions + .page-body,
+.page-body + .page-actions {
+  margin-top: var(--block);
+}
+.page-section {
+  scroll-margin-top: var(--s5);
+}
+/* 区块标题已经有一条 --ink 实线，紧跟其后的表格式列表不再叠第二条深线
+   （/scenarios/ 的「资源（2）」实测出现过两条平行深线） */
+.page-section > h2 + .page-rows,
+.page-section > h2 + .page-facts,
+.page-section > h2 + .page-chips {
+  border-top: 0;
+}
+/* 详情页的横向目录条已经有一条底线，紧跟其后的第一个 h2 不再叠第二条 */
+.page-toc--bar + .page-section > h2 {
+  border-top: 0;
+  padding-top: 0;
+}
+.page-section > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  margin: 0 0 var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--ink);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  scroll-margin-top: var(--s5);
+}
+.page-section__num {
+  font: 400 var(--fs-label) / 1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.page-section > h3 {
+  margin: var(--s5) 0 var(--s2);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------------- 长文 ----------------
+   markdown 产物挂在 .prose 下（旧类名 .markdown-body 的绿色皮肤不再参与）。
+   行宽 66ch、行高 1.85、正文 --ink-2（8.35:1），强调才用 --ink。 */
+.prose {
+  max-width: var(--measure);
+}
+.prose > *:first-child {
+  margin-top: 0;
+}
+.prose p {
+  margin: 0 0 var(--s3);
+  color: var(--ink-2);
+}
+.prose h2 {
+  margin: var(--s6) 0 var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.prose h3 {
+  margin: var(--s5) 0 var(--s2);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--s4);
+  padding-left: 1.2em;
+  color: var(--ink-2);
+}
+.prose li {
+  margin-block: 5px;
+}
+.prose li::marker {
+  color: var(--ink-4);
+}
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+}
+.prose code {
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  background: var(--surface-3);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.prose pre {
+  margin: var(--s4) 0;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  overflow-x: auto;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.prose blockquote {
+  margin: var(--s4) 0;
+  padding: 2px 0 2px var(--s4);
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose hr {
+  margin: var(--s6) 0;
+  border: 0;
+  height: 1px;
+  background: var(--line);
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+/* 表格是长文里唯一允许横向滚动的块；禁止让 <table> 撑破 320px 视口 */
+.prose table {
+  width: 100%;
+  margin: var(--s4) 0;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.prose th,
+.prose td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.prose td {
+  color: var(--ink-2);
+}
+
+/* ---------------- 事实表（dl）----------------
+   用 hairline 分隔的二维表，不用「白卡铺在浅底上」——那正是旧内页的模板味来源。 */
+.page-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.page-facts > div {
+  padding: var(--s3) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.page-facts > div:nth-child(odd) {
+  padding-right: var(--s4);
+}
+.page-facts > div:nth-child(even) {
+  padding-left: var(--s4);
+  border-left: 1px solid var(--line);
+}
+.page-facts > div.is-wide {
+  grid-column: 1 / -1;
+  padding-left: 0;
+  border-left: 0;
+}
+.page-facts dt {
+  margin-bottom: 4px;
+  color: var(--ink-3);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.page-facts dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* 三列事实表（/about/ 的三个定义）：
+   与两列版同源，只是把"左右分栏"换成"等宽三栏"，≤860 回到单列。 */
+.page .page-facts--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.page .page-facts--3 > div,
+.page .page-facts--3 > div:nth-child(odd),
+.page .page-facts--3 > div:nth-child(even) {
+  padding: var(--s3) var(--s4) var(--s3) 0;
+  border-left: 0;
+}
+.page .page-facts--3 > div + div {
+  padding-left: var(--s4);
+  border-left: 1px solid var(--line);
+}
+
+/* 图片授权清单：一行一条，不占两列，状态用 chip 而不是粗体字 */
+.page-credits {
+  margin: var(--s3) 0 0;
+  padding: 0 0 0 var(--s4);
+  border-left: 1px solid var(--line);
+  list-style: none;
+  display: grid;
+  gap: var(--s2);
+  max-width: 48em;
+}
+.page-credits li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--s2);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.page-credits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------- 步骤（ol）----------------
+   序号用 mono + tabular-nums：数字是数据，不是装饰；与首页表头/日期同源。 */
+.page-steps {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  max-width: var(--measure);
+}
+.page-steps li {
+  position: relative;
+  padding: 0 0 var(--s3) var(--s6);
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 1.8;
+  border-left: 1px solid var(--line);
+  margin-left: 7px;
+}
+.page-steps li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.page-steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  transform: translateX(-11px);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  font: 400 var(--fs-label) / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.page-steps :where(a) {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------- 行列表（ul + a）----------------
+   指南列表、场景资源、更新记录、相关资源共用。行是表语义：直角、hairline、
+   保持行的位置，通过底色和右侧箭头反馈。 */
+.page-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.page-rows > li {
+  border-bottom: 1px solid var(--line);
+}
+.page-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) var(--s2);
+  color: var(--ink);
+  transition: background-color 160ms ease-out;
+}
+a.page-row:is(:hover, :focus-visible, :active) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.page-row__main {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.page-row__title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+a.page-row:hover .page-row__title {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page-row__sub {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.page-row__sub :where(a, strong, em) {
+  color: inherit;
+  text-decoration: none;
+}
+.page-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+.page-row__meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page-row__meta a:hover {
+  color: var(--accent);
+}
+/* 日志行的正文不截断：处理记录的意义就在这段说明里 */
+.page-row__body {
+  margin: 4px 0 0;
+  max-width: 42em;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.page-row__arrow {
+  color: var(--ink-3);
+  font-size: 20px;
+  line-height: 1;
+  transition: color 160ms ease-out, transform 160ms var(--ease);
+}
+a.page-row:is(:hover, :focus-visible) .page-row__arrow {
+  color: var(--accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.page-row:hover .page-row__arrow {
+    transform: translateX(2px);
+  }
+}
+
+/* 日志行（处理记录）：日期独占一列，mono + tabular-nums，扫读时对齐 */
+.page-rows--log .page-row {
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+}
+.page-row__date {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-3);
+  font: 400 var(--fs-meta) / 1.6 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------- 段落旁注 / 提示条 ----------------
+   callout 用 1px 线 + 极浅底，不用整块深色带。--ok / --warn 语义色沿用 tokens。 */
+.page-callout {
+  margin: var(--s4) 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-left-width: 2px;
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.page-callout strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.page-callout p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.page-callout p + p {
+  margin-top: var(--s2);
+}
+.page-callout a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.page-callout--warn {
+  border-color: var(--warn-line);
+  border-left-color: var(--warn-ink);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+.page-callout--warn strong {
+  color: var(--warn-ink);
+}
+.page-callout--ok {
+  border-left-color: var(--ok);
+  background: var(--surface-2);
+}
+.page-callout--note {
+  border-left-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.page-note {
+  margin: var(--s3) 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.7;
+  max-width: 46em; /* 12.5px 的 46em ≈ 575px：注记比正文宽一档，但不是整行 */
+}
+
+/* ---------------- 图片与授权标记 ---------------- */
+.page-figure {
+  margin: 0 0 var(--block);
+}
+.page-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface-3);
+}
+.page-figure figcaption {
+  margin-top: var(--s2);
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.7;
+}
+.page-figure figcaption a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.page-figure .page-flag {
+  margin-top: var(--s2);
+}
+.page-flag {
+  display: block;
+  padding: 6px 10px;
+  border-left: 2px solid var(--warn-ink);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: var(--fs-meta);
+  line-height: 1.7;
+}
+/* ResourceImage 在图片不可渲染时输出的占位（只在"声明了图片但确实渲染不出来"时出现） */
+.page .media-missing {
+  display: block;
+  padding: var(--s4);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+}
+
+/* ---------------- 右侧摘要 / 目次 ---------------- */
+.page-aside {
+  position: sticky;
+  top: var(--s4);
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--ink);
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.7;
+  min-width: 0;
+}
+.page-aside__cost {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.page-aside__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.page-aside p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.page-aside .btn {
+  width: 100%;
+  justify-content: space-between;
+}
+.page-aside--resource {
+  gap: var(--s3);
+  border: 0;
+  border-top: 2px solid var(--accent);
+  background: var(--accent-quiet);
+}
+.page-resource-summary {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+}
+.page-resource-verification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--s3);
+}
+.page-resource-verification time {
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+.page-resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+}
+.page-aside--resource .page-resource-actions .btn {
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.page .page-resource-actions .page-link-sm {
+  min-height: 36px;
+}
+/* 独立的小号文字入口（不是正文行内链接）：补足 24px 触控高度（WCAG 2.5.8） */
+.page .page-link-sm {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page .page-link-sm:hover {
+  color: var(--accent);
+}
+
+/* 本页目录：外框只有一条左线，不抢标题层级 */
+.page-toc {
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  padding-left: var(--s3);
+  border-left: 1px solid var(--line);
+  margin-bottom: var(--block-sm);
+  position: sticky;
+  top: var(--s4);
+}
+.page-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+.page-toc a:hover {
+  color: var(--accent);
+}
+.page-toc a[aria-current="true"] {
+  color: var(--ink);
+}
+.page-toc__label {
+  margin: 0 0 4px;
+  color: var(--ink-3);
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+}
+
+/* 详情页的「本页目录」是横向条：它和右侧摘要同为导航，但不该再占一列 */
+.page .page-toc--bar {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  margin-bottom: var(--s5);
+  padding: 0 0 var(--s2);
+  border-left: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------------- 空状态 ----------------
+   两种：站点/列表本来就没有内容（不再是错误），筛选无结果（可重置）。
+   结构固定 3 步 + 2 动作，与首页 .ledger-empty 同源但不共用文件。 */
+.page-empty {
+  margin: var(--block-sm) 0 0;
+  padding: var(--s8) var(--s5);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.page-empty h2,
+.page-empty h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.page-empty p {
+  max-width: 28em;
+  margin: var(--s2) 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.page-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s5);
+}
+
+/* 场景切换：一排可点的方框，不是卡片网格（卡片会让人以为有更多信息） */
+.page-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+  transition: background-color var(--t-fast) linear, border-color var(--t-fast) linear;
+}
+.page-chips a:hover {
+  border-color: var(--ink-4);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.page-chips .glyph {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* ---------------- 动作行 ---------------- */
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s5);
+}
+.page-actions .page-note {
+  margin: 0;
+}
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--block);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: var(--fs-label);
+  line-height: 1.7;
+}
+.page-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.page-foot a:hover {
+  color: var(--accent);
+}
+
+/* ---------------- 404 ----------------
+   不做居中大标题 + 三个图标：编号放在左边距里当刻度，标题与出口左对齐，
+   和信息页共用同一条基线。 */
+.page--error .page-error__code {
+  margin: 0 0 var(--s3);
+  color: var(--ink-4);
+  font: 400 var(--fs-meta) / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.page--error .page-title {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+
+/* ---------------- 表单 ----------------
+   状态齐备：default / hover / focus-visible / :user-invalid / disabled
+   （提交中由脚本加 disabled + aria-busy，见 feedback.astro 的脚本）。 */
+.page-form {
+  display: grid;
+  gap: var(--s4);
+  max-width: 620px;
+  min-width: 0;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field > label {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.field > label .field__req {
+  margin-left: 4px;
+  color: var(--ink-3);
+  font-weight: 400;
+  font-size: var(--fs-label);
+}
+.page .field :where(input, select, textarea) {
+  width: 100%;
+  min-height: var(--h-control);
+  padding: 10px 12px;
+  border: 1px solid var(--ink-4); /* 1.4.11：控件边界需 ≥3:1，--line-strong 只有 1.49 */
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: 15px/1.5 var(--font-ui);
+  transition: border-color var(--t-fast) linear, background-color var(--t-fast) linear;
+}
+.page .field textarea {
+  min-height: 168px;
+  resize: vertical;
+  line-height: 1.7;
+}
+.page .field :where(input, select, textarea):hover {
+  border-color: var(--ink-3);
+}
+.page .field :where(input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+.page .field :where(input, select, textarea):user-invalid {
+  border-color: var(--danger-ink);
+  background: color-mix(in srgb, var(--danger-ink) 3%, #fff);
+}
+/* 脚本写入的 aria-invalid：Safari <16.4 没有 :user-invalid，靠这条兜住红边 */
+.page .field :where(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--danger-ink);
+  background: color-mix(in srgb, var(--danger-ink) 3%, #fff);
+}
+.field__hint {
+  color: var(--ink-3);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+.field > .field__error {
+  color: var(--danger-ink);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: 1.6;
+}
+/* 蜜罐字段：留在 DOM 里给机器人填，视觉与无障碍树都隐藏（不用 display:none，
+   否则部分机器人会跳过）。 */
+.page .field--trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.form-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.form-status:empty {
+  display: none;
+}
+.form-status:not(:empty) {
+  padding: 10px 12px;
+  border-left: 2px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.form-status[data-state="pending"] {
+  border-left-color: var(--line-strong);
+}
+.form-status[data-state="ok"] {
+  border-left-color: var(--ok);
+  color: var(--ok);
+}
+.form-status[data-state="error"] {
+  border-left-color: var(--danger-ink);
+  color: var(--danger-ink);
+}
+.page-form .btn[type="submit"] {
+  position: relative;
+}
+.page-form .btn[type="submit"][aria-busy="true"] {
+  transition: none;
+}
+.page-form .btn[type="submit"][aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 3px;
+  margin-block: auto;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-form .btn[type="submit"][aria-busy="true"]::after {
+    animation: feedback-pending 800ms linear 150ms infinite;
+  }
+}
+@keyframes feedback-pending {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------------- 原子组件 ----------------
+   与首页 .ledger-btn / .ledger-chip / .ledger-state 同源同值，但不共用文件：
+   内页不下载首页那 1300 行布局。合流方式见交接（R3 可抽 primitives.css）。 */
+.page .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ink-4);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out,
+    transform 150ms ease-out;
+}
+.page .btn:hover {
+  border-color: var(--ink-3);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.page .btn:not([disabled], [aria-disabled="true"]):active {
+  transform: translateY(1px) scale(0.99);
+}
+.page .btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.page .btn--primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: #fff;
+}
+.page .btn--ghost {
+  border-color: transparent;
+  background: none;
+  color: var(--ink-2);
+  padding-inline: 0;
+}
+.page .btn--ghost:hover {
+  border-color: transparent;
+  background: none;
+  color: var(--accent);
+}
+.page .btn[disabled],
+.page .btn[aria-disabled="true"] {
+  border-color: var(--line);
+  background: var(--surface-3);
+  color: var(--ink-3);
+  cursor: progress;
+}
+.page .btn[disabled]:hover {
+  border-color: var(--line);
+  background: var(--surface-3);
+  color: var(--ink-3);
+}
+
+.page .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  color: var(--ink-2);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.page .chip--accent {
+  border-color: var(--accent-line);
+  background: var(--accent-quiet);
+  color: var(--accent);
+}
+.page .chip--quiet {
+  border-color: transparent;
+  padding-inline: 0;
+  color: var(--ink-3);
+}
+
+/* 状态：6px 圆点 + 12px 文案（色觉障碍靠文案区分，颜色只做二次强化） */
+.page .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+.page .state__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.page .state--warn {
+  color: var(--warn-ink);
+}
+.page .state--warn .state__dot {
+  background: var(--warn-ink);
+}
+.page .state--danger {
+  color: var(--danger-ink);
+}
+.page .state--danger .state__dot {
+  background: var(--danger-ink);
+}
+
+.page .badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-xs);
+  background: var(--accent-quiet);
+  color: var(--accent);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.page .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 焦点环：2px 强调色 + 2px 偏移（与首页 .ledger :focus-visible 一致） */
+.page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* ---------------- 断点 ----------------
+   1280 / 1000 / 860 / 600 四档，每档重新排版（不用 scale、不用隐藏文本）。
+   375 / 768 / 1440 是设计系统要求的三档，1000 与 860 是过渡档，避免
+   900–1100 之间出现"侧栏还在、正文已挤"的带。 */
+@media (max-width: 1280px) {
+  .page {
+    --page-max: 100%;
+    --aside-w: 278px;
+    --toc-w: 172px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .page-body--split,
+  .page-body--toc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+  /* 单列：aside 在 DOM 里排在正文之前（详情页）或之后（反馈页的说明），
+     两种情况都不需要 order —— 顺序就是 DOM 顺序，读屏与视觉一致。 */
+  .page-body--split > .page-aside,
+  .page-body--split > :not(.page-aside) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .page-aside {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    align-items: center;
+    border-top-width: 2px;
+  }
+  .page-aside .btn {
+    width: auto;
+    justify-self: start;
+  }
+  .page-aside--resource {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-resource-actions {
+    justify-content: flex-end;
+  }
+  .page-body--toc > .page-toc {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .page-body--toc > .page-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .page-toc {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s4);
+    margin-bottom: 0;
+    padding: 0 0 var(--s2);
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-toc__label {
+    width: 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  .page {
+    --block: var(--block-sm);
+    --measure: 100%;
+  }
+  .page-facts,
+  .page .page-facts--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page .page-facts--3 > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .page-facts > div,
+  .page-facts > div:nth-child(odd),
+  .page-facts > div:nth-child(even) {
+    padding-inline: 0;
+    border-left: 0;
+  }
+  .page-rows--log .page-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    --fs-lead: 16px;
+    padding-top: var(--s4);
+    padding-bottom: var(--s8);
+  }
+  .page-title {
+    font-size: 30px;
+  }
+  .page-lead {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .page-row {
+    column-gap: var(--s2);
+  }
+  .page-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-aside .btn {
+    width: 100%;
+  }
+  .page--resource > .page-body {
+    margin-top: var(--s4);
+  }
+  .page-aside--resource {
+    gap: var(--s2);
+    padding: 14px;
+  }
+  .page--resource .page-toc--bar {
+    margin-bottom: var(--s3);
+  }
+  .page-resource-actions {
+    justify-content: space-between;
+  }
+  .page .page-resource-actions .page-link-sm {
+    min-height: 44px;
+  }
+  .page-empty {
+    padding: var(--s6) 0;
+  }
+  .page .btn {
+    min-height: 44px; /* 触控目标 ≥44px（WCAG 2.5.5） */
+  }
+  .page-form .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .page-toc--chapters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s3);
+    padding: var(--s2) var(--s3);
+    border: 0;
+    background: var(--surface-2);
+  }
+  .page-toc--chapters .page-toc__label {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .page-toc--chapters a {
+    min-height: 32px;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------------- reduced-motion ----------------
+   site.css:1227 已把全站 transition / animation 归零；这里再显式关掉两处
+   「位移」反馈，避免某些实现把 transform 留在终态之外的样子。 */
+@media (prefers-reduced-motion: reduce) {
+  .page .btn:not([disabled], [aria-disabled="true"]):active {
+    transform: none;
+  }
+  .page .btn,
+  .page-row,
+  .page .field :where(input, select, textarea) {
+    transition: none;
+  }
+}
+
+@media print {
+  .page-aside,
+  .page-toc {
+    display: none;
+  }
+  .page {
+    padding: 0;
+    width: 100%;
+  }
+}

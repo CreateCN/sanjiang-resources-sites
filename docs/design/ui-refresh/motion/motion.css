@@ -1,0 +1,836 @@
+/* ==========================================================================
+   C · 档案 · 三档动效示范（保留原结构，只加运动）
+   --------------------------------------------------------------------------
+   1 = 克制：只做状态过渡与一次性入场
+   2 = 手感：弹性曲线 + FLIP + 数字滚动
+   3 = 编排：首屏编排 + 滚动进度 + 逐字标题
+   全部尊重 prefers-reduced-motion：动效归零，状态仍变。
+   ========================================================================== */
+
+@import url("../prototype/prototype.css");
+
+/* 展开/收起会改变行高：关掉滚动锚定，避免浏览器为了"保持视口内容不动"
+   在动画过程中反复补偿 scrollTop——那正是收起时"卡一下"的常见来源。 */
+html {
+  overflow-anchor: none;
+}
+
+/* ---------------- 动效 tokens ---------------- */
+:root {
+  --m-dur-1: 120ms;
+  --m-dur-2: 200ms;
+  --m-dur-3: 320ms;
+  --m-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1); /* 减速，收尾干净 */
+  --m-ease-spring: cubic-bezier(0.16, 1, 0.3, 1); /* 强回弹收尾 */
+  --m-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --m-stagger: 24ms;
+}
+
+/* 入场前的初始态：js 没跑时也不能把内容藏死 */
+[data-motion] .m-rise,
+[data-motion] .m-fade {
+  opacity: 1;
+}
+
+html[data-motion].m-ready .m-rise {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+html[data-motion].m-ready .m-fade {
+  opacity: 0;
+}
+
+html[data-motion].m-ready .m-rise.is-in,
+html[data-motion].m-ready .m-fade.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- 公共：滚动条与侧栏底座 ---------------- */
+.sC .C-table {
+  position: relative;
+}
+
+/* 侧栏分类指示条：位置由 JS 用 transform 驱动，三档共用 */
+.sC .C-nav {
+  position: relative;
+}
+
+/* 分类的"药丸"底：整块随当前项平移，宽高一起变 */
+.C-nav__pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent-quiet);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 320ms var(--m-ease-spring), width 320ms var(--m-ease-spring),
+    height 320ms var(--m-ease-spring), opacity 140ms linear;
+}
+
+.C-rail__indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: transform var(--m-dur-2) var(--m-ease-out), height var(--m-dur-2) var(--m-ease-out),
+    opacity var(--m-dur-1) linear;
+}
+
+.sC .C-nav button[aria-pressed="true"]::before {
+  /* 指示条接管后，取消每项的静态竖线 */
+  display: none;
+}
+
+/* 选中项的底色交给药丸，按钮自己保持透明；hover 只作用于非选中项 */
+.sC .C-nav button[aria-pressed="true"],
+.sC .C-nav button[aria-pressed="true"]:hover {
+  background: transparent;
+}
+
+.sC .C-nav button:not([aria-pressed="true"]):hover {
+  background: var(--surface-2);
+}
+
+/* 点击反馈：按下时轻微内缩，松开回弹 */
+html[data-motion="2"] .C-nav button:active {
+  transform: scale(0.985);
+  transition: transform 90ms linear;
+}
+
+/* 分类计数：切换时短暂加粗，提示"这一项被选中了" */
+html[data-motion="2"] .C-nav button[aria-pressed="true"] b {
+  animation: nav-count 320ms var(--m-ease-spring);
+}
+
+@keyframes nav-count {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  55% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 平板/手机：分类变成横向 chip，竖线指示条没有意义，隐藏 */
+@media (max-width: 1080px) {
+  .C-rail__indicator,
+  .C-nav__pill {
+    display: none;
+  }
+
+  /* 平板/手机没有药丸，选中态回到 chip 自己的底色 */
+  .sC .C-nav button[aria-pressed="true"] {
+    background: var(--accent-quiet);
+  }
+
+  /* 移动端侧栏只占内容高度：桌面端为 sticky 100vh，这里必须显式收回，
+     否则任何一次样式覆盖失败都会在分类下面留出一整块空白。 */
+  .sC .C-rail {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start;
+  }
+}
+
+/* 手机：分类并入工具栏，侧栏整体隐藏；分类行可横向滚动，右缘渐隐 */
+@media (max-width: 600px) {
+  .sC .C-rail {
+    display: none !important;
+  }
+
+  .C-toolbar__chips {
+    flex: 1 1 100%;
+    order: -2;
+    min-width: 0;
+    height: auto;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .C-toolbar__chips .C-nav {
+    align-items: center;
+    height: auto;
+  }
+
+  .C-toolbar__chips .C-nav {
+    gap: 4px;
+  }
+
+  .C-toolbar__chips .C-nav button {
+    flex: 0 0 auto;
+    height: 35px;
+    min-height: 0;
+    align-self: center;
+    white-space: nowrap;
+  }
+
+  .C-toolbar__chips .C-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: 22px;
+    scroll-padding-inline: 12px 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+  }
+
+  .C-toolbar__chips .C-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .C-toolbar__chips .C-nav.is-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .sC .C-rail .C-nav {
+    padding-right: 22px;
+    scroll-padding-inline: 12px 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent 100%);
+  }
+
+  .sC .C-rail .C-nav.is-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* 收起时内容先走：90–100ms 内淡出，不再跟高度一起慢慢消失，
+   否则收起过程看起来像"内容卡在半空"。 */
+html[data-motion] .C-row.is-closing .C-panel > * {
+  opacity: 0 !important;
+  transition: opacity 100ms linear !important;
+  transition-delay: 0s !important;
+}
+
+/* 展开面板：外壳只负责裁剪，高度由 JS 用 WAAPI 动画。
+   不再对 grid-template-rows 做过渡——那会把每一帧都变成一次布局，
+   收起时尤其容易在"高度归零"与原生 details 关闭之间出现一次跳帧。 */
+.C-row__panelWrap {
+  overflow: hidden;
+}
+
+/* 事件：行左侧强调线随展开生长 */
+.C-row {
+  position: relative;
+}
+
+/* 行标题的下划线从 0 长到 100% */
+.sC .C-row__name strong {
+  position: relative;
+  width: fit-content;
+}
+
+.sC .C-row__name strong::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--m-dur-2) var(--m-ease-out);
+}
+
+.sC .C-row:hover .C-row__name strong::after {
+  transform: scaleX(1);
+}
+
+/* 标题下划线放慢：220ms 起笔、280ms 画完，晚于 150ms 的上浮 */
+html[data-motion="2"] .C-row__name strong::after {
+  transition: transform 300ms var(--m-ease-out);
+  transition-delay: 30ms;
+}
+
+/* 工具条搜索：聚焦时图标与底线 */
+.sC .C-toolbar__search {
+  position: relative;
+}
+
+.sC .C-toolbar__search svg {
+  transition: transform var(--m-dur-2) var(--m-ease-out), color var(--m-dur-1) linear;
+}
+
+.sC .C-toolbar__search:focus-within svg {
+  transform: scale(1.08);
+  color: var(--accent);
+}
+
+.sC .C-toolbar__search::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--m-dur-3) var(--m-ease-out);
+}
+
+.sC .C-toolbar__search:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* 工具条滚动后收紧 */
+.sC .C-toolbar {
+  transition: padding var(--m-dur-2) var(--m-ease-out), box-shadow var(--m-dur-2) var(--m-ease-out);
+}
+
+.sC .C-toolbar.is-scrolled {
+  box-shadow: 0 1px 0 var(--line), 0 8px 24px -22px rgba(23, 24, 26, 0.45);
+}
+
+/* 数字：等宽，滚动时不会抖 */
+[data-count] .num,
+[data-count] .unit {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1 · 克制（quiet）
+   ========================================================================== */
+
+/* html 前缀提高优先级：否则会被 .sC .C-row 的 transition 简写覆盖，
+   行就只淡入背景色、opacity 与 stagger 全部失效。 */
+html[data-motion="1"] .m-rise,
+html[data-motion="1"] .m-fade {
+  transition: opacity var(--m-dur-2) var(--m-ease-out), transform var(--m-dur-2) var(--m-ease-out),
+    background-color var(--m-dur-1) linear;
+  transition-delay: var(--m-delay, 0ms), var(--m-delay, 0ms), 0s;
+}
+
+[data-motion="1"] .C-row {
+  transition: background-color var(--m-dur-1) linear;
+}
+
+[data-motion="1"] .C-row__chev {
+  transition: transform var(--m-dur-2) var(--m-ease-out), color var(--m-dur-1) linear;
+}
+
+[data-motion="1"] .C-panel {
+  opacity: 0;
+  transition: opacity var(--m-dur-2) var(--m-ease-out);
+  transition-delay: 60ms;
+}
+
+[data-motion="1"] .C-row[data-open] .C-panel {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2 · 手感（elastic）
+   ========================================================================== */
+
+html[data-motion="2"] .m-rise {
+  transition: opacity 260ms var(--m-ease-spring), transform 380ms var(--m-ease-spring),
+    background-color 140ms linear;
+  transition-delay: var(--m-delay, 0ms), var(--m-delay, 0ms), 0s;
+}
+
+html[data-motion="2"] .m-fade {
+  transition: opacity 220ms var(--m-ease-out);
+  transition-delay: var(--m-delay, 0ms);
+}
+
+[data-motion="2"] .C-rail__indicator {
+  transition: transform 320ms var(--m-ease-spring), height 320ms var(--m-ease-spring),
+    opacity 120ms linear;
+}
+
+/* C-2 行的过渡：入场用 transform（380ms），悬停上浮用独立的 translate（150ms）。
+   两个属性互不覆盖，才能做到"卡片先浮起、下划线后画完"。
+   用 html 前缀是为了压过入场规则里的 transition 简写（否则 translate 不会过渡）。 */
+html[data-motion="2"].m-ready .C-row {
+  transition: opacity 260ms var(--m-ease-spring), transform 380ms var(--m-ease-spring),
+    background-color 120ms linear, translate 170ms cubic-bezier(0.3, 0.9, 0.32, 1),
+    box-shadow 180ms var(--m-ease-out), border-radius 170ms var(--m-ease-out),
+    border-bottom-color 120ms linear;
+  transition-delay: var(--m-delay, 0ms), var(--m-delay, 0ms), 0s, 0s, 0s, 0s, 0s;
+}
+
+/* 悬停上浮：整行抬起 2px + 一层很浅的投影，行与行之间用 z-index 防止投影被下一行盖住。
+   选择器带 html 前缀，是为了和入场规则（html[data-motion].m-ready .m-rise.is-in）同权重，
+   否则入场结束时写入的 transform:none 会把 hover 的位移压掉。 */
+/* 精选条也是一个"资源"，悬停同样上浮，但幅度更小：它本来就是强调块 */
+html[data-motion="2"] .C-featured {
+  transition: border-color 160ms linear, box-shadow 180ms var(--m-ease-out),
+    translate 170ms cubic-bezier(0.3, 0.9, 0.32, 1);
+}
+
+html[data-motion="2"] .C-featured:hover {
+  translate: 0 -1px;
+  box-shadow: 0 14px 28px -22px rgba(23, 24, 26, 0.45);
+}
+
+/* 浮起时变成圆角卡片：圆角与上浮同速（170ms），底部分割线淡出，改由投影分层。
+   展开中的行本来就有左侧 2px 强调线，用组合阴影把它保留下来。 */
+html[data-motion="2"].m-ready .C-row:hover {
+  translate: 0 -3px;
+  border-radius: 8px;
+  border-bottom-color: transparent;
+  background: var(--surface);
+  /* 1px 描边用 box-shadow 画：不改变盒子尺寸，不会让行内文字左右抖动 */
+  box-shadow: 0 0 0 1px var(--line), 0 18px 30px -20px rgba(23, 24, 26, 0.5);
+  z-index: 3;
+}
+
+html[data-motion="2"].m-ready .C-row[open]:hover {
+  box-shadow: inset 2px 0 0 var(--accent), 0 0 0 1px var(--line),
+    0 18px 30px -20px rgba(23, 24, 26, 0.5);
+}
+
+[data-motion="2"] .C-row__chev {
+  transition: transform 220ms var(--m-ease-spring), color 140ms linear;
+}
+
+[data-motion="2"] .C-row[data-open] .C-row__chev {
+  transform: rotate(180deg);
+}
+
+[data-motion="2"] .C-panel > * {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 240ms var(--m-ease-out), transform 320ms var(--m-ease-spring);
+  transition-delay: var(--m-delay, 0ms);
+}
+
+[data-motion="2"] .C-row[data-open] .C-panel > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* 数字逐位滚动 */
+.digit {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  vertical-align: -0.15em;
+}
+
+.digit > span {
+  display: block;
+  transition: transform 320ms var(--m-ease-spring);
+}
+
+/* 工具条计数变化时的轻微脉冲 */
+[data-motion="2"] [data-count].is-bump .num {
+  animation: m-bump 320ms var(--m-ease-spring);
+}
+
+@keyframes m-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 搜索框聚焦时按钮/选择器轻推 */
+[data-motion="2"] .C-toolbar__search:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* ==========================================================================
+   3 · 编排（choreography）
+   ========================================================================== */
+
+html[data-motion="3"] .m-rise {
+  transition: opacity 380ms var(--m-ease-out), transform 460ms var(--m-ease-spring),
+    background-color 140ms linear;
+  transition-delay: var(--m-delay, 0ms), var(--m-delay, 0ms), 0s;
+}
+
+html[data-motion="3"] .m-fade {
+  transition: opacity 300ms var(--m-ease-out);
+  transition-delay: var(--m-delay, 0ms);
+}
+
+[data-motion="3"] .C-rail {
+  transition: transform 460ms var(--m-ease-spring), opacity 320ms var(--m-ease-out);
+  transition-delay: 40ms;
+}
+
+html[data-motion="3"].m-ready .C-rail {
+  opacity: 0;
+  transform: translateX(-14px);
+}
+
+html[data-motion="3"].m-ready .C-rail.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 标题逐字 */
+.sC h1 .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 320ms var(--m-ease-out), transform 460ms var(--m-ease-spring);
+  transition-delay: var(--m-delay, 0ms);
+}
+
+html[data-motion].m-ready .sC h1.is-in .char {
+  opacity: 1;
+  transform: none;
+}
+
+/* 表头细线从左展开 */
+[data-motion="3"] .C-table {
+  border-top-color: transparent;
+}
+
+[data-motion="3"] .C-table::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--m-ease-out);
+}
+
+[data-motion="3"] .C-table.is-in::before {
+  transform: scaleX(1);
+}
+
+[data-motion="3"] .C-row:hover .C-row__name strong {
+  color: var(--accent);
+}
+
+/* 展开：事实项错峰浮入 */
+[data-motion="3"] .C-panel > * {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 280ms var(--m-ease-out), transform 400ms var(--m-ease-spring);
+  transition-delay: var(--m-delay, 0ms);
+}
+
+[data-motion="3"] .C-row[data-open] .C-panel > * {
+  opacity: 1;
+  transform: none;
+}
+
+[data-motion="3"] .C-row[data-open] .C-row__name strong {
+  color: var(--ink);
+}
+
+/* 右侧阅读进度条 */
+.m-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100vh;
+  background: transparent;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.m-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  opacity: 0.85;
+  transition: transform 90ms linear;
+}
+
+[data-motion="3"] .C-toolbar {
+  transition: padding 220ms var(--m-ease-out), box-shadow 220ms var(--m-ease-out);
+}
+
+/* 焦点环一次性脉冲：只在键盘操作时出现 */
+[data-motion="3"] :where(a, button, summary, input, select):focus-visible {
+  animation: m-ring 640ms var(--m-ease-out) 1;
+}
+
+@keyframes m-ring {
+  0% {
+    outline-color: transparent;
+    outline-offset: 2px;
+  }
+  30% {
+    outline-color: var(--accent);
+    outline-offset: 4px;
+  }
+  100% {
+    outline-color: var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   动效降级：reduced-motion 下没有位移、没有编排，只保留状态变化
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] .m-rise,
+  [data-motion] .m-fade,
+  [data-motion] .C-rail,
+  .sC h1 .char,
+  [data-motion] .C-panel > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  [data-motion] .C-table::before,
+  .m-progress span {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* 没有上浮就不做"卡片化"：保留底色高亮即可，避免突然变圆角却没有位移。
+     这里必须用和 hover 规则同权重的选择器，否则会被压掉。 */
+  html[data-motion="2"].m-ready .C-row:hover {
+    transform: none;
+    translate: none;
+    box-shadow: none;
+    border-radius: 0;
+    background: var(--surface-2);
+    border-bottom-color: var(--line);
+  }
+
+  html[data-motion="2"].m-ready .C-featured:hover {
+    transform: none;
+    translate: none;
+    box-shadow: none;
+  }
+
+  .C-nav__pill {
+    transition: none !important;
+  }
+
+  html[data-motion="2"] .C-nav button:active {
+    transform: none;
+  }
+
+  html[data-motion="2"] .C-nav button[aria-pressed="true"] b {
+    animation: none !important;
+  }
+
+  [data-motion="2"] .C-row {
+    transition: none !important;
+  }
+
+  [data-motion] .digit > span,
+  [data-motion] [data-count].is-bump .num {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 打印不做动画 */
+@media print {
+  .m-progress,
+  .C-rail__indicator,
+  .C-nav__pill {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   筛选菜单（类型 / 平台）
+   --------------------------------------------------------------------------
+   原生 select 的弹层由系统绘制，没法做动画；这里换成按钮 + listbox：
+   面板从按钮下缘展开，选项逐条错峰进入，勾选标记最后落下。
+   无 JS 时仍应保留原生 select（正式实现里作为回退，不在此原型范围内）。
+   ========================================================================== */
+
+.C-menu {
+  position: relative;
+}
+
+.C-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 140ms linear, border-color 140ms linear, background-color 140ms linear;
+}
+
+.C-menu__button:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.C-menu.is-open .C-menu__button {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+
+.C-menu__chev {
+  color: var(--ink-3);
+  transition: transform 200ms var(--m-ease-spring);
+}
+
+.C-menu.is-open .C-menu__chev {
+  transform: rotate(180deg);
+}
+
+.C-menu__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 168px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 24px 48px -32px rgba(23, 24, 26, 0.55), 0 2px 8px -6px rgba(23, 24, 26, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  transition: opacity 120ms var(--m-ease-out), transform 170ms var(--m-ease-spring),
+    visibility 0s linear 120ms;
+}
+
+.C-menu.is-open .C-menu__panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 140ms var(--m-ease-out), transform 180ms var(--m-ease-spring),
+    visibility 0s linear 0s;
+}
+
+.C-menu__panel:focus,
+.C-menu__panel:focus-visible {
+  /* 面板本身不画外框：焦点指示放到"当前选项"上，避免整个弹层套一圈强调色 */
+  outline: none;
+}
+
+.C-menu__panel:focus-visible .C-menu__option.is-active {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.C-menu__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: background-color 100ms linear, color 100ms linear, opacity 140ms var(--m-ease-out),
+    transform 180ms var(--m-ease-spring);
+  transition-delay: calc(var(--i, 0) * 16ms);
+}
+
+.C-menu.is-open .C-menu__option {
+  opacity: 1;
+  transform: none;
+}
+
+.C-menu.is-open .C-menu__option:nth-child(n + 8) {
+  transition-delay: 112ms;
+}
+
+.C-menu__option.is-active,
+.C-menu__option:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.C-menu__option[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.C-menu__check {
+  flex: none;
+  color: var(--accent);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 120ms linear, transform 220ms var(--m-ease-spring);
+}
+
+.C-menu__option[aria-selected="true"] .C-menu__check {
+  opacity: 1;
+  transform: none;
+  transition-delay: 70ms;
+}
+
+/* 手机：面板不要顶到屏幕边缘，选项上下留够点击高度 */
+@media (max-width: 600px) {
+  .C-menu__panel {
+    min-width: 156px;
+  }
+  .C-menu__option {
+    padding: 10px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .C-menu__panel,
+  .C-menu.is-open .C-menu__panel,
+  .C-menu__option,
+  .C-menu__check,
+  .C-menu__chev {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1;
+  }
+  .C-menu__panel {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .C-menu.is-open .C-menu__panel {
+    opacity: 1;
+    visibility: visible;
+  }
+  .C-menu__option {
+    opacity: 1;
+    transform: none;
+  }
+  .C-menu.is-open .C-menu__chev {
+    transform: rotate(180deg);
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" data-scheme="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SJRS 前台改造原型 · 三套方案</title>
+    <link rel="stylesheet" href="./prototype.css" />
+  </head>
+  <body>
+    <!-- 原型切换条：只用于评审，不进入正式实现 -->
+    <div class="switcher" role="group" aria-label="方案切换">
+      <span class="switcher__label">原型</span>
+      <a href="?scheme=a" data-switch="a">A · 索引</a>
+      <a href="?scheme=b" data-switch="b">B · 期刊</a>
+      <a href="?scheme=c" data-switch="c">C · 档案</a>
+      <span class="switcher__sep" aria-hidden="true"></span>
+      <span class="switcher__label">数据</span>
+      <a href="?scheme=a&n=full" data-count="full">12 项</a>
+      <a href="?scheme=a&n=few" data-count="few">4 项</a>
+      <a href="?scheme=a&n=empty" data-count="empty">0 项</a>
+    </div>
+
+    <div id="app"></div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

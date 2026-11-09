@@ -1,0 +1,59 @@
+{
+  "mobile375": {
+    "railDisplay": "none",
+    "navParent": "m-fade C-toolbar__chips is-in",
+    "navInsideToolbar": true,
+    "noteDisplay": "none",
+    "noteText": "核验不等于实测 费用与资格以提供方最新说明为准；核验状态只代表我们核对过公开页面",
+    "toolbarHeight": 138,
+    "scrollWidth": 375,
+    "innerWidth": 375
+  },
+  "tabOrder": [
+    "a.skip|跳到主要内容|outline:2px/solid",
+    "a.brand|三三江资源同学们的开放工具书|outline:2px/solid",
+    "button.-|全部资源12|outline:2px/solid",
+    "button.-|写作阅读2|outline:2px/solid",
+    "button.-|编程开发3|outline:2px/solid",
+    "button.-|设计创作3|outline:2px/solid",
+    "button.-|课程学习2|outline:2px/solid",
+    "button.-|效率协作2|outline:2px/solid",
+    "a.-|了解收录标准|outline:2px/solid",
+    "a.-|使用指南|outline:2px/solid",
+    "a.-|收录说明|outline:2px/solid",
+    "a.-|反馈与推荐|outline:2px/solid",
+    "a.-|管理入口|outline:2px/solid",
+    "input.-|搜索资源|outline:3px/none",
+    "select.-|所有类型开源工具免费课程公共|outline:2px/solid",
+    "select.-|所有平台Windowsmac|outline:2px/solid",
+    "button.btn|重置|outline:2px/solid",
+    "a.C-featured|精选 Zotero 文献管理|outline:2px/solid",
+    "summary.-|LibreOffice 办公|outline:2px/solid",
+    "summary.-|GIMP 图像编辑处理社团海|outline:2px/solid",
+    "summary.-|Inkscape 矢量绘图面|outline:2px/solid",
+    "summary.-|Blender 三维创作从三|outline:2px/solid"
+  ],
+  "summaryFocus": {
+    "outline": "2px solid rgb(36, 92, 66)",
+    "offset": "2px"
+  },
+  "reducedMotionHover": {
+    "before": {
+      "radius": "0px",
+      "shadow": "none",
+      "translate": "none",
+      "bg": "rgba(0, 0, 0, 0)",
+      "anims": 0
+    },
+    "after": {
+      "radius": "0px",
+      "shadow": "none",
+      "translate": "none",
+      "bg": "rgb(247, 247, 244)",
+      "anims": 0
+    }
+  },
+  "reducedMotionExpand": {
+    "anims": 0
+  }
+}

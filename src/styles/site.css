@@ -11,13 +11,15 @@
     "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei",
     sans-serif;
   --portal-gutter: clamp(20px, 3.4vw, 54px);
+  --portal-header-height: 60px;
+  --portal-scroll-padding: 24px;
 }
 * {
   box-sizing: border-box;
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: var(--portal-scroll-padding);
 }
 body {
   margin: 0;
@@ -70,8 +72,10 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--portal-green);
-  outline-offset: 4px;
+  /* 全站统一 2px / 2px（与 .ledger、.page 同值）。旧值 3px / 4px 会让同一页
+     的页头链接与正文控件出现两套焦点环，实测同页并存两种 outline。 */
+  outline: 2px solid var(--portal-green);
+  outline-offset: 2px;
 }
 a:hover {
   color: var(--portal-green);
@@ -88,6 +92,9 @@ a:hover {
   padding-inline: var(--portal-gutter);
   margin-inline: auto;
 }
+/* 视觉隐藏工具类。`.sr-only` 是 R2 起的新名字（内页与新组件用），
+   `.portal-sr-only` 保留：首页 LedgerRow 等既有标记仍在用，两套并存不冲突。 */
+.sr-only,
 .portal-sr-only {
   position: absolute;
   width: 1px;
@@ -100,7 +107,7 @@ a:hover {
   position: fixed;
   top: 8px;
   left: 16px;
-  z-index: 20;
+  z-index: 30;
   background: var(--portal-green-dark);
   color: var(--portal-white);
   padding: 12px 20px;
@@ -138,25 +145,32 @@ a:hover {
   text-underline-offset: 4px;
 }
 .portal-header {
-  min-height: 91px;
+  min-height: var(--portal-header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
 }
 .portal-brand {
   display: inline-flex;
-  gap: 13px;
   align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.portal-brand > span:last-child {
+  min-width: 0;
 }
 .portal-brand-mark {
-  width: 41px;
-  height: 41px;
+  flex: none;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   background: var(--portal-green);
   color: var(--portal-white);
-  font-size: 24px;
+  border-radius: var(--r-sm);
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
 }
@@ -168,42 +182,89 @@ a:hover {
   font-size: 14px;
 }
 .portal-brand-logo {
-  width: auto;
-  height: 44px;
-  max-width: 160px;
+  flex: none;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 .portal-brand strong {
   display: block;
-  font-size: 24px;
+  font-size: 17px;
   line-height: 1.3;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .portal-brand > span:last-child > span {
   display: block;
-  color: var(--portal-muted);
-  font-size: 13px;
+  color: var(--ink-3);
+  font-size: 12px;
   margin-top: 3px;
 }
 .portal-header nav {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 32px;
+  gap: clamp(12px, 2.5vw, 24px);
   font-size: 13px;
 }
 .portal-header nav > a {
+  position: relative;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease-out;
 }
-.portal-header .current {
+.portal-header nav > a[aria-current] {
   font-weight: 600;
-  color: var(--portal-green);
+  color: var(--accent);
 }
-.portal-header .portal-admin {
-  padding-inline: 15px;
-  background: var(--portal-soft);
+.portal-nav__line {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.portal-header nav > a:hover {
+  color: var(--accent);
+}
+.portal-nav__short {
+  display: none;
+}
+
+/* 跨页只移动选中线。 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  :root {
+    view-transition-name: none;
+  }
+  .portal-nav__line {
+    view-transition-name: portal-nav-line;
+  }
+  .portal-header nav > a:active :is(.portal-nav__full, .portal-nav__short) {
+    transform: translateY(1px);
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-group(portal-nav-line) {
+    animation-duration: 180ms;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(portal-nav-line),
+  ::view-transition-new(portal-nav-line) {
+    animation: none;
+  }
+  ::view-transition-old(portal-nav-line) {
+    opacity: 0;
+  }
 }
 .portal-shell {
   display: grid;
@@ -853,9 +914,6 @@ a:hover {
     grid-template-columns: 165px minmax(0, 1fr);
     gap: 28px;
   }
-  .portal-header nav {
-    gap: 23px;
-  }
   .portal-intro {
     display: block;
   }
@@ -904,18 +962,8 @@ a:hover {
   }
 }
 @media (max-width: 800px) {
-  .portal-header {
-    min-height: 82px;
-  }
   .portal-brand > span:last-child > span {
     display: none;
-  }
-  .portal-header nav {
-    gap: 18px;
-    font-size: 13px;
-  }
-  .portal-header .portal-admin {
-    padding-inline: 10px;
   }
   .portal-shell {
     grid-template-columns: 1fr;
@@ -986,35 +1034,33 @@ a:hover {
     font-size: 13px;
   }
   .portal-header {
-    align-items: center;
-    gap: 15px;
-    padding-block: 15px;
-    flex-wrap: wrap;
+    min-height: 45px;
+    gap: 8px;
   }
   .portal-brand {
-    gap: 10px;
+    min-height: 44px;
+    gap: 8px;
   }
-  .portal-brand-mark {
-    width: 35px;
-    height: 35px;
-    font-size: 24px;
+  .portal-brand-mark,
+  .portal-brand-logo {
+    width: 28px;
+    height: 28px;
   }
   .portal-brand strong {
-    font-size: 24px;
+    font-size: 15px;
   }
   .portal-header nav {
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 2px;
   }
   .portal-header nav > a {
-    min-height: 38px;
+    min-width: 38px;
+    padding-inline: 4px;
   }
-  .portal-header nav > a:first-child {
+  .portal-nav__full {
     display: none;
   }
-  .portal-header .portal-admin {
-    margin-left: auto;
+  .portal-nav__short {
+    display: inline;
   }
   .shelf-navigation {
     gap: 5px 4px;
@@ -1393,3 +1439,113 @@ a:hover {
 .portal-footer-legal{flex-basis:100%;margin-top:14px;padding-top:14px;border-top:1px solid #d3ddd0;line-height:1.9}
 .portal-footer-legal a{text-decoration:underline;text-underline-offset:3px;color:var(--portal-green)}
 .portal-footer-legal a:hover{color:var(--portal-green-dark)}
+
+/* ==========================================================================
+   中性面与文本 tokens（04 实施计划 C7 / 02 设计系统 §1）
+   --------------------------------------------------------------------------
+   与旧 --portal-* 并存：后台 admin.css 仍在读 --portal-soft / --portal-green，
+   这里只新增语义 token，并把前台"纸色 / 正文色 / 焦点环 / 页头"切到新 token。
+   强调色不在本文件写死，--accent 只转述服务端注入的 --portal-green。
+   ========================================================================== */
+:root {
+  --accent: var(--portal-green);
+  --accent-hover: var(--portal-green-dark);
+  --accent-quiet: color-mix(in srgb, var(--accent) 7%, #ffffff);
+  --accent-line: color-mix(in srgb, var(--accent) 22%, #ffffff);
+
+  --paper: #fcfcfb;
+  --surface: #ffffff;
+  --surface-2: #f7f7f4;
+  --surface-3: #f1f1ed;
+  --line: #e7e6e1;
+  --line-strong: #d5d4ce;
+
+  --ink: #17181a;
+  --ink-2: #4b4c50;
+  --ink-3: #6b6d71;
+  --ink-4: #86878b;
+
+  --ok: #2f6b4f;
+  --warn-ink: #7d5410;
+  --warn-bg: #faf3e4;
+  --warn-line: #ecdcbb;
+
+  --font-ui: "Inter", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --s9: 56px;
+  --s10: 72px;
+  --s11: 96px;
+
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --shadow-1: 0 1px 1px rgba(23, 24, 26, 0.04);
+  --shadow-2: 0 12px 32px -20px rgba(23, 24, 26, 0.28);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --t-fast: 120ms;
+  --t-base: 180ms;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+::selection {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 18%, #ffffff);
+}
+a:hover {
+  color: var(--accent);
+}
+.portal-footer {
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+}
+.portal-footer-main strong {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.portal-footer-main p,
+.portal-footer-note,
+.portal-footer-main nav {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+/* 页脚导航是独立入口，不是正文行内链接：补到 24px 触控高度（WCAG 2.5.8）。
+   首页脚注用 .ledger-footnote 另有同口径规则。 */
+.portal-footer-main nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.portal-footer-legal {
+  border-top-color: var(--line);
+}
+/* 焦点环统一为 2px 强调色 + 2px 偏移（02 §1.11）。旧规则是 3px/4px：
+   首页 R1 已按 2px 落地（.ledger :focus-visible），内页页头/页脚仍走旧的 3px，
+   同一个站点两套焦点环是可见的不一致。后台 admin.css 不读本文件，不受影响。 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.portal-skip:focus {
+  border-radius: var(--r-sm);
+}

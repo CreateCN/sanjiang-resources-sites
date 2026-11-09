@@ -1,0 +1,823 @@
+{
+  "base": "http://127.0.0.1:4398",
+  "at": "2026-11-01T07:49:16.829Z",
+  "chromium": "156.0.8078.4",
+  "pages": [
+    {
+      "url": "/",
+      "controls": [
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "form.portal-search > div.portal-search-box > input",
+          "kind": "input",
+          "type": "search",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "form.portal-search > div.portal-search-box > button",
+          "kind": "button",
+          "type": "submit",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "form.portal-search > div.search-suggestions > button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "form.portal-search > div.search-suggestions > button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "form.portal-search > div.search-suggestions > button",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "div.portal-section-heading > div.directory-controls > select",
+          "kind": "select",
+          "type": "",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "div.portal-section-heading > div.directory-controls > select",
+          "kind": "select",
+          "type": "",
+          "border": null,
+          "note": "no-border"
+        },
+        {
+          "selector": "div.portal-section-heading > div.directory-controls > button.portal-clear",
+          "kind": "button",
+          "type": "button",
+          "border": null,
+          "note": "no-border"
+        }
+      ],
+      "rings": [
+        {
+          "selector": "html > body > a.portal-skip",
+          "name": "跳到主要内容",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "body > header.portal-header.portal-container > a.portal-brand",
+          "name": "三江资源首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.current",
+          "name": "资源目录",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "使用指南",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "收录说明",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "反馈与推荐",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.portal-admin",
+          "name": "管理入口 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "name": "全部资源12",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "name": "写作阅读2",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "name": "编程开发3",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "name": "设计创作3",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "aside.portal-sidebar > nav.shelf-navigation > button.shelf-link.filter-button",
+          "name": "课程学习2",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        }
+      ],
+      "dots": [
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#ffffff",
+          "ratio": 1.17
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#ffffff",
+          "ratio": 1.1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f2f5f4",
+          "ratio": 1.06
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f2f5f4",
+          "ratio": 1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#ffffff",
+          "ratio": 1.17
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#ffffff",
+          "ratio": 1.1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f2f5f4",
+          "ratio": 1.06
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f2f5f4",
+          "ratio": 1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#ffffff",
+          "ratio": 1.17
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#ffffff",
+          "ratio": 1.1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f2f5f4",
+          "ratio": 1.06
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f2f5f4",
+          "ratio": 1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#ffffff",
+          "ratio": 1.17
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#ffffff",
+          "ratio": 1.1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f2f5f4",
+          "ratio": 1.06
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f2f5f4",
+          "ratio": 1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#ffffff",
+          "ratio": 1.17
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#ffffff",
+          "ratio": 1.1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f2f5f4",
+          "ratio": 1.06
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f2f5f4",
+          "ratio": 1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#ffffff",
+          "ratio": 1.17
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#ffffff",
+          "ratio": 1.1
+        },
+        {
+          "selector": "div.portal-resource-description > div.portal-resource-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f2f5f4",
+          "ratio": 1.06
+        },
+        {
+          "selector": "article.portal-resource > div.portal-resource-cost > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f2f5f4",
+          "ratio": 1
+        }
+      ]
+    },
+    {
+      "url": "/feedback/",
+      "controls": [
+        {
+          "selector": "form.feedback-form > div.field > select",
+          "kind": "select",
+          "type": "",
+          "bg": "#f2f5f4",
+          "border": {
+            "border": "#c4d2c4",
+            "against": "self",
+            "bg": "#f2f5f4",
+            "ratio": 1.43,
+            "width": 1
+          }
+        },
+        {
+          "selector": "form.feedback-form > div.field > select",
+          "kind": "select",
+          "type": "",
+          "bg": "#f2f5f4",
+          "border": {
+            "border": "#c4d2c4",
+            "against": "self",
+            "bg": "#f2f5f4",
+            "ratio": 1.43,
+            "width": 1
+          }
+        },
+        {
+          "selector": "form.feedback-form > div.field > input",
+          "kind": "input",
+          "type": "",
+          "bg": "#f2f5f4",
+          "border": {
+            "border": "#c4d2c4",
+            "against": "self",
+            "bg": "#f2f5f4",
+            "ratio": 1.43,
+            "width": 1
+          }
+        },
+        {
+          "selector": "form.feedback-form > div.field > textarea",
+          "kind": "textarea",
+          "type": "",
+          "bg": "#f2f5f4",
+          "border": {
+            "border": "#c4d2c4",
+            "against": "self",
+            "bg": "#f2f5f4",
+            "ratio": 1.43,
+            "width": 1
+          }
+        },
+        {
+          "selector": "form.feedback-form > div.portal-sr-only > input",
+          "kind": "input",
+          "type": "",
+          "bg": "#ffffff",
+          "border": {
+            "border": "#767676",
+            "against": "self",
+            "bg": "#ffffff",
+            "ratio": 4.54,
+            "width": 2
+          }
+        },
+        {
+          "selector": "form.feedback-form > div.form-actions > button.portal-button",
+          "kind": "button",
+          "type": "submit",
+          "border": null,
+          "note": "no-border"
+        }
+      ],
+      "rings": [
+        {
+          "selector": "html > body > a.portal-skip",
+          "name": "跳到主要内容",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "body > header.portal-header.portal-container > a.portal-brand",
+          "name": "三江资源首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "资源目录",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "使用指南",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "收录说明",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.current",
+          "name": "反馈与推荐",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.portal-admin",
+          "name": "管理入口 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.page-shell.portal-container > nav.breadcrumbs > a",
+          "name": "首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "form.feedback-form > div.field > select",
+          "name": "其他问题或推荐新资源Zotero 文献管理LibreOffi",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.82,
+          "indicator": "outline"
+        },
+        {
+          "selector": "form.feedback-form > div.field > select",
+          "name": "链接失效费用或资格变化信息有误推荐资源版权与下架其他建议",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.82,
+          "indicator": "outline"
+        },
+        {
+          "selector": "form.feedback-form > div.field > input",
+          "name": "",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.82,
+          "indicator": "outline"
+        },
+        {
+          "selector": "form.feedback-form > div.field > textarea",
+          "name": "",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "offset": "0px",
+          "boxShadow": "none",
+          "ringContrast": 19.03,
+          "indicator": "outline"
+        }
+      ],
+      "dots": []
+    },
+    {
+      "url": "/resources/zotero/",
+      "controls": [],
+      "rings": [
+        {
+          "selector": "html > body > a.portal-skip",
+          "name": "跳到主要内容",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "body > header.portal-header.portal-container > a.portal-brand",
+          "name": "三江资源首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "资源目录",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "使用指南",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "收录说明",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "反馈与推荐",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.portal-admin",
+          "name": "管理入口 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.page-shell.portal-container > nav.breadcrumbs > a",
+          "name": "首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.page-shell.portal-container > nav.breadcrumbs > a",
+          "name": "写作阅读",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.detail-body > nav.detail-nav > a",
+          "name": "使用条件",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.detail-body > nav.detail-nav > a",
+          "name": "如何开始",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.detail-body > nav.detail-nav > a",
+          "name": "核验说明",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        }
+      ],
+      "dots": [
+        {
+          "selector": "section.detail-head > div.detail-tags > span.access-chip",
+          "size": "81x25",
+          "bg": "#e9efec",
+          "against": "#f8faf9",
+          "ratio": 1.11
+        },
+        {
+          "selector": "section.detail-head > div.detail-tags > span.scope-chip",
+          "size": "81x25",
+          "bg": "#f2f5f4",
+          "against": "#f8faf9",
+          "ratio": 1.05
+        }
+      ]
+    },
+    {
+      "url": "/guides/writing-report-with-zotero/",
+      "controls": [],
+      "rings": [
+        {
+          "selector": "html > body > a.portal-skip",
+          "name": "跳到主要内容",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "body > header.portal-header.portal-container > a.portal-brand",
+          "name": "三江资源首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "资源目录",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.current",
+          "name": "使用指南",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "收录说明",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a",
+          "name": "反馈与推荐",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "header.portal-header.portal-container > nav > a.portal-admin",
+          "name": "管理入口 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.page-shell.portal-container > nav.breadcrumbs > a",
+          "name": "首页",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.page-shell.portal-container > nav.breadcrumbs > a",
+          "name": "使用指南",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "div.markdown-body > p > a",
+          "name": "https://example.org/docs/very-",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "section.guide-resources > div.related-list > a.related-link",
+          "name": "Zotero 文献管理写作阅读 · 官方信息已核对 ↗",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        },
+        {
+          "selector": "section.guide-resources > div.related-list > a.related-link",
+          "name": "LibreOffice 办公套件写作阅读 · 官方信息已核对",
+          "outline": "solid 3px rgb(36, 92, 66)",
+          "offset": "4px",
+          "boxShadow": "none",
+          "ringContrast": 7.46,
+          "indicator": "outline"
+        }
+      ],
+      "dots": []
+    }
+  ]
+}

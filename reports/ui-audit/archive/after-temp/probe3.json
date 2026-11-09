@@ -1,0 +1,284 @@
+{
+  "full": {
+    "resourceNodes": 13,
+    "detailsRows": 12,
+    "visibleRows": 11,
+    "strip": true,
+    "badge": null,
+    "thead": {
+      "present": true,
+      "visible": true
+    },
+    "count": "共 12 项",
+    "emptyVisible": false,
+    "emptyHeading": "没有找到匹配的资源",
+    "railButtons": [
+      "全部资源 12",
+      "写作阅读 2",
+      "编程开发 3",
+      "设计创作 3",
+      "课程学习 2",
+      "效率协作 2"
+    ],
+    "sponsors": [
+      {
+        "cls": "sponsor-slot sponsor-sidebar",
+        "inRail": true,
+        "visible": true
+      },
+      {
+        "cls": "sponsor-slot sponsor-catalog",
+        "inRail": false,
+        "visible": true
+      }
+    ],
+    "h1s": [
+      "为学习，找到好工具。"
+    ],
+    "jsonLd": [
+      [
+        "WebSite",
+        "ItemList"
+      ]
+    ],
+    "pageHeight": 1598,
+    "firstRowTop": 370,
+    "headings": [
+      "H1:为学习，找到好工具。",
+      "H2:资源目录",
+      "H3:Zotero 文献管理↗",
+      "H3:LibreOffice 办公套件\n↗",
+      "H3:GIMP 图像编辑\n↗",
+      "H3:Inkscape 矢量绘图\n↗",
+      "H3:Blender 三维创作\n↗",
+      "H3:VLC 媒体播放器\n↗",
+      "H3:OBS Studio 录屏直播\n↗",
+      "H3:Git 版本管理\n↗",
+      "H3:Python 编程语言\n↗",
+      "H3:MIT OpenCourseWare 开放课程\n↗",
+      "H3:国家高等教育智慧教育平台\n↗",
+      "H3:GitHub Education 学生权益\n↗",
+      "H3:没有找到匹配的资源"
+    ],
+    "sponsorOverflow": {
+      "375": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "overflow": false,
+        "sponsorRects": [
+          {
+            "cls": "sponsor-slot sponsor-sidebar",
+            "w": 248,
+            "h": 184,
+            "top": 83
+          },
+          {
+            "cls": "sponsor-slot sponsor-catalog",
+            "w": 343,
+            "h": 188,
+            "top": 2011
+          }
+        ]
+      },
+      "1440": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "overflow": false,
+        "sponsorRects": [
+          {
+            "cls": "sponsor-slot sponsor-sidebar",
+            "w": 183,
+            "h": 227,
+            "top": 706
+          },
+          {
+            "cls": "sponsor-slot sponsor-catalog",
+            "w": 1152,
+            "h": 188,
+            "top": 1066
+          }
+        ]
+      }
+    }
+  },
+  "panelFocus": [
+    {
+      "tag": "A",
+      "cls": "",
+      "text": "LibreOffice 办公套件 ↗",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 20
+    },
+    {
+      "tag": "A",
+      "cls": "ledger-btn ledger-btn--primary",
+      "text": "前往官方资源 ↗",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 34
+    },
+    {
+      "tag": "A",
+      "cls": "ledger-btn",
+      "text": "完整页面",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 34
+    },
+    {
+      "tag": "A",
+      "cls": "ledger-btn ledger-btn--ghost",
+      "text": "报告问题",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 34
+    },
+    {
+      "tag": "SUMMARY",
+      "cls": "ledger-row__summary",
+      "text": "GIMP 图像编辑 ↗ 处理社团海报、课程配图和",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 62
+    },
+    {
+      "tag": "A",
+      "cls": "",
+      "text": "GIMP 图像编辑 ↗",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 20
+    },
+    {
+      "tag": "SUMMARY",
+      "cls": "ledger-row__summary",
+      "text": "Inkscape 矢量绘图 ↗ 面向图标、示意图",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 62
+    },
+    {
+      "tag": "A",
+      "cls": "",
+      "text": "Inkscape 矢量绘图 ↗",
+      "outline": "rgb(36, 92, 66) solid 2px",
+      "offset": "2px",
+      "minH": 20
+    }
+  ],
+  "small": {
+    "resourceNodes": 4,
+    "detailsRows": 4,
+    "visibleRows": 4,
+    "strip": false,
+    "badge": "本期精选",
+    "thead": {
+      "present": true,
+      "visible": true
+    },
+    "count": "共 4 项",
+    "emptyVisible": false,
+    "emptyHeading": "没有找到匹配的资源",
+    "railButtons": [
+      "全部资源 4",
+      "写作阅读 2",
+      "设计创作 2"
+    ],
+    "sponsors": [
+      {
+        "cls": "sponsor-slot sponsor-sidebar",
+        "inRail": true,
+        "visible": true
+      },
+      {
+        "cls": "sponsor-slot sponsor-catalog",
+        "inRail": false,
+        "visible": true
+      }
+    ],
+    "h1s": [
+      "为学习，找到好工具。"
+    ],
+    "jsonLd": [
+      [
+        "WebSite",
+        "ItemList"
+      ]
+    ],
+    "pageHeight": 1126,
+    "firstRowTop": 268,
+    "headings": [
+      "H1:为学习，找到好工具。",
+      "H2:资源目录",
+      "H3:Zotero 文献管理\n↗\n本期精选",
+      "H3:LibreOffice 办公套件\n↗",
+      "H3:GIMP 图像编辑\n↗",
+      "H3:Inkscape 矢量绘图\n↗",
+      "H3:没有找到匹配的资源"
+    ],
+    "countVsRows": {
+      "count": "共 4 项",
+      "visibleRows": 4,
+      "strip": false
+    },
+    "overflow375": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false
+    }
+  },
+  "empty": {
+    "resourceNodes": 0,
+    "detailsRows": 0,
+    "visibleRows": 0,
+    "strip": false,
+    "badge": null,
+    "thead": {
+      "present": false
+    },
+    "count": "共 0 项",
+    "emptyVisible": true,
+    "emptyHeading": "这个站点还没有公开资源",
+    "railButtons": [
+      "全部资源 0"
+    ],
+    "sponsors": [],
+    "h1s": [
+      "为学习，找到好工具。"
+    ],
+    "jsonLd": [
+      null
+    ],
+    "pageHeight": 1126,
+    "firstRowTop": -1,
+    "headings": [
+      "H1:为学习，找到好工具。",
+      "H2:资源目录",
+      "H3:这个站点还没有公开资源"
+    ],
+    "errors": [],
+    "tabOrder": [
+      "A.portal-skip outline=rgb(36, 92, 66) solid 3px \"跳到主要内容\"",
+      "A.ledger-rail__brand outline=rgb(36, 92, 66) solid 2px \"空 空站验收 学习与创作的资源入口\"",
+      "BUTTON.filter-button outline=rgb(36, 92, 66) solid 2px \"全部资源 0\"",
+      "A. outline=rgb(36, 92, 66) solid 2px \"了解收录标准\"",
+      "A. outline=rgb(36, 92, 66) solid 2px \"使用指南\"",
+      "A. outline=rgb(36, 92, 66) solid 2px \"收录说明\"",
+      "A. outline=rgb(36, 92, 66) solid 2px \"反馈与推荐\"",
+      "A. outline=rgb(36, 92, 66) solid 2px \"管理入口 ↗\"",
+      "INPUT#search. outline=rgb(36, 92, 66) solid 2px \"\"",
+      "BUTTON. outline=rgb(36, 92, 66) solid 2px \"搜索\"",
+      "SELECT#portal-kind. outline=rgb(36, 92, 66) solid 2px \"所有类型\"",
+      "SELECT#portal-platform. outline=rgb(36, 92, 66) solid 2px \"所有平台 Windows macOS\"",
+      "BUTTON#reset-search.ledger-reset outline=rgb(36, 92, 66) solid 2px \"重置\"",
+      "BUTTON. outline=rgb(36, 92, 66) solid 2px \"论文写作\""
+    ],
+    "contrast": [],
+    "overflow375": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false
+    }
+  }
+}

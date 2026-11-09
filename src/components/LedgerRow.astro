@@ -1,0 +1,69 @@
+---
+import { categoryName, feedbackUrl } from '../lib/catalog';
+import { accessLabel, accessHint } from '../lib/access';
+import { scopeLabel, scopeShortLabel } from '../lib/resource-scope';
+import { renderMediaInline } from '../lib/media-render';
+import { resourceState } from '../lib/resource-state';
+import type { Resource } from '../lib/resource-schema';
+
+interface Props {
+  resource: Resource;
+  /** 精选资源在默认视图里隐藏本行（由脚本在筛选时放出来），避免同一资源出现两次 */
+  featuredRow?: boolean;
+  /** 1–5 项时没有精选条（02 §6.3），该资源改为行内徽标 */
+  featuredBadge?: boolean;
+}
+const { resource, featuredRow = false, featuredBadge = false } = Astro.props;
+const state = resourceState(resource);
+const platforms = resource.platforms.slice(0, 2).join(' · ');
+const extraPlatforms = resource.platforms.length > 2 ? ` +${resource.platforms.length - 2}` : '';
+const searchText = [resource.title, resource.summary, resource.tags.join(' '), categoryName(resource.category), resource.kind, resource.platforms.join(' ')].join(' ');
+---
+<details
+  class="ledger-row"
+  role="listitem"
+  data-resource
+  data-category={resource.category}
+  data-kind={resource.kind}
+  data-platforms={resource.platforms.join(' ')}
+  data-search={searchText}
+  data-featured-row={featuredRow ? '' : undefined}
+>
+  <summary class="ledger-row__summary">
+    <span class="ledger-row__name">
+      <h3><a href={`/resources/${resource.id}/`}>{resource.title}<span class="ledger-row__out" aria-hidden="true">›</span></a>{featuredBadge && <span class="ledger-badge">本期精选</span>}</h3>
+      <span class="ledger-row__summary-text" set:html={renderMediaInline(resource.summary)} />
+    </span>
+    <span class="ledger-row__cell">
+      <span class="portal-sr-only">费用：</span>{resource.cost}
+      <span class="ledger-chip">{scopeShortLabel(resource.scope)}</span>
+    </span>
+    <span class="ledger-row__cell ledger-row__cell--muted"><span class="portal-sr-only">平台：</span>{platforms || '平台待确认'}{extraPlatforms}</span>
+    <span class:list={['ledger-state', { 'ledger-state--warn': state.tone === 'warn' }]}>
+      <span class:list={['ledger-dot', { 'ledger-dot--warn': state.tone === 'warn' }]} aria-hidden="true" />
+      <span class="portal-sr-only">核验：</span>{state.text}
+    </span>
+    <span class="ledger-row__chev" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4.5 6 8.5l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+    </span>
+  </summary>
+  <div class="ledger-row__panelwrap">
+    <div class="ledger-panel">
+      <dl class="ledger-panel__facts">
+        <div><dt>使用门槛</dt><dd>{accessLabel(resource.access)}<br /><span class="ledger-chip">{accessHint(resource.access)}</span></dd></div>
+        <div><dt>适用范围</dt><dd>{scopeLabel(resource.scope)}</dd></div>
+        <div><dt>平台</dt><dd>{resource.platforms.join(' · ') || '平台待确认'}</dd></div>
+        <div><dt>费用与许可</dt><dd>{resource.cost}<br /><span class="ledger-chip">{resource.license}</span></dd></div>
+        <div><dt>资格说明</dt><dd>{resource.eligibility}</dd></div>
+        <div><dt>核验</dt><dd>{state.detail}</dd></div>
+        <div class="is-wide"><dt>需要注意</dt><dd>{resource.caveat}</dd></div>
+      </dl>
+      <div class="ledger-panel__actions">
+        <a class="ledger-btn ledger-btn--primary" href={resource.url} target="_blank" rel="noopener noreferrer" data-outbound={resource.id}>前往官方资源 <span aria-hidden="true">↗</span></a>
+        <a class="ledger-btn" href={`/resources/${resource.id}/`}>完整页面</a>
+        <a class="ledger-btn ledger-btn--ghost" href={feedbackUrl(resource)}>报告问题</a>
+        <span class="ledger-panel__meta">{categoryName(resource.category)} · {resource.kind} · {resource.tags.slice(0, 2).join('、')}</span>
+      </div>
+    </div>
+  </div>
+</details>

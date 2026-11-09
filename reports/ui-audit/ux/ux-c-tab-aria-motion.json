@@ -1,0 +1,181 @@
+{
+  "tab": {
+    "pressesToFirstRow": 19,
+    "stops": [
+      {
+        "tag": "A",
+        "cls": "skip",
+        "text": "跳到主要内容",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "全部资源12",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "写作阅读2",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "编程开发3",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "设计创作3",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "课程学习2",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "效率协作2",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "了解收录标准",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "使用指南",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "收录说明",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "反馈与推荐",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "管理入口",
+        "inRow": false
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "inRow": false
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "所有类型开源工具免费课程公共资源学生权益",
+        "inRow": false
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "所有平台WindowsmacOSLinu",
+        "inRow": false
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn btn--ghost",
+        "text": "重置",
+        "inRow": false
+      },
+      {
+        "tag": "A",
+        "cls": "C-featured",
+        "text": "精选 Zotero 文献管理 把论文、网",
+        "inRow": false
+      },
+      {
+        "tag": "SUMMARY",
+        "cls": "",
+        "text": "LibreOffice 办公套件用 Wr",
+        "inRow": true
+      }
+    ]
+  },
+  "aria": {
+    "rowCollapsed": "- group:\n  - strong: LibreOffice 办公套件\n  - text: 用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必先购买办公软件订阅。 免费 Windows · macOS +1 官方信息已核对",
+    "headingsOnPage": [
+      "资源目录"
+    ],
+    "listRoles": 0,
+    "listitemRoles": 0,
+    "summaryExposedAsButton": 0,
+    "tabbablesInCollapsedRow": [
+      "SUMMARY",
+      "A",
+      "A",
+      "A"
+    ],
+    "theadAriaHidden": "true",
+    "rowExpanded": "- group:\n  - strong: LibreOffice 办公套件\n  - text: 用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必先购买办公软件订阅。 免费 Windows · macOS +1 官方信息已核对\n  - term: 使用门槛\n  - definition: 门槛待确认\n  - term: 适用范围\n  - definition: 范围待确认\n  - term: 费用与许可\n  - definition: 免费\n  - term: 核验\n  - definition: 官方信息已核对 · 2026-10-20\n  - term: 需要注意\n  - definition: 复杂的微软办公文档、字体和宏可能存在兼容差异；提交作业前请自行核对排版，未进行文档兼容性实测。\n  - link \"前往官方资源\":\n    - /url: \"#\"\n  - link \"完整页面\":\n    - /url: \"#\"\n  - link \"报告问题\":\n    - /url: \"#\"\n  - text: 写作阅读 · 开源工具",
+    "panelFacts": [
+      "使用门槛=门槛待确认",
+      "适用范围=范围待确认",
+      "费用与许可=免费",
+      "核验=官方信息已核对 · 2026-10-20",
+      "需要注意=复杂的微软办公文档、字体和宏可能存在兼容差异；提"
+    ]
+  },
+  "motion1": {
+    "expand": {
+      "startHeight": 71,
+      "settledMs": 255,
+      "finalHeight": 258
+    },
+    "filterSettledMs": 214
+  },
+  "motion2": {
+    "expand": {
+      "startHeight": 71,
+      "settledMs": 326,
+      "finalHeight": 258
+    },
+    "filterSettledMs": 264
+  },
+  "motion3": {
+    "expand": {
+      "startHeight": 71,
+      "settledMs": 372,
+      "finalHeight": 258
+    },
+    "filterSettledMs": 264
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "allAnimations": 0,
+    "rowOpacities": [
+      "1",
+      "1",
+      "1"
+    ],
+    "perCharHeadingSpans": 0,
+    "progressTransform": "none",
+    "panelHeightAfter120ms": 187
+  }
+}

@@ -1,0 +1,1246 @@
+/* ==========================================================================
+   C · 档案（Ledger）—— 首页布局与动效
+   --------------------------------------------------------------------------
+   只在首页引入（index.astro 的 frontmatter 里 import），因此：
+   - 内页 / 详情 / 后台不下载这 1200 行，回滚只需删掉一次 import；
+   - 所有规则挂在 .ledger 命名空间下，不依赖也不覆盖旧的 .portal-shell /
+     .shelf-* / .portal-resource（旧样式整段保留，作为回滚底本）。
+   tokens 来自 site.css 的 :root（--paper / --ink / --accent / --r-* / --s*）。
+   ========================================================================== */
+
+.ledger {
+  --rail-w: 224px;
+  --row-cols: minmax(0, 1fr) 150px 132px 120px 28px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.ledger-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* 侧栏底色铺满整列：侧栏本身是 sticky，滚动时不会露出接缝 */
+.ledger-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rail-w);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+/* 脚本接管前，无 JS 时保留完整目录；支持脚本的默认视图直接排好精选条。 */
+html:not(.js-ready) [data-featured-strip] {
+  display: none;
+}
+@media (scripting: enabled) {
+  html:not(.js-ready) [data-initial-featured] [data-featured-strip] {
+    display: var(--featured-layout);
+  }
+  html:not(.js-ready) [data-initial-featured] [data-featured-row] {
+    display: none;
+  }
+}
+
+/* ---------------- 侧栏 ---------------- */
+.ledger-rail {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  height: calc(100vh - var(--portal-header-height));
+  min-width: 0;
+  padding: var(--s5) var(--s5) var(--s5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.ledger-rail__label {
+  margin: 0 0 var(--s2);
+  font: 500 11px/1.2 var(--font-ui);
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.ledger-nav {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin: 0 -6px;
+}
+
+/* 选中态"药丸"底 + 左侧 2px 指示线：位置由脚本用 transform 驱动，
+   脚本没跑时退化为按钮自己的底色（见下方 [aria-pressed="true"] 规则）。 */
+.ledger-nav__pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: var(--r-sm);
+  background: var(--accent-quiet);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 220ms var(--ease), opacity 150ms ease-out;
+}
+.ledger-nav__indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 220ms var(--ease), opacity 150ms ease-out;
+}
+
+.ledger-nav button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 8px 7px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+.ledger-nav button:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.ledger-nav button b {
+  margin-left: auto;
+  font: 400 12px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+/* 无 JS / 指示条未接管时的兜底选中态 */
+.ledger-nav button[aria-pressed="true"] {
+  background: var(--accent-quiet);
+  color: var(--ink);
+  font-weight: 550;
+}
+.ledger-nav button[aria-pressed="true"] b {
+  color: var(--accent);
+}
+.ledger-nav.is-js button[aria-pressed="true"] {
+  background: none;
+}
+.ledger-nav.is-js button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.ledger-rail__note {
+  display: grid;
+  gap: 6px;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.ledger-rail__note strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.ledger-rail > .sponsor-slot {
+  margin-top: auto;
+}
+
+/* ---------------- 工具条（吸顶） ---------------- */
+.ledger-main {
+  min-width: 0;
+}
+
+.ledger-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  padding: 10px var(--s7);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  transition: box-shadow var(--t-base) var(--ease);
+}
+.ledger-toolbar.is-scrolled {
+  box-shadow: 0 1px 0 var(--line), 0 8px 24px -22px rgba(23, 24, 26, 0.45);
+}
+
+.ledger-search {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex: 1 1 240px;
+  max-width: 420px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 4px 0 var(--s3);
+  border: 1px solid var(--ink-4);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.ledger-search:focus-within {
+  border-color: var(--ink-3);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.ledger-search svg {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform var(--t-base) var(--ease), color var(--t-fast) linear;
+}
+.ledger-search:focus-within svg {
+  transform: scale(1.08);
+  color: var(--accent);
+}
+.ledger-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+}
+.ledger-search input::placeholder {
+  color: var(--ink-3);
+}
+.ledger-search button {
+  flex: none;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.ledger-search button:hover {
+  background: var(--accent-hover);
+}
+.ledger-search button:active {
+  background: var(--accent-hover);
+}
+
+.ledger-toolbar select {
+  --select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b6d71' stroke-width='1.4'/%3E%3C/svg%3E");
+  --select-arrow-inset: 9px;
+  height: 36px;
+  max-width: 148px;
+  padding: 0 26px 0 10px;
+  /* 控件边界用 --ink-4（纸面 3.50:1）：--line-strong 只有 1.49:1，破 WCAG 1.4.11 */
+  border: 1px solid var(--ink-4);
+  border-radius: var(--r-sm);
+  background: var(--surface) var(--select-arrow) no-repeat right var(--select-arrow-inset) center;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* 浏览器支持时，给原生选项面板加开合动画。 */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .ledger-toolbar select,
+  .ledger-toolbar select::picker(select) {
+    appearance: base-select;
+  }
+  .ledger-toolbar select {
+    position: relative;
+    align-items: center;
+    background-image: none;
+    text-overflow: ellipsis;
+  }
+  .ledger-toolbar select::picker-icon {
+    content: "";
+    position: absolute;
+    inset: 0 var(--select-arrow-inset) 0 auto;
+    margin-block: auto;
+    width: 10px;
+    height: 6px;
+    background: var(--select-arrow) no-repeat center;
+    pointer-events: none;
+  }
+  .ledger-toolbar select::picker(select) {
+    min-inline-size: max(anchor-size(width), 116px);
+    margin-block-start: 4px;
+    padding: 4px;
+    border: 1px solid var(--ink-4);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgb(23 24 26 / 0.09);
+  }
+  .ledger-toolbar select option {
+    min-height: 34px;
+    padding: 4px 8px;
+    border-radius: var(--r-xs);
+    cursor: pointer;
+  }
+  .ledger-toolbar select option:checked {
+    color: var(--accent);
+    background: var(--accent-quiet);
+  }
+  .ledger-toolbar select option:is(:hover, :focus-visible) {
+    background: var(--surface-2);
+  }
+  @media (pointer: coarse) {
+    .ledger-toolbar select option {
+      min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ledger-toolbar select::picker-icon {
+      transition: transform 160ms var(--ease);
+    }
+    .ledger-toolbar select:open::picker-icon {
+      transform: rotate(180deg);
+    }
+    .ledger-toolbar select::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease),
+        display 160ms allow-discrete, overlay 160ms allow-discrete;
+    }
+    .ledger-toolbar select:open::picker(select) {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .ledger-toolbar select:open::picker(select) {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+  }
+}
+
+.ledger-reset {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  transition: color var(--t-fast) linear, border-color var(--t-fast) linear;
+}
+.ledger-reset:hover {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.ledger-category-jump {
+  display: none;
+}
+
+.ledger-count {
+  font: 400 12px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.ledger-noscript {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------------- 正文 ---------------- */
+.ledger-body {
+  padding: var(--s4) var(--s7) var(--s10);
+}
+
+.ledger-intro {
+  display: grid;
+  gap: var(--s3);
+  padding-bottom: var(--s4);
+}
+.ledger-intro h1 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.ledger-intro p {
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.ledger-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.ledger-hints button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+.ledger-hints button:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+}
+/* ---------------- 精选：是一行，不是一张卡 ---------------- */
+.ledger-featured {
+  --featured-layout: flex;
+  display: var(--featured-layout);
+  align-items: center;
+  gap: var(--s4);
+  margin-bottom: var(--s4);
+  padding: 10px var(--s4);
+  border-left: 2px solid var(--accent);
+  background: var(--accent-quiet);
+  color: var(--ink);
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.ledger-featured__label {
+  flex: none;
+  font: 600 12px/1.35 var(--font-ui);
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.ledger-featured__body {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.ledger-featured__body strong {
+  font-size: 14px;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ledger-featured__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+.ledger-featured__meta {
+  display: grid;
+  flex: none;
+  gap: 3px;
+  justify-items: end;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-align: right;
+}
+.ledger-featured__thumb {
+  flex: none;
+  width: 96px;
+  height: 60px;
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  background: var(--surface-3);
+}
+.ledger-featured__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.ledger-arrow {
+  flex: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink-3);
+  transition: transform var(--t-base) var(--ease), color var(--t-base) var(--ease);
+}
+
+/* ---------------- 目录表 ---------------- */
+.ledger-catalog {
+  scroll-margin-top: calc(72px - var(--portal-scroll-padding));
+}
+
+.ledger-catalog__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+}
+
+/* C 布局的 h2 是"表格分区标签"，不是内容区块标题：紧贴表头、上方已有一条
+   --ink 实线分层，用 26px 会让半个页面都是标题。层级由字重 + 分割线承担。 */
+.ledger-catalog__title {
+  margin: 0;
+  font: 600 16px/1.3 var(--font-ui);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.ledger-table {
+  border-top: 1px solid var(--ink);
+}
+
+.ledger-thead,
+.ledger-row__summary {
+  display: grid;
+  grid-template-columns: var(--row-cols);
+  gap: var(--s4);
+  align-items: center;
+}
+
+.ledger-thead {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font: 500 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0;
+}
+
+.ledger-row {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  transition: background-color 160ms ease-out, border-bottom-color 160ms ease-out;
+}
+.ledger-row__summary {
+  padding: 10px var(--s2);
+  list-style: none;
+  cursor: pointer;
+}
+.ledger-row__summary::-webkit-details-marker {
+  display: none;
+}
+.ledger-row__summary:active {
+  background: var(--surface-2);
+}
+.ledger-row[open] {
+  background: var(--surface);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* 名称：14px / 550，唯一可点击的主入口；摘要 12.5px 单行（平板 2 行、手机 3 行） */
+.ledger-row__name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ledger-row__name h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+.ledger-row__name h3 a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ledger-row__name h3 a:hover {
+  color: var(--accent);
+}
+.ledger-row__name h3 a:hover .ledger-row__out {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+.ledger-row__out {
+  flex: none;
+  /* 箭头曾在 --ink-4（3.59:1），低于正文阈值；它不是纯装饰时必须是可读色 */
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform var(--t-base) var(--ease), color var(--t-base) var(--ease);
+}
+.ledger-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-xs);
+  background: var(--accent-quiet);
+  color: var(--accent);
+  font: 500 11.5px/1.5 var(--font-ui);
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
+.ledger-row__summary-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.6;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+.ledger-row__summary-text :where(a, strong, em) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ledger-row__cell {
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ledger-row__cell--muted {
+  color: var(--ink-3);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-chip {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* 状态：6px 圆点 + 12px 文案（02 §1.4：不用色块，避免与分类色混淆） */
+.ledger-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.ledger-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.ledger-dot--warn {
+  background: var(--warn-ink);
+}
+.ledger-state--warn {
+  color: var(--warn-ink);
+}
+
+.ledger-row__chev {
+  justify-self: end;
+  color: var(--ink-3);
+  transition: transform var(--t-base) var(--ease), color var(--t-base) var(--ease);
+}
+.ledger-row[open] .ledger-row__chev {
+  transform: rotate(180deg);
+  color: var(--ink-2);
+}
+
+/* ---------------- 展开面板 ---------------- */
+.ledger-row__panelwrap {
+  overflow: hidden;
+}
+.ledger-panel {
+  display: grid;
+  gap: var(--s4);
+  margin: 0 var(--s2);
+  padding: var(--s4) var(--s5) var(--s5);
+  border-top: 1px dashed var(--line);
+}
+.ledger-panel__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s3) var(--s6);
+  margin: 0;
+}
+.ledger-panel__facts > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ledger-panel__facts > div.is-wide {
+  grid-column: 1 / -1;
+}
+.ledger-panel__facts dt {
+  color: var(--ink-3);
+  font: 500 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0;
+}
+.ledger-panel__facts dd .ledger-chip {
+  display: block;
+  margin-top: 2px;
+}
+.ledger-panel__facts dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ledger-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+.ledger-panel__meta {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.ledger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out,
+    transform 150ms ease-out;
+}
+.ledger-btn:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.ledger-btn:active {
+  border-color: currentColor;
+}
+.ledger-btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.ledger-btn--primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: #fff;
+}
+.ledger-btn--ghost {
+  border-color: transparent;
+  background: none;
+  color: var(--ink-3);
+}
+.ledger-btn--ghost:hover {
+  border-color: var(--line);
+  background: none;
+  color: var(--ink);
+}
+
+.ledger-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s3);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+.ledger-footnote a {
+  display: inline-flex;
+  align-items: center;
+  /* 触控目标 ≥24px（WCAG 2.5.8 最小尺寸）；正文行内链接可豁免，但页脚这两条是独立入口 */
+  min-height: 24px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* ---------------- 空状态（站点 0 项 / 筛选无结果 两种） ---------------- */
+.ledger-empty {
+  padding: var(--s8) var(--s5);
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.ledger-empty h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.ledger-empty p {
+  margin: var(--s3) auto 0;
+  max-width: 44ch;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.ledger-empty__steps {
+  display: grid;
+  gap: var(--s2);
+  max-width: 46ch;
+  margin: var(--s5) auto 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+  text-align: left;
+}
+.ledger-empty__steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--s2);
+}
+.ledger-empty__steps b {
+  color: var(--ink-3);
+  font: 400 11.5px/1.8 var(--font-mono);
+}
+.ledger-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2) var(--s3);
+  margin-top: var(--s5);
+}
+
+/* ---------------- 放大文字阅读（02 §1.11 / 09 组件验收 4） ---------------- */
+@media (max-width: 1280px) {
+  .ledger {
+    --row-cols: minmax(0, 1fr) 132px 116px 112px 28px;
+  }
+}
+
+/* --- 1080 平板：侧栏移到页首，目录保留平台列 --- */
+@media (max-width: 1080px) {
+  .ledger-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ledger-shell::before {
+    display: none;
+  }
+  .ledger-rail {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s4);
+    height: auto;
+    padding: var(--s3) var(--s5);
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ledger-rail__label,
+  .ledger-rail__note {
+    display: none;
+  }
+  .ledger-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+  }
+  .ledger-nav button {
+    width: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+  }
+  .ledger-nav button[aria-pressed="true"],
+  .ledger-nav.is-js button[aria-pressed="true"] {
+    background: var(--accent-quiet);
+    border-color: var(--accent-line);
+  }
+  .ledger-nav.is-js button[aria-pressed="true"]::before {
+    display: none;
+  }
+  .ledger-nav button b {
+    margin-left: 4px;
+  }
+  .ledger-nav__pill,
+  .ledger-nav__indicator {
+    display: none;
+  }
+  .ledger-toolbar,
+  .ledger-body {
+    padding-inline: var(--s5);
+  }
+  /* 平板/手机没有侧栏，赞助位不能恢复成一张大卡占掉整个首屏：
+     压成一条紧凑的"广告 · 赞助 + 名称 + 了解赞助方"，仍留在 .portal-sidebar
+     容器内（浏览器测试按这个容器断言可见性，契约不改）。 */
+  .ledger-rail > .sponsor-slot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px var(--s3);
+    flex: 1 1 100%;
+    margin: 0;
+    padding: 8px 12px;
+    border-left: 2px solid var(--accent-line);
+  }
+  .ledger-rail > .sponsor-slot .sponsor-label {
+    grid-column: 1;
+  }
+  .ledger-rail > .sponsor-slot .sponsor-title {
+    grid-column: 2;
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ledger-rail > .sponsor-slot .sponsor-body,
+  .ledger-rail > .sponsor-slot .sponsor-byline,
+  .ledger-rail > .sponsor-slot .sponsor-media {
+    display: none;
+  }
+  .ledger-rail > .sponsor-slot .sponsor-link {
+    grid-column: 3;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* --- 860：表格过渡密度。平台列**保留**：它是"能不能在我这台电脑上用"的
+   决策信息，砍掉它等于逼用户点进详情再退回来（F4）。压窄的是费用/核验两列。 --- */
+@media (max-width: 860px) {
+  .ledger {
+    --row-cols: minmax(0, 1fr) 104px 116px 96px 24px;
+  }
+  .ledger-row__summary-text {
+    -webkit-line-clamp: 2;
+  }
+  .ledger-row__summary {
+    align-items: start;
+  }
+  .ledger-row__chev {
+    align-self: center;
+  }
+  .ledger-row__cell--muted {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* --- 600 手机：页首平铺分类，搜索与筛选工具条单独吸顶 --- */
+@media (max-width: 600px) {
+  .ledger {
+    --s7: 16px;
+  }
+  .ledger-rail {
+    flex-wrap: nowrap;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+  .ledger-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 6px;
+    margin: 3px var(--s4) 10px;
+  }
+  .ledger-nav button {
+    gap: 3px;
+    min-width: 0;
+    min-height: 34px;
+    padding: 4px 6px;
+    border-color: transparent;
+    background: var(--surface-2);
+    font-size: 12px;
+  }
+  .ledger-nav button span {
+    overflow-wrap: anywhere;
+  }
+  .ledger-nav button b {
+    margin-left: auto;
+  }
+  .ledger-nav button[aria-pressed="true"],
+  .ledger-nav.is-js button[aria-pressed="true"] {
+    border-color: transparent;
+    background: var(--accent);
+    color: #fff;
+  }
+  .ledger-nav button[aria-pressed="true"] b {
+    color: inherit;
+  }
+  .ledger-rail > .sponsor-slot {
+    flex: 0 0 auto;
+    margin: 0 var(--s4) var(--s2);
+  }
+  .ledger-toolbar {
+    gap: 6px;
+    padding: 8px var(--s4);
+  }
+  .ledger-search {
+    flex: 1 1 100%;
+    order: -1;
+    height: 40px;
+    max-width: none;
+  }
+  .ledger-search input {
+    font-size: 16px;
+  }
+  .ledger-search button {
+    min-height: 32px;
+  }
+  .ledger-toolbar select {
+    --select-arrow-inset: 5px;
+    flex: 1 1 0;
+    height: 34px;
+    max-width: none;
+    min-width: 0;
+    padding: 0 17px 0 7px;
+    font-size: 12px;
+  }
+  .ledger-category-jump {
+    visibility: hidden;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    max-width: 28%;
+    min-height: 34px;
+    padding: 0 6px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--r-sm);
+    background: var(--accent-quiet);
+    color: var(--accent);
+    font-size: 12px;
+    transition: transform 150ms ease-out;
+  }
+  html.js-ready .ledger-category-jump {
+    display: inline-flex;
+    visibility: visible;
+  }
+  @media (scripting: enabled) {
+    /* 初始化前预留按钮宽度，避免两侧筛选项横移。 */
+    html:not(.js-ready) .ledger-category-jump {
+      display: inline-flex;
+    }
+  }
+  .ledger-category-jump [data-current-category] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ledger-category-jump svg {
+    flex: none;
+  }
+  .ledger-reset {
+    height: 34px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .ledger-body {
+    padding: 14px var(--s4) var(--s9);
+  }
+  .ledger-intro {
+    padding-bottom: var(--s3);
+  }
+  .ledger-intro h1 {
+    font-size: clamp(25px, 8vw, 30px);
+  }
+  .ledger-hints {
+    display: none;
+  }
+  .ledger-catalog {
+    scroll-margin-top: calc(106px - var(--portal-scroll-padding));
+  }
+  .ledger-thead {
+    display: none;
+  }
+  /* 手机行高是首屏密度的唯一杠杆：178px → 137px 靠三件事——
+     ① 平台与核验并到同一行（两者都是 12px 的弱信息，占两行纯属浪费）；
+     ② 费用单元格不再重复范围标签（面板里已有完整「适用范围」）；
+     ③ 摘要保持 2 行（回答"它能干什么"，不压）。 */
+  .ledger-row__summary {
+    grid-template-columns: auto minmax(0, 1fr) 24px;
+    grid-template-areas:
+      "name name chev"
+      "cost cost chev"
+      "plat state chev";
+    gap: 4px var(--s3);
+    padding: 10px var(--s2);
+  }
+  .ledger-row__cell .ledger-chip {
+    display: none;
+  }
+  .ledger-row__name {
+    grid-area: name;
+  }
+  .ledger-row__summary-text {
+    /* 3 行摘要会把手机首屏挤到只剩 1 行目录（G1）；2 行足够回答"它能干什么" */
+    -webkit-line-clamp: 2;
+  }
+  .ledger-row__cell {
+    grid-area: cost;
+  }
+  .ledger-row__cell--muted {
+    /* ≤860 隐藏了平台列，手机上把它放回堆叠布局：
+       否则用户无法判断"能不能在我这台电脑上用"，只能点进详情再退回来（F4）。 */
+    grid-area: plat;
+    display: block;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ledger-row__summary > .ledger-state {
+    grid-area: state;
+    font-size: 11.5px;
+  }
+  .ledger-row__chev {
+    grid-area: chev;
+  }
+  .ledger-panel {
+    padding: var(--s3) var(--s2) var(--s4);
+    margin: 0;
+  }
+  .ledger-panel__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+  .ledger-panel__meta {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  /* 手机：精选条改两行网格——第一行「精选 + 名称/摘要 + 缩略图」，第二行元信息。
+     缩略图缩小到 48×32 但**仍然渲染**：display:none 会让懒加载的 <picture> 不可见，
+     浏览器测试与"图片是否真的加载"的断言都会因此失效。 */
+  .ledger-featured {
+    --featured-layout: grid;
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label body thumb"
+      "meta meta meta";
+    align-items: start;
+    gap: 6px var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .ledger-featured__label {
+    grid-area: label;
+    padding-top: 3px;
+  }
+  .ledger-featured__body {
+    grid-area: body;
+  }
+  .ledger-featured__thumb {
+    grid-area: thumb;
+    width: 48px;
+    height: 32px;
+  }
+  .ledger-featured__meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px var(--s3);
+    text-align: left;
+  }
+  /* 装饰箭头在手机上让位给缩略图，不参与换行 */
+  .ledger-arrow {
+    display: none;
+  }
+  .ledger-empty {
+    padding: var(--s6) var(--s2);
+  }
+}
+
+/* 列表保持原位，反馈落在底色、边线与操作提示上。 */
+.ledger-featured:focus-visible,
+.ledger-featured:active {
+  background: color-mix(in srgb, var(--accent-quiet), var(--accent) 5%);
+  border-color: var(--accent-hover);
+}
+@media (hover: hover) {
+  .ledger-row:hover {
+    background: var(--surface-2);
+  }
+  .ledger-featured:hover {
+    background: color-mix(in srgb, var(--accent-quiet), var(--accent) 5%);
+    border-color: var(--accent-hover);
+  }
+  .ledger-featured:hover .ledger-arrow {
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ledger-featured:hover .ledger-arrow {
+      transform: translateX(2px);
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ledger-intro > :is(h1, p) {
+    animation: ledger-intro-in 180ms var(--ease);
+  }
+  .ledger :is(.ledger-nav button, .ledger-search button, .ledger-category-jump, .ledger-btn):active {
+    transform: translateY(1px) scale(0.99);
+  }
+}
+
+@keyframes ledger-intro-in {
+  from {
+    opacity: 0.9;
+    transform: translateY(4px);
+  }
+}
+
+/* 焦点环：2px 强调色 + 2px 偏移（02 §1.11） */
+.ledger :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+@media print {
+  .ledger-rail,
+  .ledger-toolbar {
+    display: none;
+  }
+  .ledger-row__panelwrap {
+    height: auto !important;
+  }
+}

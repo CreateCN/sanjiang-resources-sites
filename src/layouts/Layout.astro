@@ -11,6 +11,7 @@ const theme = deriveThemeTokens(site.accentColor);
 const { title, description = site.description, type = 'website', jsonLd = [], noindex = false } = Astro.props;
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
+const isHome = path === '/';
 const origin = getSiteOrigin(Astro.url);
 const canonical = `${origin}${path}`;
 const shareImage = `${origin}${assets.shareImageUrl}`;
@@ -19,10 +20,10 @@ const licenseUrl = `${UPSTREAM.repository}/blob/master/LICENSE`;
 // 只写入服务端计算出的 #RRGGBB；部署者不能注入原始 CSS。
 const themeStyle = `--portal-green:${theme.accent};--portal-green-dark:${theme.accentHover};--portal-soft:${theme.soft};--portal-softest:${theme.softest};--portal-paper:${theme.paper}`;
 const nav = [
-  { href: '/#catalog', name: '资源目录', match: '/' },
-  { href: '/guides/', name: '使用指南', match: '/guides/' },
-  { href: '/about/', name: '收录说明', match: '/about/' },
-  { href: '/feedback/', name: '反馈与推荐', match: '/feedback/' },
+  { href: '/', name: '资源目录', short: '资源', page: '/', active: isHome || path.startsWith('/resources/') || path.startsWith('/scenarios/') },
+  { href: '/guides/', name: '使用指南', short: '指南', page: '/guides/', active: path.startsWith('/guides/') },
+  { href: '/about/', name: '收录说明', short: '收录', page: '/about/', active: path.startsWith('/about/') },
+  { href: '/feedback/', name: '反馈与推荐', short: '反馈', page: '/feedback/', active: path.startsWith('/feedback/') },
 ];
 const safeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
 const footerOwner = site.organizationName || '本实例维护者';
@@ -53,18 +54,22 @@ const demo = isDemoContent();
     {jsonLd.length > 0 && <script type="application/ld+json" set:html={safeJson(jsonLd.length === 1 ? jsonLd[0] : jsonLd)} />}
   </head>
   <body>
-    <a class="portal-skip" href="#main">跳到主要内容</a>
+    <a class="portal-skip" href={isHome ? '#search' : '#main'}>跳到主要内容</a>
     {demo && <div class="portal-demo-banner" role="status">演示内容，请替换并重新核验后再对外发布。</div>}
     <header class="portal-header portal-container">
       <a class="portal-brand" href="/" aria-label={`${site.name}首页`}>
         {assets.logoUrl
-          ? <img class="portal-brand-logo" src={assets.logoUrl} alt="" />
+          ? <img class="portal-brand-logo" src={assets.logoUrl} alt="" width="36" height="36" />
           : <span class="portal-brand-mark" aria-hidden="true">{brandMark}</span>}
         <span><strong>{site.name}</strong>{site.subtitle && <span>{site.subtitle}</span>}</span>
       </a>
       <nav aria-label="主要导航">
-        {nav.map((item) => <a class:list={[{ current: item.match === '/' ? path === '/' : path.startsWith(item.match) }]} href={item.href} aria-current={(item.match === '/' ? path === '/' : path.startsWith(item.match)) ? 'page' : undefined}>{item.name}</a>)}
-        <a class="portal-admin" href="/admin/">管理入口 <span aria-hidden="true">↗</span></a>
+        {nav.map((item) => (
+          <a href={item.href} aria-label={item.name} aria-current={item.active ? (path === item.page ? 'page' : 'location') : undefined}>
+            <span class="portal-nav__full">{item.name}</span><span class="portal-nav__short" aria-hidden="true">{item.short}</span>
+            {item.active && <span class="portal-nav__line" aria-hidden="true"></span>}
+          </a>
+        ))}
       </nav>
     </header>
     <main id="main"><slot /></main>

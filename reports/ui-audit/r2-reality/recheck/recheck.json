@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "label": "recheck",
+    "base": "http://127.0.0.1:4397",
+    "source": "unknown",
+    "chromium": "156.0.8078.4",
+    "startedAt": "2026-11-01T07:53:23.401Z",
+    "viewports": [
+      375
+    ],
+    "maxTabs": 5
+  },
+  "pages": [
+    {
+      "key": "about",
+      "path": "/about/",
+      "viewport": "375",
+      "status": 200,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "perf": {
+        "lcp": 120,
+        "lcpElement": "p.page-lead",
+        "cls": 0,
+        "shifts": [],
+        "ttfb": 4,
+        "fcp": 120,
+        "domContentLoaded": 61,
+        "load": 67
+      },
+      "transfer": {
+        "css": 51951
+      },
+      "url": "/about/",
+      "title": "收录与核验说明 · 三江资源",
+      "lang": "zh-CN",
+      "skipLink": true,
+      "h1Count": 1,
+      "h1Text": "好资源，也要说清楚。",
+      "headings": [
+        {
+          "level": 1,
+          "text": "好资源，也要说清楚。"
+        },
+        {
+          "level": 2,
+          "text": "01收录什么，不收录什么"
+        },
+        {
+          "level": 2,
+          "text": "02如何理解核验状态"
+        },
+        {
+          "level": 2,
+          "text": "03你的反馈，如何到达维护者"
+        },
+        {
+          "level": 2,
+          "text": "04浏览与隐私"
+        },
+        {
+          "level": 2,
+          "text": "05赞助与广告"
+        },
+        {
+          "level": 2,
+          "text": "06图片、版权与下架"
+        },
+        {
+          "level": 2,
+          "text": "07开源协议与项目地址"
+        }
+      ],
+      "jumps": [],
+      "landmarks": {
+        "header": 2,
+        "main": 1,
+        "footer": 1,
+        "nav": 4,
+        "navLabeled": 4
+      },
+      "images": {
+        "total": 0,
+        "missingAlt": 0,
+        "emptyAlt": 0
+      },
+      "forms": {
+        "controls": 0,
+        "unlabelled": []
+      },
+      "links": {
+        "total": 33,
+        "namelessLinks": []
+      },
+      "dupeIds": [],
+      "focusableInAriaHidden": [],
+      "tables": [],
+      "contrast": {
+        "checked": 103,
+        "unknown": 0,
+        "failureCount": 1,
+        "failures": [
+          {
+            "selector": "div.page.page--doc > div.page-body.page-body--toc > nav.page-toc > p.page-toc__label",
+            "text": "本页目录",
+            "fg": "#86878b",
+            "bg": "#fcfcfb",
+            "ratio": 3.5,
+            "need": 4.5,
+            "fontSize": 11.5,
+            "fontWeight": 400
+          }
+        ]
+      },
+      "overflow": {
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "delta": 0,
+        "offenderCount": 5,
+        "offenders": [
+          {
+            "selector": "div.page.page--doc > div.page-body.page-body--toc > nav.page-toc > a",
+            "left": 303,
+            "right": 453,
+            "width": 150,
+            "overflowX": "visible",
+            "text": "你的反馈，如何到达维护者"
+          },
+          {
+            "selector": "div.page.page--doc > div.page-body.page-body--toc > nav.page-toc > a",
+            "left": 469,
+            "right": 531,
+            "width": 63,
+            "overflowX": "visible",
+            "text": "浏览与隐私"
+          },
+          {
+            "selector": "div.page.page--doc > div.page-body.page-body--toc > nav.page-toc > a",
+            "left": 547,
+            "right": 610,
+            "width": 63,
+            "overflowX": "visible",
+            "text": "赞助与广告"
+          },
+          {
+            "selector": "div.page.page--doc > div.page-body.page-body--toc > nav.page-toc > a",
+            "left": 626,
+            "right": 726,
+            "width": 100,
+            "overflowX": "visible",
+            "text": "图片、版权与下架"
+          },
+          {
+            "selector": "div.page.page--doc > div.page-body.page-body--toc > nav.page-toc > a",
+            "left": 742,
+            "right": 854,
+            "width": 113,
+            "overflowX": "visible",
+            "text": "开源协议与项目地址"
+          }
+        ]
+      },
+      "tapTargets": {
+        "total": 33,
+        "below24": 9,
+        "below44": 20,
+        "nonInlineBelow24": 0,
+        "worst": [
+          {
+            "selector": "div.portal-container > div.portal-footer-note > p > a",
+            "name": "三匠资源站",
+            "w": 60,
+            "h": 17,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "div.portal-container > div.portal-footer-note > p.portal-footer-legal > a",
+            "name": "MIT 协议",
+            "w": 47,
+            "h": 17,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "div.portal-footer-note > p > span.commit-version > a",
+            "name": "Commit 9f54530",
+            "w": 106,
+            "h": 19,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "section.page-section > div.page-callout.page-callout--warn > p > a",
+            "name": "反馈页的“版权与下架”",
+            "w": 149,
+            "h": 20,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "section.page-section > ul.page-credits > li > a",
+            "name": "Zotero 文献管理",
+            "w": 95,
+            "h": 22,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "section.page-section > ul.page-credits > li > a",
+            "name": "LibreOffice 办公套件",
+            "w": 121,
+            "h": 22,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "section.page-section > ul.page-credits > li > a",
+            "name": "GIMP 图像编辑",
+            "w": 86,
+            "h": 22,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "section.page-section > ul.page-credits > li > a",
+            "name": "VLC 媒体播放器",
+            "w": 90,
+            "h": 22,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "section.page-section > ul.page-credits > li > a",
+            "name": "OBS Studio 录屏直播",
+            "w": 123,
+            "h": 22,
+            "below24": true,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "nav > ol.page-crumbs > li > a",
+            "name": "首页",
+            "w": 25,
+            "h": 24,
+            "below24": false,
+            "below44": true,
+            "inline": true
+          },
+          {
+            "selector": "html > body > header.portal-header.portal-container > a.portal-brand",
+            "name": "三江资源首页",
+            "w": 103,
+            "h": 30,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "body > header.portal-header.portal-container > nav > a",
+            "name": "使用指南",
+            "w": 52,
+            "h": 38,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "body > header.portal-header.portal-container > nav > a.current",
+            "name": "收录说明",
+            "w": 52,
+            "h": 38,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "body > header.portal-header.portal-container > nav > a",
+            "name": "反馈与推荐",
+            "w": 65,
+            "h": 38,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "body > header.portal-header.portal-container > nav > a.portal-admin",
+            "name": "管理入口 ↗",
+            "w": 93,
+            "h": 38,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "div.portal-container > div.portal-footer-main > nav > a",
+            "name": "使用指南",
+            "w": 48,
+            "h": 40,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "div.portal-container > div.portal-footer-main > nav > a",
+            "name": "处理记录",
+            "w": 48,
+            "h": 40,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "div.portal-container > div.portal-footer-main > nav > a",
+            "name": "收录说明",
+            "w": 48,
+            "h": 40,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "div.portal-container > div.portal-footer-main > nav > a",
+            "name": "反馈与推荐",
+            "w": 60,
+            "h": 40,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          },
+          {
+            "selector": "div.portal-container > div.portal-footer-main > nav > a",
+            "name": "管理入口",
+            "w": 48,
+            "h": 40,
+            "below24": false,
+            "below44": true,
+            "inline": false
+          }
+        ]
+      },
+      "typography": {
+        "body": {
+          "selector": "main p",
+          "width": 339,
+          "fontSize": "12.5px",
+          "lineHeight": "17.5px",
+          "fontFamily": "ui-monospace",
+          "approxCharsPerLine": 27,
+          "color": "rgb(107, 109, 113)"
+        },
+        "h1": {
+          "selector": "main h1",
+          "width": 339,
+          "fontSize": "30px",
+          "lineHeight": "36px",
+          "fontFamily": "Inter",
+          "approxCharsPerLine": 11,
+          "color": "rgb(23, 24, 26)"
+        },
+        "h2": {
+          "selector": "main h2",
+          "width": 339,
+          "fontSize": "19px",
+          "lineHeight": "25.65px",
+          "fontFamily": "Inter",
+          "approxCharsPerLine": 18,
+          "color": "rgb(23, 24, 26)"
+        },
+        "lede": {
+          "selector": "main .page-lead, main .portal-lead",
+          "width": 339,
+          "fontSize": "16px",
+          "lineHeight": "28px",
+          "fontFamily": "Inter",
+          "approxCharsPerLine": 21,
+          "color": "rgb(23, 24, 26)"
+        },
+        "article": {
+          "selector": ".prose, .guide-body, article .portal-prose",
+          "width": 339,
+          "fontSize": "15px",
+          "lineHeight": "27.75px",
+          "fontFamily": "Inter",
+          "approxCharsPerLine": 23,
+          "color": "rgb(23, 24, 26)"
+        }
+      },
+      "pageHeight": 4935,
+      "textLength": 2659,
+      "keyboard": {
+        "stops": [
+          {
+            "index": 1,
+            "tag": "a",
+            "selector": "a.portal-skip",
+            "name": "跳到主要内容",
+            "insideMain": false,
+            "inViewport": true,
+            "rect": {
+              "top": 8,
+              "height": 50,
+              "width": 136
+            },
+            "ring": true,
+            "outline": "solid 3px rgb(36, 92, 66)",
+            "boxShadow": "none",
+            "scrollY": 0
+          },
+          {
+            "index": 2,
+            "tag": "a",
+            "selector": "a.portal-brand",
+            "name": "三江资源首页",
+            "insideMain": false,
+            "inViewport": true,
+            "rect": {
+              "top": 15,
+              "height": 30,
+              "width": 103
+            },
+            "ring": true,
+            "outline": "solid 3px rgb(36, 92, 66)",
+            "boxShadow": "none",
+            "scrollY": 0
+          },
+          {
+            "index": 3,
+            "tag": "a",
+            "selector": "a",
+            "name": "使用指南",
+            "insideMain": false,
+            "inViewport": true,
+            "rect": {
+              "top": 69,
+              "height": 38,
+              "width": 52
+            },
+            "ring": true,
+            "outline": "solid 3px rgb(36, 92, 66)",
+            "boxShadow": "none",
+            "scrollY": 0
+          },
+          {
+            "index": 4,
+            "tag": "a",
+            "selector": "a.current",
+            "name": "收录说明",
+            "insideMain": false,
+            "inViewport": true,
+            "rect": {
+              "top": 69,
+              "height": 38,
+              "width": 52
+            },
+            "ring": true,
+            "outline": "solid 3px rgb(36, 92, 66)",
+            "boxShadow": "none",
+            "scrollY": 0
+          },
+          {
+            "index": 5,
+            "tag": "a",
+            "selector": "a",
+            "name": "反馈与推荐",
+            "insideMain": false,
+            "inViewport": true,
+            "rect": {
+              "top": 69,
+              "height": 38,
+              "width": 65
+            },
+            "ring": true,
+            "outline": "solid 3px rgb(36, 92, 66)",
+            "boxShadow": "none",
+            "scrollY": 0
+          }
+        ],
+        "stopCount": 5,
+        "searchIndex": null,
+        "firstMainIndex": null,
+        "stopsBeforeMain": null,
+        "noVisibleRing": 0,
+        "noRingDetail": []
+      },
+      "screenshots": [
+        "recheck-about-375.png",
+        "recheck-about-375-viewport.png"
+      ]
+    }
+  ],
+  "reducedMotion": [
+    {
+      "path": "/",
+      "animationsOnLoad": 0,
+      "runningAfterInteraction": 0
+    },
+    {
+      "path": "/guides/writing-report-with-zotero/",
+      "animationsOnLoad": 0,
+      "runningAfterInteraction": 0
+    }
+  ]
+}

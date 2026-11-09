@@ -2,24 +2,88 @@
 import { findPublishedResource, findResourceLifecycle, categoryName } from '../lib/catalog';
 import { getPublishedGuides } from '../lib/guides';
 import { renderMediaInline, renderMediaMarkdown } from '../lib/media-render';
+import PageHead from './PageHead.astro';
+import '../styles/pages.css';
 import type { Guide } from '../lib/guide-schema';
+
+/**
+ * 指南正文页（R2 起用 C 视觉系统）。这个组件同时被
+ * /guides/[slug]/ 与 /admin/preview/guides/[slug]/ 使用 —— 后台预览用的是
+ * 公开 Layout，所以预览本来就该长得跟公开页一样，不额外分叉。
+ *
+ * 版式只做三件事，都是"长文怎么读"的问题：
+ * 1) 行宽 66ch（中文约 33 字）、行高 1.85：旧版 74ch + 1.85 在 1440 下偏宽；
+ * 2) markdown 的 h2 自带一条 hairline，让长文出现可数的段落刻度（与首页
+ *    表格顶端那根 --ink 实线同源）；
+ * 3) 「文中提到的资源」用表格式行列表 + 状态圆点，而不是灰字句子：指南里
+ *    引用的资源可能已停用（findResourceLifecycle），这件事必须一眼可见。
+ */
 interface Props { guide: Guide; preview?: boolean; }
 const { guide } = Astro.props;
-// 已停用的关联资源仍要出现在指南里：读者需要看到“这条不能用了”，而不是链接凭空消失。
+// 已停用的关联资源仍要出现在指南里：读者需要看到"这条不能用了"，而不是链接凭空消失。
 const resources = guide.resources
   .map((id) => findPublishedResource(id))
   .filter((resource): resource is NonNullable<typeof resource> => Boolean(resource))
   .map((resource) => ({ resource, stopped: Boolean(findResourceLifecycle(resource.id)?.discontinuedAt) }));
 const others = getPublishedGuides().filter((entry) => entry.slug !== guide.slug).slice(0, 4);
 ---
-<div class="page-shell portal-container">
-  <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/">使用指南</a><span aria-hidden="true">/</span><span aria-current="page">{guide.title}</span></nav>
-  <article class="guide-article">
-    <header><h1 class="page-title">{guide.title}</h1></header>
-    {guide.summary && <p class="page-lead" set:html={renderMediaInline(guide.summary)} />}
-    <div class="markdown-body" set:html={renderMediaMarkdown(guide.body)} />
-    {resources.length > 0 && <section class="guide-resources" aria-labelledby="guide-resources-title"><h2 id="guide-resources-title">文中提到的资源</h2><div class="related-list">{resources.map(({ resource, stopped }) => <a class="related-link" href={`/resources/${resource.id}/`}><span>{resource.title}{stopped && <span class="state-flag">已停用</span>}</span><span class="guide-resource-meta">{categoryName(resource.category)} · {stopped ? '已停止展示' : resource.status === 'verified' ? '官方信息已核对' : '资料待核对'} <span aria-hidden="true">↗</span></span></a>)}</div></section>}
-    <div class="guide-actions"><a class="portal-button" href="/feedback/">反馈或补充</a><a class="text-link" href="/guides/">更多指南</a></div>
-    {others.length > 0 && <section class="guide-more"><h2>继续读</h2><div class="related-list">{others.map((entry) => <a class="related-link" href={`/guides/${entry.slug}/`}><span>{entry.title}</span><span aria-hidden="true">↗</span></a>)}</div></section>}
-  </article>
-</div>
+<article class="page page--doc">
+  <PageHead
+    crumbs={[{ label: '首页', href: '/' }, { label: '使用指南', href: '/guides/' }, { label: guide.title }]}
+    title={guide.title}
+  >
+    {guide.summary && <p slot="lead" class="page-lead" set:html={renderMediaInline(guide.summary)} />}
+  </PageHead>
+
+  <div class="page-body">
+    <div class="prose" set:html={renderMediaMarkdown(guide.body)} />
+
+    {resources.length > 0 && (
+      <section class="page-section" aria-labelledby="guide-resources-title">
+        <h2 id="guide-resources-title">文中提到的资源</h2>
+        <ul class="page-rows">
+          {resources.map(({ resource, stopped }) => (
+            <li>
+              <a class="page-row" href={`/resources/${resource.id}/`}>
+                <span class="page-row__main">
+                  <span class="page-row__title">{resource.title}</span>
+                  <span class="page-row__meta">
+                    <span>{categoryName(resource.category)}</span>
+                    {stopped
+                      ? <span class="state state--warn"><span class="state__dot" aria-hidden="true" />已停止展示</span>
+                      : <span>{resource.status === 'verified' ? '官方信息已核对' : '资料待核对'}</span>}
+                  </span>
+                </span>
+                <span class="page-row__arrow" aria-hidden="true">›</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="page-actions">
+      <a class="btn btn--primary" href="/feedback/">反馈或补充</a>
+      <a class="btn btn--ghost" href="/guides/">更多指南</a>
+    </div>
+
+    {others.length > 0 && (
+      <section class="page-section" aria-labelledby="guide-more-title">
+        <h2 id="guide-more-title">继续读</h2>
+        <ul class="page-rows">
+          {others.map((entry) => (
+            <li>
+              <a class="page-row" href={`/guides/${entry.slug}/`}>
+                <span class="page-row__main">
+                  <span class="page-row__title">{entry.title}</span>
+                  {entry.summary && <span class="page-row__sub" set:html={renderMediaInline(entry.summary)} />}
+                </span>
+                <span class="page-row__arrow" aria-hidden="true">›</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</article>

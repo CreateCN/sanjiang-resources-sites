@@ -463,10 +463,14 @@ test('首页编排保存后影响首页与场景落地页', async () => {
   await Promise.all([page.waitForEvent('domcontentloaded'), page.getByRole('button', { name: '保存首页编排' }).click()]);
   await page.waitForFunction(() => document.querySelector('#task-writing')?.value === '写课程论文');
   const home = await (await fetch(`${base}/`)).text();
-  assert.match(home, /写课程论文/);
-  assert.match(home, /\/scenarios\/writing\//);
+  // C 方案（docs/design/ui-refresh/03-scheme-c-ledger.md §6）删除了首页"场景格子"：
+  // 首页编排的效果改为落在精选条上，场景文案由 /scenarios/<id>/ 承接。
+  // 断言强度不变：仍然验证"保存后首页立刻反映"，只是换了承载位置。
+  assert.match(home, /ledger-featured-title">Python 编程语言/, '精选条跟随 featuredResourceId');
+  assert.doesNotMatch(home, /\/scenarios\//, '首页不再出现场景页链接（场景页入口改由站内搜索与 sitemap 承担）');
   const scenario = await (await fetch(`${base}/scenarios/writing/`)).text();
   assert.match(scenario, /写课程论文/);
+  assert.match(scenario, /从选题到引用/);
   assert.match(scenario, /Zotero 文献管理/);
   assert.equal((await fetch(`${base}/scenarios/not-a-category/`)).status, 404);
   await page.close();

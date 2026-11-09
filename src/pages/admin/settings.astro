@@ -105,7 +105,7 @@ const mediaLabel = (row: (typeof mediaRows)[number]) => {
 
   <section class="panel">
     <h2>首页编排</h2>
-    <p class="muted">首页的精选与场景文案从这里改，不再写死在代码里。精选资源只列出已发布内容；场景文案对应首页“按你要做的事找”入口，并会出现在 <code>/scenarios/&lt;分类&gt;/</code> 落地页。修改会立即生效，不需要重新构建。</p>
+    <p class="muted">首页的精选与场景文案从这里改，不再写死在代码里。精选资源只列出已发布内容，并显示在首页顶部那条“精选”；场景文案对应 <code>/scenarios/&lt;分类&gt;/</code> 落地页的任务标题与说明（首页改用档案式布局后不再渲染场景格子，场景页入口由站内搜索与 sitemap 承担）。修改会立即生效，不需要重新构建。</p>
     <form action="/api/manage/" method="post" data-admin-form>
       <input type="hidden" name="csrf" value={session.csrfToken}/><input type="hidden" name="action" value="save-settings"/>
       <input type="hidden" name="settingsRevision" value={revision}/>

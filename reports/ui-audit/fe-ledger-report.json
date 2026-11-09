@@ -1,0 +1,288 @@
+{
+  "base": "http://127.0.0.1:4402",
+  "at": "2026-10-31T16:39:53.720Z",
+  "checks": [
+    {
+      "name": "断点 1440：目录条目数 = 12",
+      "pass": true,
+      "detail": {
+        "visibleRows": 12
+      }
+    },
+    {
+      "name": "断点 1440：无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "断点 1440：精选条可见且默认去重",
+      "pass": true,
+      "detail": {
+        "stripVisible": true,
+        "duplicated": []
+      }
+    },
+    {
+      "name": "断点 1440：首屏可见行数",
+      "pass": true,
+      "detail": {
+        "inFold": 9
+      }
+    },
+    {
+      "name": "断点 768：目录条目数 = 12",
+      "pass": true,
+      "detail": {
+        "visibleRows": 12
+      }
+    },
+    {
+      "name": "断点 768：无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "断点 768：精选条可见且默认去重",
+      "pass": true,
+      "detail": {
+        "stripVisible": true,
+        "duplicated": []
+      }
+    },
+    {
+      "name": "断点 768：首屏可见行数",
+      "pass": true,
+      "detail": {
+        "inFold": 5
+      }
+    },
+    {
+      "name": "断点 375：目录条目数 = 12",
+      "pass": true,
+      "detail": {
+        "visibleRows": 12
+      }
+    },
+    {
+      "name": "断点 375：无横向溢出",
+      "pass": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "断点 375：精选条可见且默认去重",
+      "pass": true,
+      "detail": {
+        "stripVisible": true,
+        "duplicated": []
+      }
+    },
+    {
+      "name": "断点 375：首屏可见行数",
+      "pass": true,
+      "detail": {
+        "inFold": 3
+      }
+    },
+    {
+      "name": "展开：面板有高度、6 项事实、3 个动作",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "dataOpen": true,
+        "panelHeight": 215,
+        "facts": 6,
+        "actions": [
+          "前往官方资源 ↗",
+          "完整页面",
+          "报告问题"
+        ],
+        "outbound": "libreoffice"
+      }
+    },
+    {
+      "name": "展开：外跳带 data-outbound",
+      "pass": true,
+      "detail": {
+        "outbound": "libreoffice"
+      }
+    },
+    {
+      "name": "展开：Tab 进入面板内 3 个动作",
+      "pass": true,
+      "detail": {
+        "focusChain": [
+          "LibreOffice ",
+          "前往官方资源 ↗",
+          "完整页面"
+        ]
+      }
+    },
+    {
+      "name": "展开：Esc 不误关（原生行为）",
+      "pass": true,
+      "detail": {
+        "stillOpen": true
+      }
+    },
+    {
+      "name": "收起：open 与 data-open 同步移除",
+      "pass": true,
+      "detail": {
+        "open": false,
+        "dataOpen": false
+      }
+    },
+    {
+      "name": "筛选：展开态自动收起",
+      "pass": true,
+      "detail": {
+        "collapsedAfterFilter": 0,
+        "hiddenButOpen": 0
+      }
+    },
+    {
+      "name": "筛选：命中数与分类计数一致",
+      "pass": true,
+      "detail": {
+        "designVisible": 3,
+        "designExpected": 3
+      }
+    },
+    {
+      "name": "空状态（筛选无结果）：文案 + 重置 + 计数 0 + 精选条收起",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "resetVisible": true,
+        "count": "共 0 项",
+        "stripHidden": true
+      }
+    },
+    {
+      "name": "空状态：重置后回到 12 项且焦点在搜索框",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "键盘：/ 聚焦搜索、Esc 清空但保留焦点",
+      "pass": true,
+      "detail": {
+        "focused": "search",
+        "hits": 1,
+        "afterEsc": {
+          "value": "",
+          "focusedId": "search"
+        }
+      }
+    },
+    {
+      "name": "reduced-motion：document.getAnimations() = 0",
+      "pass": true,
+      "detail": {
+        "animations": 0,
+        "fill": 1
+      }
+    },
+    {
+      "name": "reduced-motion：面板直接可见、悬停不做上浮",
+      "pass": true,
+      "detail": {
+        "panelVisible": true,
+        "hover": "none"
+      }
+    },
+    {
+      "name": "对比度 #home-title",
+      "pass": true,
+      "detail": {
+        "ratio": 17.31,
+        "color": "rgb(23, 24, 26)",
+        "background": "rgb(252, 252, 251)"
+      }
+    },
+    {
+      "name": "对比度 .ledger-row__name h3 a",
+      "pass": true,
+      "detail": {
+        "ratio": 17.77,
+        "color": "rgb(23, 24, 26)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "对比度 .ledger-row__summary-text",
+      "pass": true,
+      "detail": {
+        "ratio": 5.18,
+        "color": "rgb(107, 109, 113)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "对比度 .ledger-states, .ledger-state",
+      "pass": true,
+      "detail": {
+        "ratio": 8.58,
+        "color": "rgb(75, 76, 80)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "对比度 .ledger-row__cell--muted",
+      "pass": true,
+      "detail": {
+        "ratio": 5.18,
+        "color": "rgb(107, 109, 113)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "对比度 .ledger-catalog__title",
+      "pass": true,
+      "detail": {
+        "ratio": 5.05,
+        "color": "rgb(107, 109, 113)",
+        "background": "rgb(252, 252, 251)"
+      }
+    },
+    {
+      "name": "对比度 .ledger-count",
+      "pass": true,
+      "detail": {
+        "ratio": 5.18,
+        "color": "rgb(107, 109, 113)",
+        "background": "rgba(255, 255, 255, 0.78)"
+      }
+    },
+    {
+      "name": "无 JS：12 条可见、精选条让位给行、摘要可读",
+      "pass": true,
+      "detail": {
+        "visible": 12,
+        "stripVisible": false,
+        "summaryVisible": true,
+        "firstLink": "/resources/zotero/"
+      }
+    },
+    {
+      "name": "性能：LCP / CLS / 首屏传输量",
+      "pass": true,
+      "detail": {
+        "lcp": 100,
+        "cls": 0,
+        "dcl": 84,
+        "transfer": 70967
+      }
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "passed": 33
+  }
+}

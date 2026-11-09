@@ -1,0 +1,221 @@
+{
+  "desktop": {
+    "innerWidth": 1440,
+    "scrollWidth": 1440,
+    "pageHeight": 1654,
+    "navScrollable": {
+      "clientWidth": 195,
+      "scrollWidth": 195
+    },
+    "chipsAllWithinViewport": true,
+    "chips": [
+      {
+        "text": "全部资源12",
+        "left": 14,
+        "right": 209,
+        "visible": true
+      },
+      {
+        "text": "写作阅读2",
+        "left": 14,
+        "right": 209,
+        "visible": true
+      },
+      {
+        "text": "编程开发3",
+        "left": 14,
+        "right": 209,
+        "visible": true
+      },
+      {
+        "text": "设计创作3",
+        "left": 14,
+        "right": 209,
+        "visible": true
+      },
+      {
+        "text": "课程学习2",
+        "left": 14,
+        "right": 209,
+        "visible": true
+      },
+      {
+        "text": "效率协作2",
+        "left": 14,
+        "right": 209,
+        "visible": true
+      }
+    ],
+    "sponsor": {
+      "top": 677,
+      "height": 227,
+      "visible": true,
+      "hitsSelf": true,
+      "label": true
+    },
+    "railOverflow": "auto",
+    "visibleRows": 11,
+    "firstRowTop": 389,
+    "fullyVisibleRows": 7,
+    "homeLinks": 1,
+    "homeLinkText": "三三匠资源站学习",
+    "stripVisible": true,
+    "listRole": "list",
+    "rowRoles": [
+      "listitem"
+    ],
+    "rowNameSample": null,
+    "h1Size": "37.44px",
+    "platformVisible": true
+  },
+  "tablet": {
+    "innerWidth": 768,
+    "scrollWidth": 768,
+    "pageHeight": 2061,
+    "navScrollable": {
+      "clientWidth": 606,
+      "scrollWidth": 606
+    },
+    "chipsAllWithinViewport": true,
+    "chips": [
+      {
+        "text": "全部资源12",
+        "left": 20,
+        "right": 123,
+        "visible": true
+      },
+      {
+        "text": "写作阅读2",
+        "left": 127,
+        "right": 224,
+        "visible": true
+      },
+      {
+        "text": "编程开发3",
+        "left": 228,
+        "right": 325,
+        "visible": true
+      },
+      {
+        "text": "设计创作3",
+        "left": 329,
+        "right": 425,
+        "visible": true
+      },
+      {
+        "text": "课程学习2",
+        "left": 429,
+        "right": 526,
+        "visible": true
+      },
+      {
+        "text": "效率协作2",
+        "left": 530,
+        "right": 626,
+        "visible": true
+      }
+    ],
+    "sponsor": {
+      "top": 105,
+      "height": 48,
+      "visible": true,
+      "hitsSelf": true,
+      "label": true
+    },
+    "railOverflow": "visible",
+    "visibleRows": 11,
+    "firstRowTop": 545,
+    "fullyVisibleRows": 5,
+    "homeLinks": 1,
+    "homeLinkText": "三三匠资源站学习",
+    "stripVisible": true,
+    "listRole": "list",
+    "rowRoles": [
+      "listitem"
+    ],
+    "rowNameSample": null,
+    "h1Size": "30px",
+    "platformVisible": true
+  },
+  "mobile": {
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "pageHeight": 2831,
+    "navScrollable": {
+      "clientWidth": 265,
+      "scrollWidth": 606
+    },
+    "chipsAllWithinViewport": false,
+    "chips": [
+      {
+        "text": "全部资源12",
+        "left": 94,
+        "right": 197,
+        "visible": true
+      },
+      {
+        "text": "写作阅读2",
+        "left": 201,
+        "right": 298,
+        "visible": true
+      },
+      {
+        "text": "编程开发3",
+        "left": 302,
+        "right": 398,
+        "visible": true
+      },
+      {
+        "text": "设计创作3",
+        "left": 402,
+        "right": 499,
+        "visible": true
+      },
+      {
+        "text": "课程学习2",
+        "left": 503,
+        "right": 600,
+        "visible": true
+      },
+      {
+        "text": "效率协作2",
+        "left": 604,
+        "right": 700,
+        "visible": true
+      }
+    ],
+    "sponsor": {
+      "top": 57,
+      "height": 48,
+      "visible": true,
+      "hitsSelf": true,
+      "label": true
+    },
+    "railOverflow": "visible",
+    "visibleRows": 11,
+    "firstRowTop": 534,
+    "fullyVisibleRows": 2,
+    "homeLinks": 1,
+    "homeLinkText": "三三匠资源站学习",
+    "stripVisible": true,
+    "listRole": "list",
+    "rowRoles": [
+      "listitem"
+    ],
+    "rowNameSample": null,
+    "h1Size": "30px",
+    "platformVisible": true
+  },
+  "reducedMotion": 0,
+  "focusRing": {
+    "tag": "BUTTON",
+    "outlineWidth": "2px",
+    "outlineStyle": "solid",
+    "outlineColor": "rgb(36, 92, 66)"
+  },
+  "panel": {
+    "open": true,
+    "text": "LibreOffice 办公套件 ↗ 用 Writer 写报告、Calc 整理实验数据、Impress 做课堂展示，不必先购买办公软件订阅。 费用： 免费 范围待确认 平台： Windows · macOS +1 核验： 官方信息已核对 使用门槛 无需申请 打开即可使用，或注册普通账户即可 适用范围 适用范围待确认，请查阅资格说明 平台 Windows · macOS · Linux 费用与许可 免费 软件源码采用 Mozilla 公共许可证第二版；第三方组件以各自声明为准。",
+    "panelHeight": 271
+  }
+}

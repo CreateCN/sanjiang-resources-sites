@@ -1,49 +1,153 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import '../styles/pages.css';
 import { getPublishedResources } from '../lib/catalog';
 const resources = getPublishedResources();
 const selected = Astro.url.searchParams.get('resource') ?? '';
 const receipt = Astro.url.searchParams.get('sent');
 const prefillKind = Astro.url.searchParams.get('kind') ?? '';
 const kinds = ['链接失效', '费用或资格变化', '信息有误', '推荐资源', '版权与下架', '其他建议'];
+/**
+ * 反馈页的状态矩阵（本轮的"状态完整性"落点之一）：
+ * - default / hover / focus-visible：输入框与按钮的 CSS 状态；
+ * - :user-invalid：原生校验失败后的红边（只在用户真的碰过之后出现）；
+ * - pending：提交中，按钮 disabled + aria-busy，status 说"正在提交"；
+ * - ok / error：#form-status 的 data-state，颜色跟着语义走（不是只换字）；
+ * - 回执：?sent= 存在时渲染 .notice（role=status），只在服务端确认保存后出现；
+ * - 超长：title 150 / body 4000，hint 里写明区间，不靠报错才发现。
+ *
+ * 测试契约（改动前请先读）：tests/browser.mjs:165-176 需要 #feedback-resource
+ * 的预选值、第一个 form 的 action/method、#website 存在；tests/admin-e2e.mjs:213
+ * 需要回执节点的类名 .notice 且文本含"反馈已保存"。
+ */
 ---
 <Layout title="反馈与推荐">
-  <div class="page-shell portal-container prose-page">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">反馈与推荐</span></nav>
-    <h1 class="page-title">一起把书架整理好。</h1>
-    <p class="page-lead">链接失效、信息变化，或发现了值得分享的资源？无需账户，直接告诉维护者。</p>
-    {receipt && <div class="notice" role="status"><strong>反馈已保存，感谢你的帮助。</strong><p>回执编号：{receipt}。仅表示已接收，不代表问题已解决；请勿重复提交。</p></div>}
-    <div class="feedback-layout">
-      <form class="feedback-form" action="/api/reports/" method="post" id="feedback-form">
-        <div class="field"><label for="feedback-resource">相关资源</label><select id="feedback-resource" name="resourceId"><option value="">其他问题或推荐新资源</option>{resources.map((r) => <option value={r.id} selected={r.id === selected}>{r.title}</option>)}</select></div>
-        <div class="field"><label for="feedback-kind">反馈类型</label><select id="feedback-kind" name="kind">{kinds.map((kind) => <option selected={kind === prefillKind}>{kind}</option>)}</select></div>
-        <div class="field"><label for="feedback-title">标题</label><input id="feedback-title" name="title" required maxlength="150" placeholder="例如：某资源的学生资格说明已变化" /></div>
-        <div class="field"><label for="feedback-body">具体说明</label><textarea id="feedback-body" name="body" required minlength="10" maxlength="4000" placeholder="请描述遇到的问题，或推荐资源的官方链接与用途。至少 10 个字符。"></textarea><small>不要填写学号、学生证、验证码等个人信息。反馈不会自动公开。</small></div>
-        <div class="portal-sr-only" aria-hidden="true"><label for="website">请留空</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-        <div class="form-actions"><button class="portal-button" type="submit">提交站内反馈</button></div>
+  <div class="page page--doc">
+    <PageHead crumbs={[{ label: '首页', href: '/' }, { label: '反馈与推荐' }]} title="反馈与推荐">
+      <p slot="lead" class="page-lead">链接失效、信息变化，或发现了值得分享的资源？无需账户，直接告诉维护者。</p>
+    </PageHead>
+
+    {receipt && (
+      <div class="page-callout page-callout--ok notice" role="status">
+        <strong>反馈已保存，感谢你的帮助。</strong>
+        <p>回执编号：<span class="mono">{receipt}</span>。仅表示已接收，不代表问题已解决；请勿重复提交。</p>
+      </div>
+    )}
+
+    <div class="page-body page-body--split">
+      <form class="page-form" action="/api/reports/" method="post" id="feedback-form">
+        <div class="field">
+          <label for="feedback-resource">相关资源</label>
+          <select id="feedback-resource" name="resourceId">
+            <option value="">其他问题或推荐新资源</option>
+            {resources.map((resource) => <option value={resource.id} selected={resource.id === selected}>{resource.title}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="feedback-kind">反馈类型</label>
+          <select id="feedback-kind" name="kind">
+            {kinds.map((kind) => <option selected={kind === prefillKind}>{kind}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="feedback-title">标题<span class="field__req">必填</span></label>
+          <input id="feedback-title" name="title" required maxlength="150" placeholder="例如：某资源的学生资格说明已变化" aria-describedby="feedback-title-hint" />
+          <small class="field__error" id="feedback-title-error" hidden>请填写标题，最多 150 字。</small>
+          <small class="field__hint" id="feedback-title-hint">一句话说明问题，最多 150 字。例如“学生认证入口已经换地址”。</small>
+        </div>
+
+        <div class="field">
+          <label for="feedback-body">具体说明<span class="field__req">必填</span></label>
+          <textarea id="feedback-body" name="body" required minlength="10" maxlength="4000" placeholder="请描述遇到的问题，或推荐资源的官方链接与用途。至少 10 个字符。" aria-describedby="feedback-body-hint"></textarea>
+          <small class="field__error" id="feedback-body-error" hidden>请填写 10–4000 字的具体说明。</small>
+          <small class="field__hint" id="feedback-body-hint">10–4000 字。不要填写学号、学生证、验证码等个人信息；反馈不会自动公开。</small>
+        </div>
+
+        {/* 蜜罐：给机器人填。位置绝对定位 + clip-path 隐藏，不用 display:none
+            （部分采集脚本会跳过 display:none 的字段）。对读屏与键盘都不可达。 */}
+        <div class="field field--trap" aria-hidden="true">
+          <label for="website">请留空</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="page-actions">
+          <button class="btn btn--primary" type="submit">提交站内反馈</button>
+          <span class="page-note">提交后以此页回执为准。</span>
+        </div>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <p class="form-help">反馈由本站维护者在后台处理。请以此页的保存回执为准。</p>
+        <p class="page-note">反馈由本站维护者在后台处理；无需登录，也不需要填写任何联系方式。</p>
       </form>
-      <aside class="feedback-side"><h2>提交前，先确认</h2><p>资源信息会发生变化。请提供能够帮助定位的链接、页面或具体说明。</p><p>本站不会索取学生身份证明，也不能代办第三方资格申请。无需填写任何联系方式。</p><p><a class="text-link" href="/about/">反馈与隐私说明</a></p></aside>
+
+      <aside class="page-aside" aria-labelledby="feedback-before-title">
+        <h2 class="page-aside__title" id="feedback-before-title">提交前，先确认</h2>
+        <p>资源信息会发生变化。请提供能够帮助定位的链接、页面或具体说明。</p>
+        <p>本站不会索取学生身份证明，也不能代办第三方资格申请。无需填写任何联系方式。</p>
+        <p><a class="page-link-sm" href="/about/">反馈与隐私说明</a></p>
+      </aside>
     </div>
   </div>
 </Layout>
 <script>
   const form = document.querySelector<HTMLFormElement>('#feedback-form');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+  const setStatus = (text: string, state: 'pending' | 'ok' | 'error') => {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = state;
+  };
+  const fields = ['feedback-title', 'feedback-body'].map((id) => ({
+    control: form?.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`),
+    error: document.getElementById(`${id}-error`),
+    hintId: `${id}-hint`,
+  }));
+  function validateField({ control, error, hintId }: (typeof fields)[number]) {
+    if (!control || !error) return null;
+    const invalid = !control.validity.valid || control.value.trim().length < Math.max(1, control.minLength);
+    error.hidden = !invalid;
+    control.setAttribute('aria-describedby', invalid ? `${error.id} ${hintId}` : hintId);
+    if (invalid) {
+      control.setAttribute('aria-invalid', 'true');
+      return control;
+    }
+    control.removeAttribute('aria-invalid');
+    return null;
+  }
+  form?.addEventListener('input', (event) => {
+    const field = fields.find(({ control }) => control === event.target);
+    if (field?.control?.hasAttribute('aria-invalid')) validateField(field);
+  });
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const firstInvalid = fields.map(validateField).find((control) => control !== null);
+    if (firstInvalid) {
+      if (status) status.textContent = '';
+      firstInvalid.focus();
+      return;
+    }
     if (!form.reportValidity()) return;
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]');
-    const status = document.querySelector('#form-status');
-    if (button) button.disabled = true;
+    const button = submitButton;
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+    form.setAttribute('aria-busy', 'true');
+    setStatus('正在提交…', 'pending');
     try {
       const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (response.redirected && response.ok) { window.location.assign(response.url); return; }
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : '暂时无法保存，请稍后重试。');
-      if (status) status.textContent = '反馈已保存，感谢你的帮助。';
+      setStatus('反馈已保存，感谢你的帮助。', 'ok');
       form.reset();
-    } catch (error) { if (status) status.textContent = error instanceof Error ? error.message : '提交失败，请保留文本后重试。'; }
-    finally { if (button) button.disabled = false; }
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : '提交失败，请保留文本后重试。', 'error');
+      document.querySelector<HTMLTextAreaElement>('#feedback-body')?.focus();
+    } finally {
+      if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+      form.removeAttribute('aria-busy');
+    }
   });
+  // 无脚本时由浏览器执行原生校验。字段提示就绪后再接管提交校验。
+  if (form && fields.every(({ control, error }) => control && error)) form.noValidate = true;
 </script>

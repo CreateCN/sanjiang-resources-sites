@@ -1,13 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import '../../styles/pages.css';
 import { getPublishedResources, getCategories } from '../../lib/catalog';
 import { getPublishedGuides } from '../../lib/guides';
 import { getSettings } from '../../server/settings';
 import { renderMediaInline } from '../../lib/media-render';
 import { accessLabel } from '../../lib/access';
-import { freshness } from '../../lib/freshness';
-import { getSiteOrigin } from '../../server/site-config';
 import { scopeShortLabel } from '../../lib/resource-scope';
+import { resourceState } from '../../lib/resource-state';
+import { getSiteOrigin } from '../../server/site-config';
 const categories = getCategories().filter((category) => category.id !== 'all');
 const category = categories.find((entry) => entry.id === Astro.params.id);
 if (!category) { Astro.response.status = 404; return Astro.rewrite('/404'); }
@@ -25,21 +27,110 @@ const jsonLd = [
   ] },
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: copy.task, description: copy.detail, url: `${origin}/scenarios/${category.id}/`, inLanguage: 'zh-CN' },
 ];
+/**
+ * 场景（分类）落地页。它是"同一批资源的第二种切法"：首页按目录比对，
+ * 这里按任务聚合。所以它复用首页的行语义（直角 hairline 行 + 状态圆点），
+ * 而不复用旧版的 46px 绿色方块 icon + 卡片列表 —— 那个方块是装饰，
+ * 换成 mono 分类名更省空间，也仍然承载后台配置的 glyph。
+ *
+ * 测试契约：tests/admin-e2e.mjs:471-474 断言这一页出现后台配置的 task 文案、
+ * 指南标题与资源标题 —— 这些字符串都来自 DB/设置，不写死在模板里。
+ */
 ---
 <Layout title={copy.task} description={`${copy.detail} ${category.name}相关的开源工具与免费资源。`} jsonLd={jsonLd}>
-  <div class="page-shell portal-container">
-    <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">{copy.task}</span></nav>
-    <header class="scenario-head">
-      <span class="scenario-mark" aria-hidden="true">{copy.glyph}</span>
-      <div><h1 class="page-title">{copy.task}</h1>{copy.detail && <p class="page-lead">{copy.detail}。这一页把{category.name}相关的资源与指南放在一起，先看条件，再决定用哪个。</p>}</div>
-    </header>
-    <section class="scenario-section" aria-labelledby="scenario-resources">
-      <h2 id="scenario-resources">资源（{resources.length}）</h2>
-      {resources.length === 0
-        ? <p class="muted">这个场景还没有已发布资源，可以先去 <a class="text-link" href="/#catalog">资源目录</a> 看看。</p>
-        : <div class="related-list">{resources.map((resource) => { const state = freshness(resource); const stale = resource.status === 'verified' && state.overdue; return <a class="related-link scenario-resource" href={`/resources/${resource.id}/`}><span><strong>{resource.title}</strong><span class="scenario-resource-summary" set:html={renderMediaInline(resource.summary)} /></span><span class="guide-resource-meta"><span class="access-chip">{accessLabel(resource.access)}</span><span class="scope-chip">{scopeShortLabel(resource.scope)}</span>{resource.cost}{stale && <span class="state-flag">核对已过期</span>} <span aria-hidden="true">↗</span></span></a>; })}</div>}
-    </section>
-    {guides.length > 0 && <section class="scenario-section" aria-labelledby="scenario-guides"><h2 id="scenario-guides">相关指南</h2><div class="related-list">{guides.map((guide) => <a class="related-link" href={`/guides/${guide.slug}/`}><span>{guide.title}</span><span aria-hidden="true">↗</span></a>)}</div></section>}
-    <section class="scenario-section" aria-labelledby="scenario-other"><h2 id="scenario-other">换个场景</h2><div class="scenario-shelf">{others.map((entry) => { const other = settings.scenarios[entry.id] ?? { task: entry.name, detail: '', glyph: '用' }; return <a class="scenario-link" href={`/scenarios/${entry.id}/`}><span class="scenario-word" aria-hidden="true">{other.glyph}</span><strong>{other.task}</strong><span>{other.detail || entry.name}</span></a>; })}</div></section>
+  <div class="page page--doc">
+    <PageHead
+      crumbs={[{ label: '首页', href: '/' }, { label: copy.task }]}
+      eyebrow={`${copy.glyph} · ${category.name}`}
+      title={copy.task}
+    >
+      <p slot="lead" class="page-lead">{copy.detail}{copy.detail && '。'}这一页把{category.name}相关的资源与指南放在一起，先看条件，再决定用哪个。</p>
+      <p slot="meta" class="page-meta">
+        <span>{resources.length} 项资源</span>
+        {guides.length > 0 && <span>{guides.length} 篇相关指南</span>}
+      </p>
+    </PageHead>
+
+    <div class="page-body">
+      <section class="page-section" id="scenario-resources" aria-labelledby="scenario-resources-title">
+        <h2 id="scenario-resources-title"><span class="page-section__num" aria-hidden="true">01</span>资源（{resources.length}）</h2>
+        {resources.length === 0
+          ? <section class="page-empty" aria-labelledby="scenario-empty-title">
+              <h3 id="scenario-empty-title">这个场景还没有已发布资源</h3>
+              <p>可以先去资源目录看看其它分类，或告诉我们这里应该收什么。</p>
+              <div class="page-empty__actions">
+                <a class="btn btn--primary" href="/#catalog">浏览资源目录</a>
+                <a class="btn" href="/feedback/">推荐一个资源</a>
+              </div>
+            </section>
+          : <ul class="page-rows">
+              {resources.map((resource) => {
+                const state = resourceState(resource);
+                return (
+                  <li>
+                    <a class="page-row" href={`/resources/${resource.id}/`}>
+                      <span class="page-row__main">
+                        <span class="page-row__title">{resource.title}</span>
+                        <span class="page-row__sub" set:html={renderMediaInline(resource.summary)} />
+                        <span class="page-row__meta">
+                          <span class="chip">{accessLabel(resource.access)}</span>
+                          <span class="chip">{scopeShortLabel(resource.scope)}</span>
+                          <span>{resource.cost}</span>
+                          {state.tone === 'warn' && (
+                            <span class="state state--warn"><span class="state__dot" aria-hidden="true" />{state.text}</span>
+                          )}
+                        </span>
+                      </span>
+                      <span class="page-row__arrow" aria-hidden="true">›</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>}
+      </section>
+
+      {guides.length > 0 && (
+        <section class="page-section" id="scenario-guides" aria-labelledby="scenario-guides-title">
+          <h2 id="scenario-guides-title"><span class="page-section__num" aria-hidden="true">02</span>相关指南</h2>
+          <ul class="page-rows">
+            {guides.map((guide) => (
+              <li>
+                <a class="page-row" href={`/guides/${guide.slug}/`}>
+                  <span class="page-row__main">
+                    <span class="page-row__title">{guide.title}</span>
+                    {guide.summary && <span class="page-row__sub" set:html={renderMediaInline(guide.summary)} />}
+                  </span>
+                  <span class="page-row__arrow" aria-hidden="true">›</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section class="page-section" id="scenario-other" aria-labelledby="scenario-other-title">
+          <h2 id="scenario-other-title">换个场景</h2>
+          <ul class="page-chips">
+            {others.map((entry) => {
+              const other = settings.scenarios[entry.id] ?? { task: entry.name, detail: '', glyph: '用' };
+              return (
+                <li>
+                  <a href={`/scenarios/${entry.id}/`}>
+                    <span class="glyph" aria-hidden="true">{other.glyph}</span>
+                    {other.task}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <div class="page-foot">
+        <p>场景页按分类聚合，费用与资格仍以资源详情页的官方来源为准。</p>
+        <a href="/#catalog">回到资源目录</a>
+      </div>
+    </div>
   </div>
 </Layout>

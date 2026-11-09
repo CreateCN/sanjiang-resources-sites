@@ -21,3 +21,11 @@ public/images/optimized/
 /reports/security/**/*.txt
 /reports/security/**/*.ndjson
 /reports/security/**/*.json
+
+# R2 内页验收：截图与 JSON 入库，临时库与运行日志不入库
+# （库由 reports/ui-audit/r2/seed-fixture-db.mjs 生成，一条命令可重建）
+/reports/ui-audit/r2/db/
+/reports/ui-audit/r2/db-empty/
+/reports/ui-audit/r2/db-gate/
+/reports/ui-audit/r2/logs/
+/reports/ui-audit/r2/tmp/

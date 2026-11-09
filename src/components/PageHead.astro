@@ -1,0 +1,47 @@
+---
+/**
+ * 内页页头（R2）：面包屑 + h1 + 引导句/标签。
+ *
+ * 存在的理由不是"能拆"，而是 8 个内页里有 8 个都要这三件东西；抽出来之后
+ * 「h1 里只有标题文本」这条约束只在一个地方成立 —— tests/browser.mjs:135
+ * 断言 `h1.textContent === resource.title`，标题里多任何一个字都会挂。
+ *
+ * 用法：
+ *   <PageHead crumbs={[{ label: '首页', href: '/' }, { label: '收录说明' }]} title="好资源，也要说清楚。">
+ *     <p slot="lead" class="page-lead">…</p>        ← 需要 HTML（markdown 摘要）时用它
+ *     <ul slot="meta" class="page-tags">…</ul>      ← 分类/类型/门槛/范围
+ *   </PageHead>
+ *
+ * 当前项与主标题相同时，面包屑只显示上级路径。
+ */
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  crumbs: Crumb[];
+  title: string;
+  /** 标题上方的一行小字（404 的编号、场景页的分类名）；纯文本，不参与 h1。 */
+  eyebrow?: string;
+}
+const { crumbs, title, eyebrow } = Astro.props;
+const current = crumbs.at(-1);
+const trail = current?.label === title && !current.href ? crumbs.slice(0, -1) : crumbs;
+---
+<header class="page-head">
+  <nav aria-label="面包屑">
+    <ol class="page-crumbs">
+      {trail.map((crumb) => (
+        <li>
+          {crumb.href
+            ? <a href={crumb.href}>{crumb.label}</a>
+            : <span aria-current={crumb === current ? 'page' : undefined}>{crumb.label}</span>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+  {eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
+  <h1 class="page-title">{title}</h1>
+  {Astro.slots.has('lead') && <slot name="lead" />}
+  {Astro.slots.has('meta') && <slot name="meta" />}
+</header>

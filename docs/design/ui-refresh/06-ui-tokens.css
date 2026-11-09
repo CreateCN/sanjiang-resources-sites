@@ -1,0 +1,129 @@
+/* ==========================================================================
+   SJRS 前台 · 方案 C「档案台」tokens（第三阶段 C7）
+   --------------------------------------------------------------------------
+   用法：整块粘到 src/styles/site.css 最顶部（在 `:root { --portal-* }` 之后），
+   或在 site.css 顶部 `@import url('./ui-tokens.css');`（Astro 支持，构建期内联）。
+   约束：--portal-* 一个都不删（后台 admin.css 与 sponsor.css 仍在消费）；
+        新 token 只在本文件声明，组件规则只允许引用 token，不写字面色值/毫秒。
+   每个取值后面注明它承担的职责与实测对比度（WCAG 比值均以 --paper / --surface
+   为背景现算，脚本方法见交付说明「证据」一节）。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ── 强调色：唯一颜色输入仍来自服务端 #RRGGBB，此处只做语义重命名 ───────── */
+  --accent: var(--portal-green);            /* 填充用（主按钮/选中条）：白字 4.5:1 由服务端校验 */
+  --accent-text: var(--portal-green-dark);  /* 纸面强调文字：比 accent 暗 15%，最坏合法 accent 下 5.65:1；
+                                               accent 本身在最坏情形只有 4.38:1，所以「文字不用 accent」 */
+  --accent-quiet: var(--portal-softest);    /* 选中底 ≈6% 派生；@supports 内升级为 7% color-mix。
+                                               7% 是上限：再深一档（10%）ink-3 就掉到 4.45 破 AA */
+  --accent-line: var(--portal-soft);        /* 选中边框 ≈10%，@supports 内升级为 22% */
+
+  /* ── 中性面：分区靠 1px 线，不靠底色 ───────────────────────────────────── */
+  --paper: #fcfcfb;        /* 页面底：中性暖白，不再是 3% 强调色纸（01-audit P1 的根因） */
+  --surface: #ffffff;      /* 抬起来的容器：表格体、工具条、展开面板 */
+  --surface-2: #f4f4f0;    /* 行 hover 上限：ink-3 仍 4.70:1；再深到 #eceae4 就 4.31 破 AA */
+  --surface-3: #f2f2ee;    /* 非文字带（表头底、代码块）。ink-3 在其上 4.62:1；只能放非文字内容 */
+  --line: #e0dfd9;         /* 行与行之间的 hairline，1.34:1：可感知、不抢视线 */
+  --line-2: #d5d4ce;       /* 控件边界（输入框/次按钮），1.49:1 */
+  --rule: #17181a;         /* 表头上方 1px 实线：「档案线」签名元素，全页最重的一根线 */
+
+  /* ── 文本四级：层级靠字号与字重，颜色只降噪 ─────────────────────────────── */
+  --ink: #17181a;   /* 17.31 on paper：h1、资源名、正文强调 */
+  --ink-2: #4b4c50; /* 8.35：摘要、引导句、费用 */
+  --ink-3: #6b6d71; /* 5.05：12px 元数据、平台、表头标签、计数（AA 下限，不得再浅） */
+  --ink-4: #86878b; /* 3.50：仅非文字图形（chevron、占位图标），禁止用于任何文字 */
+
+  /* ── 语义色：不跟随主题，核验三态 ──────────────────────────────────────── */
+  --ok: #2f6b4f;         /* 6.13 on paper：已核对 */
+  --warn-ink: #7d5410;   /* 6.04 on warn-bg / 6.50 on paper：待核对、已过期、范围待确认 */
+  --warn-bg: #faf3e4;
+  --warn-line: #ecdcbb;
+
+  /* ── 字阶（C 的密度：一屏 9 行，故资源名只到 14px） ─────────────────────── */
+  --fs-h1: clamp(26px, 2.4vw, 34px); /* 34@1440 / 26@768·375；与 02 §1.6 的 40–42 有出入，见交付说明 E1 */
+  --fs-h2: 22px;        /* 区块标题（C 中仅"资源目录"section，可视觉隐藏） */
+  --fs-name: 14px;      /* 资源名：唯一可点的层级锚点 */
+  --fs-lead: 14px;      /* 引导句：全页唯一的长句 */
+  --fs-sum: 12.5px;     /* 行摘要：第二层，回答"它能干什么" */
+  --fs-meta: 12px;      /* 费用/平台/核验：第三层 */
+  --fs-label: 11.5px;   /* 表头标签、徽标、计数：全站最小字号，11.5 是地板 */
+  --lh-h1: 1.2; --lh-name: 1.3; --lh-sum: 1.45; --lh-meta: 1.5; --lh-lead: 1.8; --lh-label: 1.35;
+  --fw-h1: 600; --fw-name: 600; --fw-lead: 400;
+  /* 数字用等宽栈 + tabular-nums：计数与日期变化时列宽不抖 */
+
+  /* ── 间距 4px 基准 ─────────────────────────────────────────────────────── */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s7: 32px; --s8: 40px; --s9: 56px; --s10: 72px;
+
+  /* ── 圆角：只有控件与面板有圆角，行与表格保持直角 ───────────────────────── */
+  --r-xs: 3px;   /* 徽标、kbd */
+  --r-sm: 6px;   /* 按钮、输入框、select、分类药丸、精选条 */
+  --r-md: 10px;  /* 展开面板内的动作区（仅此一处） */
+
+  /* ── 阴影：页面最多两层浮起，所以就两个值 ───────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(23, 24, 26, 0.05);          /* 吸顶工具条滚动后 */
+  --shadow-2: 0 12px 28px -18px rgba(23, 24, 26, 0.28);  /* 筛选弹层 */
+
+  /* ── 布局常量：列宽与吸顶高度必须一起出现，否则 scroll-padding 会对不上 ──── */
+  --rail-w: 224px;
+  --col-cost: 150px; --col-plat: 132px; --col-state: 120px; --col-chev: 28px;
+  --pad-row: 12px;      /* 行上下内边距：12+name 18.2+gap 2+sum 18.1+12 ≈ 63px 行高 */
+  --h-header: 60px;     /* 桌面页头；≤600 为 54 */
+  --h-toolbar: 56px;    /* 吸顶工具条 */
+  --h-sticky: 56px;     /* = scroll-padding-top，必须与之相等，否则锚点被工具条盖住 */
+  --gutter: clamp(20px, 3.4vw, 54px);
+  --measure: 68ch;      /* 引导句/空状态文字的阅读宽度上限 */
+
+  /* ── 动效 tokens（第三阶段按 C-2′ 取值；档位切换只改这 9 个变量）─────────── */
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);      /* 起止过渡 */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1); /* 强回弹收尾，无过冲 0 次 */
+  --mo-fast: 120ms;        /* 底色/边框 */
+  --mo-base: 180ms;        /* chevron、焦点过渡 */
+  --mo-lift: 150ms;        /* 行上移（若启用） */
+  --mo-underline: 300ms;   /* 标题下划线 scaleX */
+  --mo-panel: 320ms;       /* 展开：高度（WAAPI） */
+  --mo-collapse: 220ms;    /* 收起：高度 */
+  --mo-fade-out: 100ms;    /* 收起：内容先消失 */
+  --mo-flip: 260ms;        /* 筛选后存活行 FLIP */
+  --mo-enter: 380ms;       /* 行入场单条时长 */
+  --mo-stagger: 26ms;      /* 行入场阶梯 */
+}
+
+/* color-mix 是渐进增强：不支持时上面的 --portal-* 派生值已经是同色系近似 */
+@supports (color: color-mix(in srgb, #000 7%, #fff)) {
+  :root {
+    --accent-quiet: color-mix(in srgb, var(--accent) 7%, #fff);
+    --accent-line: color-mix(in srgb, var(--accent) 22%, #fff);
+  }
+}
+
+/* 档位开关：默认 C-2′；要退到 C-1 或升到 C-3 只改这三行，组件规则一行不动 */
+html[data-motion='c1'] { --mo-panel: 240ms; --mo-collapse: 180ms; --mo-fade-out: 0ms; --mo-flip: 0ms; --mo-stagger: 20ms; --mo-enter: 200ms; }
+html[data-motion='c3'] { --mo-panel: 380ms; --mo-collapse: 240ms; --mo-stagger: 34ms; }
+
+/* ≤600：分类 chip 并入工具条，吸顶块变高，scroll-padding 必须同步，否则 #catalog 被压住 */
+@media (max-width: 600px) {
+  :root {
+    --rail-w: 0px;
+    --h-header: 54px;
+    --h-sticky: 138px;
+    --gutter: 18px;
+    --pad-row: 10px;
+  }
+}
+
+/* ≤900：状态列不再单独占轨，改为名称格内第二行（模板 4 轨，不再引用 --col-state） */
+@media (max-width: 900px) {
+  :root { --col-cost: 132px; --col-plat: 116px; --col-chev: 24px; }
+}
+
+/* ── 硬门槛：reduced-motion 下时长归零，颜色/边框状态照常（反馈不能一起关掉）── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mo-fast: 0ms; --mo-base: 0ms; --mo-lift: 0ms; --mo-underline: 0ms;
+    --mo-panel: 0ms; --mo-collapse: 0ms; --mo-fade-out: 0ms; --mo-flip: 0ms;
+    --mo-enter: 0ms; --mo-stagger: 0ms;
+  }
+}

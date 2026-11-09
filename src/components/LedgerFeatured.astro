@@ -1,0 +1,47 @@
+---
+import ResourceImage from './ResourceImage.astro';
+import { categoryName } from '../lib/catalog';
+import { isRenderableImage } from '../lib/media-availability';
+import { resourceState } from '../lib/resource-state';
+import type { Resource } from '../lib/resource-schema';
+
+interface Props {
+  resource: Resource;
+}
+const { resource } = Astro.props;
+const state = resourceState(resource);
+const showImage = isRenderableImage(resource.image);
+const searchText = [resource.title, resource.summary, resource.tags.join(' '), categoryName(resource.category), resource.kind, resource.platforms.join(' ')].join(' ');
+/* 精选条本身就是"目录里的一条"：带上 data-resource，让计数与筛选只维护一份真相。
+   默认视图里它可见、表格里的同一资源隐藏；一旦筛选生效两者互换（02 §6）。 */
+---
+<a
+  class="ledger-featured"
+  href={`/resources/${resource.id}/`}
+  data-resource
+  data-featured-strip
+  data-category={resource.category}
+  data-kind={resource.kind}
+  data-platforms={resource.platforms.join(' ')}
+  data-search={searchText}
+  aria-labelledby="ledger-featured-title"
+>
+  <span class="ledger-featured__label" aria-hidden="true">精选</span>
+  <span class="ledger-featured__body">
+    <strong id="ledger-featured-title">{resource.title}</strong>
+    <span class="ledger-featured__summary">{resource.summary}</span>
+  </span>
+  <span class="ledger-featured__meta">
+    <span>{resource.cost}</span>
+    <span class:list={['ledger-state', { 'ledger-state--warn': state.tone === 'warn' }]}>
+      <span class:list={['ledger-dot', { 'ledger-dot--warn': state.tone === 'warn' }]} aria-hidden="true" />
+      {state.text}
+    </span>
+  </span>
+  {showImage && (
+    <span class="ledger-featured__thumb">
+      <ResourceImage src={resource.image!} alt={resource.imageAlt ?? `${resource.title} 官方界面`} sizes="96px" />
+    </span>
+  )}
+  <span class="ledger-arrow" aria-hidden="true">›</span>
+</a>

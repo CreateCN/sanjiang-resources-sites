@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C · 档案 · 三档动效示范</title>
+    <link rel="stylesheet" href="./motion.css" />
+  </head>
+  <body>
+    <div class="motion-switch" role="group" aria-label="动效档位切换">
+      <span class="motion-switch__label">动效</span>
+      <a href="?m=1" data-level="1">1 · 克制</a>
+      <a href="?m=2" data-level="2">2 · 手感</a>
+      <a href="?m=3" data-level="3">3 · 编排</a>
+      <span class="motion-switch__sep" aria-hidden="true"></span>
+      <a href="?m=1&n=few" data-count="few">4 项</a>
+      <a href="?m=1&n=empty" data-count="empty">0 项</a>
+    </div>
+    <div id="app"></div>
+    <script src="../prototype/data.js"></script>
+    <script src="./app.js"></script>
+    <style>
+      .motion-switch {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px;
+        border: 1px solid #d5d4ce;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(14px) saturate(1.4);
+        box-shadow: 0 12px 32px -20px rgba(23, 24, 26, 0.28);
+        font: 400 12px/1.4 "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif;
+        color: #17181a;
+      }
+      .motion-switch__label {
+        padding: 0 6px;
+        color: #86878b;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+      }
+      .motion-switch__sep {
+        width: 1px;
+        height: 18px;
+        background: #e7e6e1;
+        margin: 0 2px;
+      }
+      .motion-switch a {
+        padding: 5px 9px;
+        border-radius: 3px;
+        color: #4b4c50;
+        text-decoration: none;
+      }
+      .motion-switch a:hover {
+        background: #f7f7f4;
+        color: #17181a;
+      }
+      .motion-switch a[aria-current="true"] {
+        background: #17181a;
+        color: #fff;
+      }
+      @media print {
+        .motion-switch {
+          display: none;
+        }
+      }
+    </style>
+    <script>
+      // 切换条只用于评审：标注当前档位，并把数据规模带到下一页
+      const level = new URLSearchParams(location.search).get('m') ?? '1';
+      const size = new URLSearchParams(location.search).get('n') ?? 'full';
+      document.querySelectorAll('[data-level]').forEach((link) => {
+        link.setAttribute('aria-current', String(link.dataset.level === level));
+        link.href = `?m=${link.dataset.level}&n=${size}`;
+      });
+      document.querySelectorAll('[data-count]').forEach((link) => {
+        link.setAttribute('aria-current', String(link.dataset.count === size));
+        link.href = `?m=${level}&n=${link.dataset.count}`;
+      });
+    </script>
+  </body>
+</html>

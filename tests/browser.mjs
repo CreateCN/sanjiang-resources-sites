@@ -78,6 +78,25 @@ test("首页、搜索、分类、空结果及可分享网址", async () => {
   assert.deepEqual(errors, []);
   await page.close();
 });
+test("顶部导航返回资源首页后可继续切换，目录深链仍可定位", async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
+  const nav = page.getByRole("navigation", { name: "主要导航" });
+  try {
+    await page.goto(`${base}/guides/`);
+    const home = nav.getByRole("link", { name: "资源目录" });
+    await home.press("Enter");
+    await page.waitForURL(`${base}/`);
+    assert.equal(await home.getAttribute("aria-current"), "page");
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await nav.getByRole("link", { name: "收录说明" }).press("Enter");
+    await page.waitForURL(`${base}/about/`);
+    assert.equal(await nav.getByRole("link", { name: "收录说明" }).getAttribute("aria-current"), "page");
+    await page.goto(`${base}/#catalog`);
+    await page.waitForFunction(() => document.querySelector("#catalog")?.matches(":target") && scrollY > 0);
+  } finally {
+    await page.close();
+  }
+});
 test("公开页包含 canonical、OG 与时效说明", async () => {
   const page = await browser.newPage();
   await page.goto(base);
@@ -140,7 +159,7 @@ test("全部详情路由与官方链接，所有图片正常加载", async () =>
       resource.url,
     );
     assert.equal(await page.locator("#start li").count(), 3);
-    const feedback = await page.locator("#report .portal-button").getAttribute("href");
+    const feedback = await page.locator("#report [data-report-cta]").getAttribute("href");
     assert.ok(feedback.includes(resource.id));
   }
   await page.goto(base);
@@ -172,6 +191,16 @@ test("反馈页预选资源、站内提交且带蜜罐字段", async () => {
   );
   assert.equal(await page.locator("form").first().getAttribute("method"), "post");
   assert.equal(await page.locator("#website").count(), 1);
+  const submit = page.getByRole("button", { name: "提交站内反馈" });
+  await submit.click();
+  assert.equal(await page.locator(":focus").getAttribute("id"), "feedback-title");
+  assert.ok(await page.locator("#feedback-title-error").isVisible());
+  assert.ok(await page.locator("#feedback-body-error").isVisible());
+  assert.match(await page.locator("#feedback-title").getAttribute("aria-describedby"), /feedback-title-error/);
+  await page.locator("#feedback-title").fill("链接无法打开");
+  assert.ok(await page.locator("#feedback-title-error").isHidden());
+  await submit.click();
+  assert.equal(await page.locator(":focus").getAttribute("id"), "feedback-body");
   await page.close();
 });
 test("无 JavaScript 仍可浏览详情并使用原生反馈表单", async () => {
@@ -216,10 +245,27 @@ test("320/390/768/1440 宽度无横向溢出，手机核心流程与减少动态
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);
+  const categories = page.getByRole("navigation", { name: "按分类筛选" });
+  assert.ok(await categories.evaluate((el) => el.scrollWidth <= el.clientWidth), "手机分类完整显示");
+  await categories.locator('[data-category="design"]').click();
+  await page.getByRole("button", { name: /切换分类.*设计创作/ }).click();
+  assert.equal(await page.locator(":focus").getAttribute("data-category"), "design");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator(":focus").getAttribute("id"), "directory-title");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.locator("#resource-list :focus").count(), 1);
+  await page.locator("#reset-search").click();
   await page.locator("#search").fill("文献");
   await page.locator("h3 a:visible").first().click();
-  await page.locator("#report .portal-button").click();
+  await page.getByRole("link", { name: "查看使用条件" }).click();
+  assert.equal(new URL(page.url()).hash, "#conditions");
+  await page.locator("#report [data-report-cta]").click();
   assert.ok(page.url().includes("resource=zotero"));
+  await page.goto(`${base}/about/`);
+  const contents = page.getByRole("navigation", { name: "本页目录" });
+  assert.ok(await contents.evaluate((el) => el.scrollWidth <= el.clientWidth), "收录说明目录完整显示");
+  await contents.getByRole("link", { name: "核验状态" }).click();
+  assert.equal(new URL(page.url()).hash, "#verification");
   await page.close();
 });
 test("键盘跳过导航、焦点可见与404恢复入口", async () => {
@@ -231,6 +277,8 @@ test("键盘跳过导航、焦点可见与404恢复入口", async () => {
     .locator(":focus")
     .evaluate((el) => getComputedStyle(el).outlineStyle);
   assert.notEqual(outline, "none");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator(":focus").getAttribute("id"), "search");
   const response = await page.goto(`${base}/does-not-exist/`);
   assert.equal(response.status(), 404);
   assert.ok(await page.getByRole("link", { name: "浏览资源目录" }).isVisible());

@@ -1,0 +1,488 @@
+{
+  "rings": {
+    "total": 86,
+    "none": [
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--primary",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn",
+        "ring": "none",
+        "ratio": null
+      },
+      {
+        "where": "A.ledger-btn ledger-btn--ghost",
+        "ring": "none",
+        "ratio": null
+      }
+    ],
+    "lowest": [
+      {
+        "where": "A.",
+        "ring": "rgb(36, 92, 66) solid 3px",
+        "width": 3,
+        "ratio": 7.29,
+        "offset": "4px"
+      },
+      {
+        "where": "A.",
+        "ring": "rgb(36, 92, 66) solid 3px",
+        "width": 3,
+        "ratio": 7.29,
+        "offset": "4px"
+      },
+      {
+        "where": "A.",
+        "ring": "rgb(36, 92, 66) solid 3px",
+        "width": 3,
+        "ratio": 7.29,
+        "offset": "4px"
+      },
+      {
+        "where": "A.",
+        "ring": "rgb(36, 92, 66) solid 3px",
+        "width": 3,
+        "ratio": 7.29,
+        "offset": "4px"
+      },
+      {
+        "where": "A.",
+        "ring": "rgb(36, 92, 66) solid 3px",
+        "width": 3,
+        "ratio": 7.29,
+        "offset": "4px"
+      },
+      {
+        "where": "A.",
+        "ring": "rgb(36, 92, 66) solid 3px",
+        "width": 3,
+        "ratio": 7.29,
+        "offset": "4px"
+      }
+    ]
+  },
+  "platformVisibility": {
+    "375": {
+      "platformCellDisplay": "none",
+      "platformCellWidth": 0,
+      "platformTextInRow": "Windows · macOS +1",
+      "platformTokensVisibleAnywhere": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "theadPlatformVisible": false,
+      "panelHasPlatformFact": false
+    },
+    "768": {
+      "platformCellDisplay": "none",
+      "platformCellWidth": 0,
+      "platformTextInRow": "Windows · macOS +1",
+      "platformTokensVisibleAnywhere": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "theadPlatformVisible": false,
+      "panelHasPlatformFact": false
+    },
+    "1024": {
+      "platformCellDisplay": "block",
+      "platformCellWidth": 116,
+      "platformTextInRow": "Windows · macOS +1",
+      "platformTokensVisibleAnywhere": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "theadPlatformVisible": true,
+      "panelHasPlatformFact": false
+    },
+    "1440": {
+      "platformCellDisplay": "block",
+      "platformCellWidth": 132,
+      "platformTextInRow": "Windows · macOS +1",
+      "platformTokensVisibleAnywhere": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "theadPlatformVisible": true,
+      "panelHasPlatformFact": false
+    }
+  },
+  "tapTargets375": {
+    "small": [
+      {
+        "where": "A.",
+        "w": 147,
+        "h": 20,
+        "text": "LibreOffice 办公套件 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 109,
+        "h": 20,
+        "text": "GIMP 图像编辑 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 134,
+        "h": 20,
+        "text": "Inkscape 矢量绘图 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 127,
+        "h": 20,
+        "text": "Blender 三维创作 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 113,
+        "h": 20,
+        "text": "VLC 媒体播放器 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 149,
+        "h": 20,
+        "text": "OBS Studio 录屏直播 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 94,
+        "h": 20,
+        "text": "Git 版本管理 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 123,
+        "h": 20,
+        "text": "Python 编程语言 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 217,
+        "h": 20,
+        "text": "MIT OpenCourseWare 开",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 183,
+        "h": 20,
+        "text": "国家高等教育智慧教育平台 ↗",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 192,
+        "h": 20,
+        "text": "GitHub Education 学生权",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 69,
+        "h": 20,
+        "text": "如何理解状态",
+        "inlineInText": false
+      },
+      {
+        "where": "A.",
+        "w": 60,
+        "h": 17,
+        "text": "三匠资源站",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 106,
+        "h": 19,
+        "text": "Commit 9f54530",
+        "inlineInText": true
+      },
+      {
+        "where": "A.",
+        "w": 47,
+        "h": 17,
+        "text": "MIT 协议",
+        "inlineInText": true
+      }
+    ],
+    "summary": {
+      "w": 343,
+      "h": 132
+    },
+    "chip": {
+      "w": 103,
+      "h": 33
+    }
+  },
+  "zoom": {
+    "720": {
+      "scrollWidth": 720,
+      "innerWidth": 720,
+      "overflow": false
+    },
+    "1024": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false
+    }
+  },
+  "network": {
+    "thirdParty": [],
+    "fontFaces": [],
+    "totalRequests": 5
+  },
+  "interactionAnims": {
+    "filterFlip": 7,
+    "expand": {
+      "peak": 8,
+      "open": true
+    }
+  },
+  "entrance": [
+    {
+      "t": 0,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 40,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 90,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 140,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 190,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 240,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 290,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 340,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    },
+    {
+      "t": 390,
+      "opacity": 1,
+      "stripOpacity": 1,
+      "anims": 0,
+      "mReady": true
+    }
+  ],
+  "shortcuts": {
+    "slashFocus": "search",
+    "beforeEsc": {
+      "count": "共 1 项",
+      "value": "Python"
+    },
+    "afterEsc": {
+      "count": "共 12 项",
+      "value": "",
+      "stillFocused": "search"
+    }
+  },
+  "emptyReset": {
+    "active": "BUTTON",
+    "emptyVisible": true
+  }
+}

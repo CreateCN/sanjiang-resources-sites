@@ -1,0 +1,369 @@
+{
+  "tabToFirstResource": {
+    "presses": 31,
+    "stops": [
+      {
+        "tag": "A",
+        "cls": "portal-skip",
+        "text": "跳到主要内容",
+        "inRow": false,
+        "top": 8,
+        "size": "136x50"
+      },
+      {
+        "tag": "A",
+        "cls": "portal-brand",
+        "text": "三三江资源同学们的开放工具书架",
+        "inRow": false,
+        "top": 18,
+        "size": "184x56"
+      },
+      {
+        "tag": "A",
+        "cls": "current",
+        "text": "资源目录",
+        "inRow": false,
+        "top": 24,
+        "size": "52x44"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "使用指南",
+        "inRow": false,
+        "top": 24,
+        "size": "52x44"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "收录说明",
+        "inRow": false,
+        "top": 24,
+        "size": "52x44"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "反馈与推荐",
+        "inRow": false,
+        "top": 24,
+        "size": "65x44"
+      },
+      {
+        "tag": "A",
+        "cls": "portal-admin",
+        "text": "管理入口 ↗",
+        "inRow": false,
+        "top": 24,
+        "size": "103x44"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "shelf-link filter-button active",
+        "text": "全部资源12",
+        "inRow": false,
+        "top": 227,
+        "size": "192x47"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "shelf-link filter-button",
+        "text": "写作阅读2",
+        "inRow": false,
+        "top": 278,
+        "size": "192x47"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "shelf-link filter-button",
+        "text": "编程开发3",
+        "inRow": false,
+        "top": 329,
+        "size": "192x47"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "shelf-link filter-button",
+        "text": "设计创作3",
+        "inRow": false,
+        "top": 380,
+        "size": "192x47"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "shelf-link filter-button",
+        "text": "课程学习2",
+        "inRow": false,
+        "top": 431,
+        "size": "192x47"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "shelf-link filter-button",
+        "text": "效率协作2",
+        "inRow": false,
+        "top": 482,
+        "size": "192x47"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "精选工具",
+        "inRow": false,
+        "top": 549,
+        "size": "160x39"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "核验与使用条件",
+        "inRow": false,
+        "top": 593,
+        "size": "160x39"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "了解收录标准",
+        "inRow": false,
+        "top": 840,
+        "size": "78x21"
+      },
+      {
+        "tag": "A",
+        "cls": "intro-about",
+        "text": "先看使用条件 ↗",
+        "inRow": false,
+        "top": 172,
+        "size": "99x21"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "inRow": false,
+        "top": 258,
+        "size": "847x48"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "查找资源",
+        "inRow": false,
+        "top": 257,
+        "size": "112x50"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "论文写作",
+        "inRow": false,
+        "top": 326,
+        "size": "52x34"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "编程入门",
+        "inRow": false,
+        "top": 326,
+        "size": "52x34"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "录屏",
+        "inRow": false,
+        "top": 326,
+        "size": "26x34"
+      },
+      {
+        "tag": "A",
+        "cls": "scenario-link",
+        "text": "文写好一篇报告文献、阅读与排版",
+        "inRow": false,
+        "top": 466,
+        "size": "205x76"
+      },
+      {
+        "tag": "A",
+        "cls": "scenario-link",
+        "text": "码开始写代码编程、版本与开发",
+        "inRow": false,
+        "top": 466,
+        "size": "205x76"
+      },
+      {
+        "tag": "A",
+        "cls": "scenario-link",
+        "text": "创把想法做出来图像、视频与模型",
+        "inRow": false,
+        "top": 466,
+        "size": "205x76"
+      },
+      {
+        "tag": "A",
+        "cls": "scenario-link",
+        "text": "学选一门公开课课程、讲义与练习",
+        "inRow": false,
+        "top": 466,
+        "size": "205x76"
+      },
+      {
+        "tag": "A",
+        "cls": "scenario-link",
+        "text": "用让作业更顺手效率、录屏与协作",
+        "inRow": false,
+        "top": 466,
+        "size": "205x76"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "所有类型开源工具免费课程公共资源学生权益",
+        "inRow": false,
+        "top": 577,
+        "size": "110x38"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "所有平台WindowsmacOSLinux网页i",
+        "inRow": false,
+        "top": 577,
+        "size": "113x38"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "portal-clear",
+        "text": "重置筛选",
+        "inRow": false,
+        "top": 577,
+        "size": "52x38"
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "text": "Zotero 文献管理↗",
+        "inRow": true,
+        "top": 701,
+        "size": "135x24"
+      }
+    ]
+  },
+  "mobileSearchFeedback": {
+    "before": {
+      "scrollY": 0,
+      "countTop": 882,
+      "firstRowTop": 976,
+      "viewport": 812
+    },
+    "after": {
+      "scrollY": 0,
+      "countText": "共 1 项",
+      "countTop": 882,
+      "visibleRows": 1,
+      "anythingVisibleChanged": []
+    },
+    "empty": {
+      "scrollY": 0,
+      "emptyVisible": true,
+      "emptyTop": 976,
+      "viewport": 812
+    }
+  },
+  "compareJourney": [
+    {
+      "label": "在首页",
+      "url": "/?q=&category=all",
+      "scrollY": 528
+    },
+    {
+      "detailLinks": [
+        {
+          "href": "/resources/zotero/",
+          "text": "Zotero 文献管理↗"
+        },
+        {
+          "href": "/resources/libreoffice/",
+          "text": "LibreOffice 办公"
+        },
+        {
+          "href": "/resources/gimp/",
+          "text": "GIMP 图像编辑↗"
+        }
+      ]
+    },
+    {
+      "label": "进入详情",
+      "url": "/resources/zotero/",
+      "factsCount": 6,
+      "conditionsAnchor": true,
+      "costVisible": 3
+    },
+    {
+      "label": "返回列表",
+      "url": "/?q=&category=all",
+      "scrollY": 528
+    },
+    {
+      "label": "进入详情",
+      "url": "/resources/libreoffice/",
+      "factsCount": 6,
+      "conditionsAnchor": true,
+      "costVisible": 3
+    },
+    {
+      "label": "返回列表",
+      "url": "/?q=&category=all",
+      "scrollY": 528
+    }
+  ],
+  "detailZotero": {
+    "mediaMissing": [
+      {
+        "text": "（图片已下架或不可用）Zotero 官方展示的文献库、阅读器与笔记界面",
+        "rect": {
+          "w": 501,
+          "h": 24
+        }
+      }
+    ],
+    "pictureCount": 0,
+    "factBlocks": [
+      {
+        "dt": "使用门槛",
+        "fontSize": "16px",
+        "h": 122
+      },
+      {
+        "dt": "适用范围",
+        "fontSize": "16px",
+        "h": 122
+      },
+      {
+        "dt": "费用与许可",
+        "fontSize": "16px",
+        "h": 95
+      },
+      {
+        "dt": "设备与平台",
+        "fontSize": "16px",
+        "h": 95
+      },
+      {
+        "dt": "资格与身份要求",
+        "fontSize": "16px",
+        "h": 122
+      },
+      {
+        "dt": "需要注意",
+        "fontSize": "16px",
+        "h": 122
+      }
+    ],
+    "copyrightNote": true,
+    "h1Count": 1
+  }
+}

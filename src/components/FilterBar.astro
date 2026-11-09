@@ -1,0 +1,41 @@
+---
+import { PLATFORM_OPTIONS } from '../lib/access';
+
+interface Props {
+  kinds: string[];
+  showCategoryJump: boolean;
+}
+const { kinds, showCategoryJump } = Astro.props;
+---
+<div class="ledger-toolbar">
+  <form class="ledger-search" id="resource-search" role="search" action="/#catalog" method="get">
+    <label class="sr-only" for="search">搜索资源名称、用途或关键词</label>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    <input id="search" name="q" type="search" autocomplete="off" placeholder="搜索资源、用途或标签" />
+    <button type="submit">搜索</button>
+  </form>
+
+  {showCategoryJump && (
+    <button class="ledger-category-jump" id="jump-to-category" type="button" aria-controls="ledger-nav">
+      <span class="sr-only">切换分类，当前：</span>
+      <span data-current-category>全部资源</span>
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 5l4-4 4 4" stroke="currentColor" stroke-width="1.4" /></svg>
+    </button>
+  )}
+
+  <label class="sr-only" for="portal-kind">资源类型</label>
+  <select id="portal-kind">
+    <option value="all">所有类型</option>
+    {kinds.map((kind) => <option value={kind}>{kind}</option>)}
+  </select>
+
+  <label class="sr-only" for="portal-platform">支持平台</label>
+  <select id="portal-platform">
+    <option value="all">所有平台</option>
+    {PLATFORM_OPTIONS.map((platform) => <option value={platform}>{platform}</option>)}
+  </select>
+
+  <button type="button" id="reset-search" class="ledger-reset">重置</button>
+
+  <noscript><p class="ledger-noscript">未开启 JavaScript。目录与详情链接可正常浏览，搜索和筛选需要启用 JavaScript。</p></noscript>
+</div>

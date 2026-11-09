@@ -1,0 +1,180 @@
+{
+  "full1440": {
+    "pageHeight": 1181,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "viewportH": 900,
+    "rowTotal": 12,
+    "rowVisible": 11,
+    "countText": "12 项",
+    "countMatchesVisible": false,
+    "firstRowTop": 331,
+    "rowHeight": 71,
+    "summaryIsWholeRow": true,
+    "rowsInFirstViewport": 9,
+    "navRows": 6,
+    "navScrollable": {
+      "scrollW": 187,
+      "clientW": 187
+    },
+    "theadAriaHidden": "true",
+    "tableRole": null,
+    "rowRole": null,
+    "catalogRole": null,
+    "featuredHiddenRow": true,
+    "featuredBlock": true,
+    "fontSizes": {
+      "name": "14px",
+      "summary": "12.5px",
+      "cost": "12.5px",
+      "state": "12px"
+    }
+  },
+  "full768": {
+    "pageHeight": 1484,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "viewportH": 1024,
+    "rowTotal": 12,
+    "rowVisible": 11,
+    "countText": "12 项",
+    "countMatchesVisible": false,
+    "firstRowTop": 427,
+    "rowHeight": 91,
+    "summaryIsWholeRow": true,
+    "rowsInFirstViewport": 7,
+    "navRows": 1,
+    "navScrollable": {
+      "scrollW": 606,
+      "clientW": 606
+    },
+    "theadAriaHidden": "true",
+    "tableRole": null,
+    "rowRole": null,
+    "catalogRole": null,
+    "featuredHiddenRow": true,
+    "featuredBlock": true,
+    "fontSizes": {
+      "name": "14px",
+      "summary": "12.5px",
+      "cost": "12.5px",
+      "state": "12px"
+    }
+  },
+  "full375": {
+    "pageHeight": 2081,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "viewportH": 812,
+    "rowTotal": 12,
+    "rowVisible": 11,
+    "countText": "12 项",
+    "countMatchesVisible": false,
+    "firstRowTop": 431,
+    "rowHeight": 146,
+    "summaryIsWholeRow": true,
+    "rowsInFirstViewport": 3,
+    "navRows": 1,
+    "navScrollable": {
+      "scrollW": 606,
+      "clientW": 315
+    },
+    "theadAriaHidden": "true",
+    "tableRole": null,
+    "rowRole": null,
+    "catalogRole": null,
+    "featuredHiddenRow": true,
+    "featuredBlock": true,
+    "fontSizes": {
+      "name": "14px",
+      "summary": "12.5px",
+      "cost": "12px",
+      "state": "12px"
+    }
+  },
+  "few1440": {
+    "pageHeight": 1181,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "viewportH": 900,
+    "rowTotal": 12,
+    "rowVisible": 11,
+    "countText": "12 项",
+    "countMatchesVisible": false,
+    "firstRowTop": 331,
+    "rowHeight": 71,
+    "summaryIsWholeRow": true,
+    "rowsInFirstViewport": 9,
+    "navRows": 6,
+    "navScrollable": {
+      "scrollW": 187,
+      "clientW": 187
+    },
+    "theadAriaHidden": "true",
+    "tableRole": null,
+    "rowRole": null,
+    "catalogRole": null,
+    "featuredHiddenRow": true,
+    "featuredBlock": true,
+    "fontSizes": {
+      "name": "14px",
+      "summary": "12.5px",
+      "cost": "12.5px",
+      "state": "12px"
+    }
+  },
+  "empty1440": {
+    "pageHeight": 1181,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "viewportH": 900,
+    "rowTotal": 12,
+    "rowVisible": 11,
+    "countText": "12 项",
+    "countMatchesVisible": false,
+    "firstRowTop": 331,
+    "rowHeight": 71,
+    "summaryIsWholeRow": true,
+    "rowsInFirstViewport": 9,
+    "navRows": 6,
+    "navScrollable": {
+      "scrollW": 187,
+      "clientW": 187
+    },
+    "theadAriaHidden": "true",
+    "tableRole": null,
+    "rowRole": null,
+    "catalogRole": null,
+    "featuredHiddenRow": true,
+    "featuredBlock": true,
+    "fontSizes": {
+      "name": "14px",
+      "summary": "12.5px",
+      "cost": "12.5px",
+      "state": "12px"
+    }
+  },
+  "expand": {
+    "open": true,
+    "panelHeight": 187,
+    "pageHeightBefore": 1181,
+    "pageHeightAfter": 1369,
+    "panelFacts": 5,
+    "actions": [
+      "前往官方资源 ↗",
+      "完整页面",
+      "报告问题"
+    ],
+    "summaryTabIndex": 0,
+    "rowRole": null,
+    "panelRole": null,
+    "keyboardToggleWorks": true
+  },
+  "filterDedupe": {
+    "countText": "1 项",
+    "visibleRows": 1,
+    "featuredBlockVisible": false,
+    "featuredRowUnhidden": true,
+    "firstVisibleName": "Zotero 文献管理"
+  }
+}

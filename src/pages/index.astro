@@ -1,200 +1,146 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ResourceImage from '../components/ResourceImage.astro';
-import { getPublishedResources, getCategories, categoryName } from '../lib/catalog';
-import { renderMediaInline } from '../lib/media-render';
-import { accessLabel, PLATFORM_OPTIONS } from '../lib/access';
-import { freshness } from '../lib/freshness';
-import { listAnnouncements } from '../server/store';
+import LedgerRail from '../components/LedgerRail.astro';
+import FilterBar from '../components/FilterBar.astro';
+import LedgerFeatured from '../components/LedgerFeatured.astro';
+import LedgerRow from '../components/LedgerRow.astro';
+import SponsorSlot from '../components/SponsorSlot.astro';
+import '../styles/ledger.css';
+import { getPublishedResources, getCategories } from '../lib/catalog';
 import { getSettings } from '../server/settings';
 import { getPublicSiteConfig, getSiteOrigin } from '../server/site-config';
-import { scopeShortLabel } from '../lib/resource-scope';
-import SponsorSlot from '../components/SponsorSlot.astro';
 import { getActiveSponsors } from '../server/sponsors';
+
 const resources = getPublishedResources();
 const categories = getCategories();
-const topics = categories.filter((category) => category.id !== 'all');
 const settings = getSettings();
-const topicCopy = settings.scenarios;
-const announcements = listAnnouncements(3);
-// 列表是选型的第一决策面：把"是否已过期"放到这一层，避免学生逐条点进详情才知道。
-const freshnessById = new Map(resources.map((resource) => [resource.id, freshness(resource)]));
-const stateLabel = (resource: import('../lib/catalog').Resource) => {
-  const state = freshnessById.get(resource.id);
-  if (resource.status !== 'verified') return '资料待核对';
-  return state?.overdue ? '核对已过期' : '官方信息已核对';
-};
-// 明确配置了精选却已不可用时不再静默换成别的资源；只有“未指定”才自动取第一项。
-const featured = settings.featuredResourceId
-  ? resources.find((resource) => resource.id === settings.featuredResourceId)
-  : resources[0];
-const pictured = resources.filter((resource) => resource.image).slice(0, 4);
-const kinds = [...new Set(resources.map((resource) => resource.kind))];
-const verifiedCount = resources.filter((resource) => resource.status === 'verified').length;
-const lastChecked = resources.map((resource) => resource.checkedAt).filter(Boolean).sort().at(-1);
 const site = getPublicSiteConfig();
 const activeSponsors = getActiveSponsors();
 const sidebarSponsor = activeSponsors.find((sponsor) => sponsor.placement === 'home-sidebar');
 const promotionSponsor = activeSponsors.find((sponsor) => sponsor.placement === 'catalog-promotion');
 const origin = getSiteOrigin(Astro.url);
+
+/**
+ * C · 档案 的首页结构（03-scheme-c-ledger.md §2 / §3）：
+ * 左栏分类 + 吸顶工具条 → 引导句 → 精选条（一行，不是卡）→ 目录表 → 脚注。
+ *
+ * 与旧首页的差别（不是"换皮"）：
+ * - 删掉场景格子、图片墙、首页"反馈已处理"摘要、信任色块（内容并入脚注一行）；
+ * - 资源行的判断信息（门槛/范围/费用/许可/资格/核验/注意）就地用一个 <details> 展开，
+ *   读者不必先点详情页再退回来比对；
+ * - 计数口径 = 页面上能点到的条目数：默认视图里精选条算 1 条，表格里的同一条隐藏。
+ */
+
+// 分类下 0 条资源的分类不进入侧栏（C5）；全部为 0 时侧栏只剩"全部资源 0"。
+const railCategories = categories
+  .filter((category) => category.id !== 'all')
+  .map((category) => ({ id: category.id, name: category.name, count: resources.filter((resource) => resource.category === category.id).length }))
+  .filter((category) => category.count > 0);
+
+const kinds = [...new Set(resources.map((resource) => resource.kind))];
+// 明确配置了精选却已不可用时不再静默换成别的资源；只有"未指定"才自动取第一项。
+const featured = settings.featuredResourceId
+  ? resources.find((resource) => resource.id === settings.featuredResourceId)
+  : resources[0];
+// ≥6 项才渲染精选条；1–5 项改用行内徽标，不额外占一段版面（02 §6.3）。
+const showFeatured = resources.length >= 6 && Boolean(featured);
+const initialFeatured = showFeatured && !['q', 'category', 'type', 'platform'].some((key) => Astro.url.searchParams.has(key));
+const verifiedCount = resources.filter((resource) => resource.status === 'verified').length;
+const lastChecked = resources.map((resource) => resource.checkedAt).filter(Boolean).sort().at(-1);
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: origin, description: site.description },
   // 空站不输出空的 ItemList：0 项列表既没有语义，也会让结构化数据校验报警告。
-  ...(resources.length > 0 ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '学习资源目录', numberOfItems: resources.length,
+  ...(resources.length > 0 ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '资源目录', numberOfItems: resources.length,
     itemListElement: resources.slice(0, 12).map((resource, index) => ({ '@type': 'ListItem', position: index + 1, name: resource.title, url: `${origin}/resources/${resource.id}/` })) }] : []),
 ];
 ---
 <Layout title="为学习，找到好工具" jsonLd={jsonLd}>
-  <div class="portal-shell portal-container">
-    <aside class="portal-sidebar" aria-label="资源导航">
-      <div class="sidebar-intro"><strong>学习资源书架</strong><p>从要完成的事开始，<br />找到这次用得上的。</p></div>
-      <nav class="shelf-navigation" aria-label="按学习场景筛选">
-        <button type="button" class="shelf-link filter-button active" data-category="all" aria-pressed="true"><span>全部资源</span><span>{resources.length}</span></button>
-        {topics.map((category) => <button type="button" class="shelf-link filter-button" data-category={category.id} aria-pressed="false"><span>{category.name}</span><span>{resources.filter((resource) => resource.category === category.id).length}</span></button>)}
-      </nav>
-      <div class="sidebar-links"><a href="#featured">精选工具</a><a href="/about/#verification">核验与使用条件</a></div>
-      <div class="sidebar-note"><span class="note-leaf" aria-hidden="true">书</span><strong>免费，也要看条件</strong><p>开源、免费层与学生权益不同；校内可用性以官方说明为准。</p><a href="/about/">了解收录标准</a></div>
-      {sidebarSponsor && <SponsorSlot sponsor={sidebarSponsor} variant="sidebar" />}
-    </aside>
+  <div class="ledger" data-initial-featured={initialFeatured ? '' : undefined} data-resource-count={resources.length}>
+    <div class="ledger-shell">
+      <LedgerRail
+        categories={railCategories}
+        total={resources.length}
+        sponsor={sidebarSponsor}
+      />
 
-    <div class="portal-main">
-      <section class="portal-search-section" aria-labelledby="home-title">
-        <div class="portal-intro"><div><h1 id="home-title">为学习，找到好工具。</h1><p>{site.description}</p></div><a class="intro-about" href="/about/">先看使用条件 <span aria-hidden="true">↗</span></a></div>
-        <form class="portal-search" role="search" action="/#catalog" method="get" id="resource-search">
-          <label class="portal-sr-only" for="search">搜索资源名称、用途或关键词</label>
-          <div class="portal-search-box"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input id="search" name="q" type="search" autocomplete="off" placeholder="搜索工具或任务，例如：论文、Python、录屏" /><button type="submit">查找资源</button></div>
-          <div class="search-suggestions"><span>试试搜：</span><button type="button" data-search-term="论文">论文写作</button><button type="button" data-search-term="编程">编程入门</button><button type="button" data-search-term="录屏">录屏</button><span class="search-scope">{resources.length} 项公开资源，不需要本站账户</span></div>
-          <noscript><p class="portal-noscript">未开启 JavaScript，下面仍可浏览全部资源；搜索与筛选链接会刷新页面，不影响查看详情。</p></noscript>
-        </form>
-      </section>
+      <div class="ledger-main">
+        <FilterBar kinds={kinds} showCategoryJump={railCategories.length > 0} />
 
-      <section class="portal-scenarios" aria-labelledby="scenarios-title"><div class="portal-section-heading"><h2 id="scenarios-title">按你要做的事找</h2><span>学习场景</span></div><div class="scenario-shelf">
-        {topics.map((category) => { const copy = topicCopy[category.id]; return <a class="scenario-link" href={`/scenarios/${category.id}/`}><span class="scenario-word" aria-hidden="true">{copy?.glyph ?? '用'}</span><strong>{copy?.task ?? category.name}</strong><span>{copy?.detail ?? category.name}</span></a>; })}
-      </div></section>
+        <div class="ledger-body">
+          <header class="ledger-intro">
+            <h1 id="home-title">为学习，找到好工具。</h1>
+            <p>{site.description}</p>
+            <div class="ledger-hints">
+              <span>试试</span>
+              <button type="button" data-search-term="论文">论文写作</button>
+              <button type="button" data-search-term="编程">编程入门</button>
+              <button type="button" data-search-term="录屏">录屏</button>
+            </div>
+          </header>
 
-      {promotionSponsor && <SponsorSlot sponsor={promotionSponsor} variant="catalog" />}
+          {showFeatured && featured && <LedgerFeatured resource={featured} />}
+          {/* 脚本接管前由 ledger.css 选择精选条或目录行，始终只显示一个入口。 */}
 
-      <section class="portal-catalog" id="catalog" aria-labelledby="directory-title">
-        <div class="portal-section-heading"><div class="directory-title-row"><h2 id="directory-title">资源目录</h2><span class="directory-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">共 {resources.length} 项</span></div><div class="directory-controls"><label class="portal-sr-only" for="portal-kind">资源类型</label><select id="portal-kind"><option value="all">所有类型</option>{kinds.map((kind) => <option value={kind}>{kind}</option>)}</select><select id="portal-platform"><option value="all">所有平台</option>{PLATFORM_OPTIONS.map((platform) => <option value={platform}>{platform}</option>)}</select><button type="button" id="reset-search" class="portal-clear">重置筛选</button></div></div>
-        <div class="directory-column-labels" aria-hidden="true"><span>资源与用途</span><span>费用与条件</span><span>资料状态</span></div>
-        <div class="portal-resource-list" id="resource-list">
-          {resources.map((resource) => <article class="portal-resource" data-resource data-category={resource.category} data-kind={resource.kind} data-platforms={resource.platforms.join(' ')} data-search={`${resource.title} ${resource.summary} ${resource.tags.join(' ')} ${categoryName(resource.category)} ${resource.kind} ${resource.platforms.join(' ')}`}>
-            <div class="portal-resource-description"><h3><a href={`/resources/${resource.id}/`}>{resource.title}<span aria-hidden="true">↗</span></a></h3><p set:html={renderMediaInline(resource.summary)} /><div class="portal-resource-tags"><span>{categoryName(resource.category)}</span><span class="access-chip">{accessLabel(resource.access)}</span>{resource.tags.slice(0, 2).map((tag) => <span>{tag}</span>)}</div></div>
-            <div class="portal-resource-cost"><strong>{resource.cost}</strong><span>{resource.kind}</span><span class="scope-chip">{scopeShortLabel(resource.scope)}</span><a href={`/resources/${resource.id}/#conditions`}>查看使用条件</a></div>
-            <div class="portal-resource-state"><span class:list={['portal-state', { 'is-review': resource.status !== 'verified', 'is-overdue': resource.status === 'verified' && freshnessById.get(resource.id)?.overdue }]}>{stateLabel(resource)}</span><span>{resource.status === 'verified' && freshnessById.get(resource.id)?.overdue ? `核对于 ${resource.checkedAt} · 建议使用前复核` : resource.checkedAt ?? '使用前请复核'}</span></div>
-          </article>)}
-          <div class="portal-empty" id="empty-state" hidden={resources.length > 0}>
-            {resources.length === 0
-              ? <><h3>这个站点还没有公开资源</h3><p>维护者发布内容后会出现在这里。你可以先阅读收录说明，或推荐一个想看的资源。</p><a class="portal-button" href="/about/">了解收录标准</a><a href="/feedback/">推荐一个资源</a></>
-              : <><h3>没有找到匹配的资源</h3><p>换一个用途关键词，或清除分类和类型限制再试试。</p><button class="portal-button" type="button" id="empty-reset">查看全部资源</button><a href="/feedback/">推荐一个资源</a></>}
-          </div>
+          <section class="ledger-catalog" id="catalog" aria-labelledby="directory-title">
+            <header class="ledger-catalog__header">
+              <h2 class="ledger-catalog__title" id="directory-title" tabindex="-1">资源目录</h2>
+              <span class="ledger-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">共 {resources.length} 项</span>
+            </header>
+            <div class="ledger-table">
+              {resources.length > 0 && (
+                <div class="ledger-thead" aria-hidden="true">
+                  <span>资源</span><span>费用</span><span>平台</span><span>核验</span><span></span>
+                </div>
+              )}
+              <div id="resource-list" role="list" aria-labelledby="directory-title">
+                {resources.map((resource) => (
+                  <LedgerRow
+                    resource={resource}
+                    featuredRow={showFeatured && resource.id === featured?.id}
+                    featuredBadge={!showFeatured && resource.id === featured?.id}
+                  />
+                ))}
+              </div>
+              {/* 空状态放在 list 之外：role="list" 的直接子元素只能是 listitem，
+                  夹在里面的空状态块会让读屏把 12 条资源读成 12 段无归属文本。 */}
+              <div class="ledger-empty" id="empty-state" hidden={resources.length > 0}>
+                  {resources.length === 0
+                    ? <>
+                        <h3>这个站点还没有公开资源</h3>
+                        <p>维护者发布内容后会出现在这里。现在可以先读收录标准，确认费用与使用条件该怎么写。</p>
+                        <ol class="ledger-empty__steps">
+                          <li><b>01</b>阅读收录说明，确认费用与资格怎么写。</li>
+                          <li><b>02</b>提交想看的资源，维护者评估后入库。</li>
+                          <li><b>03</b>资源发布后，这里会出现分类、目录与搜索。</li>
+                        </ol>
+                        <div class="ledger-empty__actions">
+                          <a class="ledger-btn ledger-btn--primary" href="/about/">了解收录标准</a>
+                          <a class="ledger-btn" href="/feedback/">推荐一个资源</a>
+                        </div>
+                      </>
+                    : <>
+                        <h3>没有找到匹配的资源</h3>
+                        <p>换一个用途关键词，或清除分类、类型与平台限制再试试。</p>
+                        <div class="ledger-empty__actions">
+                          <button class="ledger-btn ledger-btn--primary" type="button" id="empty-reset">查看全部资源</button>
+                          <a class="ledger-btn" href="/feedback/">推荐一个资源</a>
+                        </div>
+                      </>}
+                </div>
+            </div>
+
+            {promotionSponsor && <SponsorSlot sponsor={promotionSponsor} variant="catalog" />}
+
+            <div class="ledger-footnote">
+              <p>浏览资源无需本站账户。资料核对不等于软件实测、校园资格验证或永久免费承诺；已核对 {verifiedCount} 项，最近核对 {lastChecked ?? '待核对'}。</p>
+              <a href="/about/#verification">如何理解状态</a>
+            </div>
+          </section>
         </div>
-        <div class="directory-footnote"><p>资料核对不等于软件实测、校园资格验证或永久免费承诺。</p><a href="/about/#verification">如何理解状态</a></div>
-      </section>
-
-      {announcements.length > 0 && <section class="portal-updates" id="updates" aria-labelledby="updates-title">
-        <div class="portal-section-heading"><h2 id="updates-title">反馈已处理</h2><a href="/updates/">全部处理记录 <span aria-hidden="true">↗</span></a></div>
-        <ul class="update-list">
-          {announcements.map((item) => <li class="update-item"><div class="update-meta"><time datetime={item.publishedAt}>{item.publishedAt.slice(0, 10)}</time><span>{item.kind}</span></div><h3>{item.title}</h3>{item.body && <p>{item.body}</p>}{item.resourceId && <a class="text-link" href={`/resources/${item.resourceId}/`}>{item.resourceTitle ?? '查看相关资源'} <span aria-hidden="true">↗</span></a>}{item.resourceRemoved && <span class="muted">相关资源已不再公开展示</span>}</li>)}
-        </ul>
-      </section>}
-
-      {featured && <section class="portal-featured" id="featured" aria-labelledby="featured-title"><div class="portal-section-heading"><h2 id="featured-title">先认识一个好工具</h2><a href={`/resources/${featured.id}/`}>查看完整介绍 <span aria-hidden="true">↗</span></a></div><div class="featured-shelf"><div class="featured-copy"><h3>{featured.title}</h3><p>{featured.summary}</p><dl><div><dt>适合做什么</dt><dd>{featured.tags.join('、')}</dd></div><div><dt>使用前先看</dt><dd>{featured.cost}</dd></div></dl><a class="portal-button" href={`/resources/${featured.id}/`}>了解如何开始 <span aria-hidden="true">↗</span></a></div>{featured.image && <a class="featured-image" href={`/resources/${featured.id}/`}><ResourceImage src={featured.image} alt={featured.imageAlt ?? `${featured.title} 官方产品界面`} sizes="(max-width: 760px) calc(100vw - 40px), 560px" /></a>}</div></section>}
-
-      {pictured.length > 1 && <section class="portal-tools" aria-labelledby="tools-title"><div class="portal-section-heading"><h2 id="tools-title">打开之前，先看一眼</h2><a href="/about/#credits">真实界面与图片来源</a></div><div class="tool-shelf">{pictured.map((resource) => <a class="tool-on-shelf" href={`/resources/${resource.id}/`}><div><ResourceImage src={resource.image!} alt={resource.imageAlt ?? `${resource.title} 官方界面`} sizes="(max-width: 760px) 44vw, 240px" /></div><h3>{resource.title}</h3><span>{categoryName(resource.category)} <span aria-hidden="true">↗</span></span></a>)}</div><p class="image-note">部分界面截图来自网络或官方页面，来源与再授权许可待确认；如你是权利人，可提交“版权与下架”，我们会移除或替换。<a href="/feedback/?kind=%E7%89%88%E6%9D%83%E4%B8%8E%E4%B8%8B%E6%9E%B6">联系管理员</a></p></section>}
-
-      <section class="portal-trust" aria-labelledby="trust-title"><div><h2 id="trust-title">条件透明，才值得收藏。</h2><p>我们整理入口，不代替官方条款。每个资源写清费用、资格和来源，帮你在打开外站前做判断。</p></div><dl><div><dt>已核对公开资料</dt><dd>{verifiedCount} 项<span>不代表校内实测</span></dd></div><div><dt>最近资料核对</dt><dd>{lastChecked ?? '待核对'}<span>外站条件可能变化</span></dd></div></dl><a href="/about/">阅读收录与核验说明 <span aria-hidden="true">↗</span></a></section>
+      </div>
     </div>
   </div>
 </Layout>
 <script>
-  const form = document.querySelector<HTMLFormElement>('#resource-search');
-  const input = document.querySelector<HTMLInputElement>('#search');
-  const typeSelect = document.querySelector<HTMLSelectElement>('#portal-kind');
-  const platformSelect = document.querySelector<HTMLSelectElement>('#portal-platform');
-  const rows = [...document.querySelectorAll<HTMLElement>('[data-resource]')];
-  const shelfButtons = [...document.querySelectorAll<HTMLButtonElement>('.filter-button[data-category]')];
-  const empty = document.querySelector<HTMLElement>('#empty-state');
-  const count = document.querySelector<HTMLElement>('#result-count');
-  let category = 'all';
-  const validCategories = new Set(['all', ...shelfButtons.map((button) => button.dataset.category)]);
-  function restore() {
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get('category') ?? 'all';
-    category = validCategories.has(requested) ? requested : 'all';
-    if (input) input.value = params.get('q') ?? '';
-    if (typeSelect) typeSelect.value = [...typeSelect.options].some((option) => option.value === params.get('type')) ? params.get('type')! : 'all';
-    if (platformSelect) platformSelect.value = [...platformSelect.options].some((option) => option.value === params.get('platform')) ? params.get('platform')! : 'all';
-  }
-  function applyFilter(writeUrl = false, push = false) {
-    const query = (input?.value ?? '').trim();
-    const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    const kind = typeSelect?.value ?? 'all';
-    const platform = platformSelect?.value ?? 'all';
-    let visible = 0;
-    for (const row of rows) {
-      const text = (row.dataset.search ?? '').toLocaleLowerCase();
-      const platforms = (row.dataset.platforms ?? '').split(' ').filter(Boolean);
-      row.hidden = (category !== 'all' && row.dataset.category !== category)
-        || (kind !== 'all' && row.dataset.kind !== kind)
-        || (platform !== 'all' && !platforms.includes(platform))
-        || !words.every((word) => text.includes(word));
-      if (!row.hidden) visible++;
-    }
-    for (const button of shelfButtons) {
-      const active = button.dataset.category === category;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    }
-    if (count) count.textContent = `共 ${visible} 项`;
-    if (empty) empty.hidden = visible > 0;
-    if (visible === 0 && query.length >= 2) scheduleMiss(query);
-    if (writeUrl) {
-      const url = new URL(window.location.href);
-      query ? url.searchParams.set('q', query) : url.searchParams.delete('q');
-      category !== 'all' ? url.searchParams.set('category', category) : url.searchParams.delete('category');
-      kind !== 'all' ? url.searchParams.set('type', kind) : url.searchParams.delete('type');
-      platform !== 'all' ? url.searchParams.set('platform', platform) : url.searchParams.delete('platform');
-      if (url.href !== window.location.href) push ? window.history.pushState(null, '', url) : window.history.replaceState(null, '', url);
-    }
-  }
-  function scrollToCatalog() {
-    document.querySelector('#catalog')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-  }
-  shelfButtons.forEach((button) => button.addEventListener('click', () => { category = button.dataset.category ?? 'all'; applyFilter(true, true); scrollToCatalog(); }));
-  input?.addEventListener('input', () => applyFilter(true));
-  typeSelect?.addEventListener('change', () => applyFilter(true, true));
-  platformSelect?.addEventListener('change', () => applyFilter(true, true));
-  form?.addEventListener('submit', (event) => { event.preventDefault(); applyFilter(true); scrollToCatalog(); });
-  document.querySelectorAll<HTMLButtonElement>('[data-search-term]').forEach((button) => button.addEventListener('click', () => {
-    if (input) input.value = button.dataset.searchTerm ?? '';
-    category = 'all';
-    if (typeSelect) typeSelect.value = 'all';
-    if (platformSelect) platformSelect.value = 'all';
-    applyFilter(true, true); scrollToCatalog();
-  }));
-  const reportedMisses = new Set<string>();
-  let missTimer: number | undefined;
-  function scheduleMiss(query: string) {
-    const key = query.toLocaleLowerCase().replace(/\s+/g, ' ').slice(0, 60);
-    if (key.length < 2 || reportedMisses.has(key)) return;
-    if (missTimer) window.clearTimeout(missTimer);
-    missTimer = window.setTimeout(() => {
-      if (reportedMisses.has(key)) return;
-      reportedMisses.add(key);
-      fetch('/api/event/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'search_miss', target: key }) }).catch(() => {});
-    }, 1200);
-  }
-  function clearFilter(focus: boolean) {
-    category = 'all';
-    if (input) input.value = '';
-    if (typeSelect) typeSelect.value = 'all';
-    if (platformSelect) platformSelect.value = 'all';
-    applyFilter(true, true);
-    if (focus) input?.focus({ preventScroll: true });
-  }
-  document.querySelector('#reset-search')?.addEventListener('click', () => clearFilter(true));
-  document.querySelector('#empty-reset')?.addEventListener('click', () => clearFilter(true));
-  window.addEventListener('popstate', () => { restore(); applyFilter(); });
-  restore(); applyFilter();
+  import '../scripts/ledger-home';
 </script>

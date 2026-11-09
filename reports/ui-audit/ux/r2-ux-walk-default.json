@@ -1,0 +1,2990 @@
+{
+  "generatedAt": "2026-11-01T07:43:46.891Z",
+  "base": "http://localhost:4399",
+  "pages": [
+    {
+      "viewport": "375",
+      "page": "resource-detail",
+      "path": "/resources/zotero/",
+      "task": "从目录判断这条资源能不能用，然后去官方页面",
+      "status": 200,
+      "title": "Zotero 文献管理 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 3467,
+      "h1Count": 1,
+      "h1Text": "Zotero 文献管理",
+      "headingOutline": [
+        "H1 Zotero 文献管理",
+        "H2 先看看是否适合你",
+        "H2 从这里开始",
+        "H2 我们核对了什么",
+        "H2 信息不对，告诉我们",
+        "H2 也可以看看"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "本页目录",
+          "页脚导航"
+        ],
+        "aside": [
+          "detail-aside / 资源摘要"
+        ],
+        "sections": 6
+      },
+      "tabCount": 28,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a :: 写作阅读",
+        "a :: 使用条件",
+        "a :: 如何开始",
+        "a :: 核验说明",
+        "a :: 问题反馈",
+        "a :: 来源说明",
+        "a :: 版权与下架",
+        "a.text-link :: 打开官方页面 ↗",
+        "a.text-link :: 查看官方信息来源 ↗",
+        "a.portal-button :: 报告资源问题",
+        "a.related-link :: LibreOffice 办公套件 ↗",
+        "a.portal-button :: 前往官方资源 ↗",
+        "a.text-link.report-link :: 报告链接打不开",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 4,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 写作阅读",
+        "a :: 使用条件",
+        "a :: 如何开始",
+        "a :: 核验说明",
+        "a :: 问题反馈",
+        "a :: 来源说明",
+        "a :: 版权与下架",
+        "a.text-link.report-link :: 报告链接打不开",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [
+        [
+          "Zotero",
+          3
+        ]
+      ],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".detail-aside a.portal-button",
+        "index": 19,
+        "text": "前往官方资源 ↗"
+      },
+      "contrasts": [
+        {
+          "selector": ".muted",
+          "ratio": 17.77,
+          "fontSize": 15,
+          "fontWeight": "400",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(255,255,255)"
+        },
+        {
+          "selector": ".form-help",
+          "ratio": 5.87,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".detail-tags span",
+          "ratio": 7.62,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(36, 92, 66)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".image-flag",
+          "ratio": 6.49,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(107, 79, 22)",
+          "bg": "rgb(246,236,214)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "Zotero 文献管理",
+          "top": 533
+        },
+        {
+          "tag": "H2",
+          "text": "先看看是否适合你",
+          "top": 796
+        },
+        {
+          "tag": "A",
+          "text": "前往官方资源 ↗",
+          "top": 306
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "guide-list",
+      "path": "/guides/",
+      "task": "从指南列表挑一篇能解决当前作业的文章",
+      "status": 200,
+      "title": "使用指南 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1241,
+      "h1Count": 1,
+      "h1Text": "从任务出发的用法说明。",
+      "headingOutline": [
+        "H1 从任务出发的用法说明。",
+        "H2 指南还在整理中"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 17,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a.current :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 推荐指南题目",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 这里不重复工具介绍，而是把一次真实的课程任务拆开：先做什么、用哪个入口、哪些条件要先确认。",
+        "widthPx": 339,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 20
+      },
+      "inlineStyledElements": 3,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".guide-row",
+        "index": null,
+        "text": null
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "从任务出发的用法说明。",
+          "top": 200
+        },
+        {
+          "tag": "H2",
+          "text": "指南还在整理中",
+          "top": 435
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 584
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "guide-article",
+      "path": "/guides/course-paper-workflow/",
+      "task": "照着文章把资料准备流程走完",
+      "status": 404,
+      "title": "没有找到这个页面 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1123,
+      "h1Count": 1,
+      "h1Text": "这一格书架，还是空的。",
+      "headingOutline": [
+        "H1 这一格书架，还是空的。"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 17,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 反馈失效页面",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 2,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".guide-actions .portal-button",
+        "index": null,
+        "text": null
+      },
+      "contrasts": [],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "这一格书架，还是空的。",
+          "top": 260
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 466
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "scenario",
+      "path": "/scenarios/design/",
+      "task": "按场景找工具，比对费用与核验状态",
+      "status": 200,
+      "title": "把想法做出来 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1608,
+      "h1Count": 1,
+      "h1Text": "把想法做出来",
+      "headingOutline": [
+        "H1 把想法做出来",
+        "H2 资源（3）",
+        "H2 换个场景"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 2
+      },
+      "tabCount": 22,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.related-link.scenario-resource :: GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 门",
+        "a.related-link.scenario-resource :: Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放的课程插图。 门",
+        "a.related-link.scenario-resource :: Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意短片提供开放工具",
+        "a.scenario-link :: 文 写好一篇报告 文献、阅读与排版",
+        "a.scenario-link :: 码 开始写代码 编程、版本与开发",
+        "a.scenario-link :: 学 选一门公开课 课程、讲义与练习",
+        "a.scenario-link :: 用 让作业更顺手 效率、录屏与协作",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 图像、视频与模型。这一页把设计创作相关的资源与指南放在一起，先看条件，再决定用哪个。",
+        "widthPx": 339,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 20
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 1,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".related-link",
+        "index": 8,
+        "text": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".scenario-link strong",
+          "ratio": 17.31,
+          "fontSize": 13,
+          "fontWeight": "500",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "把想法做出来",
+          "top": 200
+        },
+        {
+          "tag": "H2",
+          "text": "资源（3）",
+          "top": 379
+        },
+        {
+          "tag": "A",
+          "text": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常",
+          "top": 425
+        },
+        {
+          "tag": "A",
+          "text": "Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放",
+          "top": 576
+        },
+        {
+          "tag": "A",
+          "text": "Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意",
+          "top": 727
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "about",
+      "path": "/about/",
+      "task": "确认核验状态、版权与反馈承诺的含义（含 /about/#credits 深链）",
+      "status": 200,
+      "title": "收录与核验说明 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 5224,
+      "h1Count": 1,
+      "h1Text": "好资源，也要说清楚。",
+      "headingOutline": [
+        "H1 好资源，也要说清楚。",
+        "H2 收录什么，不收录什么",
+        "H2 如何理解核验状态",
+        "H2 你的反馈，如何到达维护者",
+        "H2 浏览与隐私",
+        "H2 赞助与广告",
+        "H2 图片、版权与下架",
+        "H2 开源协议与项目地址"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 7
+      },
+      "tabCount": 24,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a.current :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a :: Zotero 文献管理",
+        "a :: LibreOffice 办公套件",
+        "a :: GIMP 图像编辑",
+        "a :: VLC 媒体播放器",
+        "a :: OBS Studio 录屏直播",
+        "a :: 反馈页的“版权与下架”",
+        "a :: MIT 协议",
+        "a :: github.com/CreateCN/sanjiang-resources-sites",
+        "a.portal-button :: 回到资源目录",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 三江资源是由本实例维护者独立维护的资源整理项目。为三江学院同学整理的开源工具、开放课程与学生资源",
+        "widthPx": 339,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 20
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 反馈页的“版权与下架”",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".portal-button",
+        "index": 16,
+        "text": "回到资源目录"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".prose-section p",
+          "ratio": 17.31,
+          "fontSize": 15,
+          "fontWeight": "400",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "好资源，也要说清楚。",
+          "top": 200
+        },
+        {
+          "tag": "H2",
+          "text": "收录什么，不收录什么",
+          "top": 500
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "updates",
+      "path": "/updates/",
+      "task": "确认自己报的问题是否被处理",
+      "status": 200,
+      "title": "处理记录 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1122,
+      "h1Count": 1,
+      "h1Text": "反馈处理记录。",
+      "headingOutline": [
+        "H1 反馈处理记录。",
+        "H2 11111111111111"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 0
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.text-link :: Blender 三维创作 ↗",
+        "a.portal-button :: 报告问题或推荐资源",
+        "a.text-link :: 回到资源目录",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 同学报告的问题，处理完成后会在这里说明改了什么。只公开维护者另写的公告，不公开反馈正文、联系方式",
+        "widthPx": 339,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 20
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a.text-link :: Blender 三维创作 ↗",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".update-item .text-link",
+        "index": 8,
+        "text": "Blender 三维创作 ↗"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".update-item time",
+          "ratio": 6.02,
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(255,255,255)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "反馈处理记录。",
+          "top": 200
+        },
+        {
+          "tag": "H2",
+          "text": "11111111111111",
+          "top": 421
+        },
+        {
+          "tag": "A",
+          "text": "报告问题或推荐资源",
+          "top": 564
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "feedback",
+      "path": "/feedback/",
+      "task": "报告一条链接失效的反馈",
+      "status": 200,
+      "title": "反馈与推荐 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1844,
+      "h1Count": 1,
+      "h1Text": "一起把书架整理好。",
+      "headingOutline": [
+        "H1 一起把书架整理好。",
+        "H2 提交前，先确认"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [
+          "feedback-side / (无 aria-label)"
+        ],
+        "sections": 0
+      },
+      "tabCount": 21,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a.current :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "select#feedback-resource :: 其他问题或推荐新资源 Zotero 文献管理 LibreOffice 办公套件 GIMP 图像编",
+        "select#feedback-kind :: 链接失效 费用或资格变化 信息有误 推荐资源 版权与下架 其他建议",
+        "input#feedback-title :: 例如：某资源的学生资格说明已变化",
+        "textarea#feedback-body :: 请描述遇到的问题，或推荐资源的官方链接与用途。至少 10 个字符。",
+        "button.portal-button :: 提交站内反馈",
+        "a.text-link :: 反馈与隐私说明",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 链接失效、信息变化，或发现了值得分享的资源？无需账户，直接告诉维护者。",
+        "widthPx": 339,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 20
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 1,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a.text-link :: 反馈与隐私说明",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": "#feedback-title",
+        "index": 10,
+        "text": "feedback-title"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".form-help",
+          "ratio": 6.02,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(255,255,255)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "一起把书架整理好。",
+          "top": 200
+        },
+        {
+          "tag": "H2",
+          "text": "提交前，先确认",
+          "top": 369
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "page": "not-found",
+      "path": "/definitely-not-a-page/",
+      "task": "点进坏链接后回到有效内容",
+      "status": 404,
+      "title": "没有找到这个页面 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1123,
+      "h1Count": 1,
+      "h1Text": "这一格书架，还是空的。",
+      "headingOutline": [
+        "H1 这一格书架，还是空的。"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 17,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 反馈失效页面",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 2,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".empty-page .portal-button",
+        "index": 8,
+        "text": "浏览资源目录"
+      },
+      "contrasts": [],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "这一格书架，还是空的。",
+          "top": 260
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 466
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "resource-detail",
+      "path": "/resources/zotero/",
+      "task": "从目录判断这条资源能不能用，然后去官方页面",
+      "status": 200,
+      "title": "Zotero 文献管理 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 2747,
+      "h1Count": 1,
+      "h1Text": "Zotero 文献管理",
+      "headingOutline": [
+        "H1 Zotero 文献管理",
+        "H2 先看看是否适合你",
+        "H2 从这里开始",
+        "H2 我们核对了什么",
+        "H2 信息不对，告诉我们",
+        "H2 也可以看看"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "本页目录",
+          "页脚导航"
+        ],
+        "aside": [
+          "detail-aside / 资源摘要"
+        ],
+        "sections": 6
+      },
+      "tabCount": 29,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a :: 写作阅读",
+        "a :: 使用条件",
+        "a :: 如何开始",
+        "a :: 核验说明",
+        "a :: 问题反馈",
+        "a :: 来源说明",
+        "a :: 版权与下架",
+        "a.text-link :: 打开官方页面 ↗",
+        "a.text-link :: 查看官方信息来源 ↗",
+        "a.portal-button :: 报告资源问题",
+        "a.related-link :: LibreOffice 办公套件 ↗",
+        "a.portal-button :: 前往官方资源 ↗",
+        "a.text-link.report-link :: 报告链接打不开",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 4,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 写作阅读",
+        "a :: 使用条件",
+        "a :: 如何开始",
+        "a :: 核验说明",
+        "a :: 问题反馈",
+        "a :: 来源说明",
+        "a :: 版权与下架",
+        "a.text-link.report-link :: 报告链接打不开",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [
+        [
+          "Zotero",
+          3
+        ]
+      ],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".detail-aside a.portal-button",
+        "index": 20,
+        "text": "前往官方资源 ↗"
+      },
+      "contrasts": [
+        {
+          "selector": ".muted",
+          "ratio": 17.77,
+          "fontSize": 15,
+          "fontWeight": "400",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(255,255,255)"
+        },
+        {
+          "selector": ".form-help",
+          "ratio": 5.87,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".detail-tags span",
+          "ratio": 7.62,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(36, 92, 66)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".image-flag",
+          "ratio": 6.49,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(107, 79, 22)",
+          "bg": "rgb(246,236,214)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "Zotero 文献管理",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "先看看是否适合你",
+          "top": 405
+        },
+        {
+          "tag": "A",
+          "text": "前往官方资源 ↗",
+          "top": 264
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "guide-list",
+      "path": "/guides/",
+      "task": "从指南列表挑一篇能解决当前作业的文章",
+      "status": 200,
+      "title": "使用指南 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1024,
+      "h1Count": 1,
+      "h1Text": "从任务出发的用法说明。",
+      "headingOutline": [
+        "H1 从任务出发的用法说明。",
+        "H2 指南还在整理中"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a.current :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 推荐指南题目",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 这里不重复工具介绍，而是把一次真实的课程任务拆开：先做什么、用哪个入口、哪些条件要先确认。",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 3,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".guide-row",
+        "index": null,
+        "text": null
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "从任务出发的用法说明。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "指南还在整理中",
+          "top": 344
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 467
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "guide-article",
+      "path": "/guides/course-paper-workflow/",
+      "task": "照着文章把资料准备流程走完",
+      "status": 404,
+      "title": "没有找到这个页面 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1024,
+      "h1Count": 1,
+      "h1Text": "这一格书架，还是空的。",
+      "headingOutline": [
+        "H1 这一格书架，还是空的。"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 反馈失效页面",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 2,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".guide-actions .portal-button",
+        "index": null,
+        "text": null
+      },
+      "contrasts": [],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "这一格书架，还是空的。",
+          "top": 197
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 333
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "scenario",
+      "path": "/scenarios/design/",
+      "task": "按场景找工具，比对费用与核验状态",
+      "status": 200,
+      "title": "把想法做出来 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1197,
+      "h1Count": 1,
+      "h1Text": "把想法做出来",
+      "headingOutline": [
+        "H1 把想法做出来",
+        "H2 资源（3）",
+        "H2 换个场景"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 2
+      },
+      "tabCount": 23,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.related-link.scenario-resource :: GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 门",
+        "a.related-link.scenario-resource :: Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放的课程插图。 门",
+        "a.related-link.scenario-resource :: Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意短片提供开放工具",
+        "a.scenario-link :: 文 写好一篇报告 文献、阅读与排版",
+        "a.scenario-link :: 码 开始写代码 编程、版本与开发",
+        "a.scenario-link :: 学 选一门公开课 课程、讲义与练习",
+        "a.scenario-link :: 用 让作业更顺手 效率、录屏与协作",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 图像、视频与模型。这一页把设计创作相关的资源与指南放在一起，先看条件，再决定用哪个。",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 1,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".related-link",
+        "index": 9,
+        "text": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".scenario-link strong",
+          "ratio": 17.31,
+          "fontSize": 13,
+          "fontWeight": "500",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "把想法做出来",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "资源（3）",
+          "top": 288
+        },
+        {
+          "tag": "A",
+          "text": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常",
+          "top": 334
+        },
+        {
+          "tag": "A",
+          "text": "Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放",
+          "top": 455
+        },
+        {
+          "tag": "A",
+          "text": "Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意",
+          "top": 576
+        },
+        {
+          "tag": "H2",
+          "text": "换个场景",
+          "top": 725
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "about",
+      "path": "/about/",
+      "task": "确认核验状态、版权与反馈承诺的含义（含 /about/#credits 深链）",
+      "status": 200,
+      "title": "收录与核验说明 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 3710,
+      "h1Count": 1,
+      "h1Text": "好资源，也要说清楚。",
+      "headingOutline": [
+        "H1 好资源，也要说清楚。",
+        "H2 收录什么，不收录什么",
+        "H2 如何理解核验状态",
+        "H2 你的反馈，如何到达维护者",
+        "H2 浏览与隐私",
+        "H2 赞助与广告",
+        "H2 图片、版权与下架",
+        "H2 开源协议与项目地址"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 7
+      },
+      "tabCount": 25,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a.current :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a :: Zotero 文献管理",
+        "a :: LibreOffice 办公套件",
+        "a :: GIMP 图像编辑",
+        "a :: VLC 媒体播放器",
+        "a :: OBS Studio 录屏直播",
+        "a :: 反馈页的“版权与下架”",
+        "a :: MIT 协议",
+        "a :: github.com/CreateCN/sanjiang-resources-sites",
+        "a.portal-button :: 回到资源目录",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 三江资源是由本实例维护者独立维护的资源整理项目。为三江学院同学整理的开源工具、开放课程与学生资源",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 反馈页的“版权与下架”",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".portal-button",
+        "index": 17,
+        "text": "回到资源目录"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".prose-section p",
+          "ratio": 17.31,
+          "fontSize": 16,
+          "fontWeight": "400",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "好资源，也要说清楚。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "收录什么，不收录什么",
+          "top": 357
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "updates",
+      "path": "/updates/",
+      "task": "确认自己报的问题是否被处理",
+      "status": 200,
+      "title": "处理记录 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1024,
+      "h1Count": 1,
+      "h1Text": "反馈处理记录。",
+      "headingOutline": [
+        "H1 反馈处理记录。",
+        "H2 11111111111111"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 0
+      },
+      "tabCount": 19,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.text-link :: Blender 三维创作 ↗",
+        "a.portal-button :: 报告问题或推荐资源",
+        "a.text-link :: 回到资源目录",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 同学报告的问题，处理完成后会在这里说明改了什么。只公开维护者另写的公告，不公开反馈正文、联系方式",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a.text-link :: Blender 三维创作 ↗",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".update-item .text-link",
+        "index": 9,
+        "text": "Blender 三维创作 ↗"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".update-item time",
+          "ratio": 6.02,
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(255,255,255)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "反馈处理记录。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "11111111111111",
+          "top": 330
+        },
+        {
+          "tag": "A",
+          "text": "报告问题或推荐资源",
+          "top": 472
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "feedback",
+      "path": "/feedback/",
+      "task": "报告一条链接失效的反馈",
+      "status": 200,
+      "title": "反馈与推荐 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1524,
+      "h1Count": 1,
+      "h1Text": "一起把书架整理好。",
+      "headingOutline": [
+        "H1 一起把书架整理好。",
+        "H2 提交前，先确认"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [
+          "feedback-side / (无 aria-label)"
+        ],
+        "sections": 0
+      },
+      "tabCount": 22,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a.current :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "select#feedback-resource :: 其他问题或推荐新资源 Zotero 文献管理 LibreOffice 办公套件 GIMP 图像编",
+        "select#feedback-kind :: 链接失效 费用或资格变化 信息有误 推荐资源 版权与下架 其他建议",
+        "input#feedback-title :: 例如：某资源的学生资格说明已变化",
+        "textarea#feedback-body :: 请描述遇到的问题，或推荐资源的官方链接与用途。至少 10 个字符。",
+        "button.portal-button :: 提交站内反馈",
+        "a.text-link :: 反馈与隐私说明",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 链接失效、信息变化，或发现了值得分享的资源？无需账户，直接告诉维护者。",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 1,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a.text-link :: 反馈与隐私说明",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": "#feedback-title",
+        "index": 11,
+        "text": "feedback-title"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".form-help",
+          "ratio": 6.02,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(255,255,255)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "一起把书架整理好。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "提交前，先确认",
+          "top": 308
+        }
+      ]
+    },
+    {
+      "viewport": "768",
+      "page": "not-found",
+      "path": "/definitely-not-a-page/",
+      "task": "点进坏链接后回到有效内容",
+      "status": 404,
+      "title": "没有找到这个页面 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1024,
+      "h1Count": 1,
+      "h1Text": "这一格书架，还是空的。",
+      "headingOutline": [
+        "H1 这一格书架，还是空的。"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 反馈失效页面",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 2,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".empty-page .portal-button",
+        "index": 9,
+        "text": "浏览资源目录"
+      },
+      "contrasts": [],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "这一格书架，还是空的。",
+          "top": 197
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 333
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "resource-detail",
+      "path": "/resources/zotero/",
+      "task": "从目录判断这条资源能不能用，然后去官方页面",
+      "status": 200,
+      "title": "Zotero 文献管理 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 2251,
+      "h1Count": 1,
+      "h1Text": "Zotero 文献管理",
+      "headingOutline": [
+        "H1 Zotero 文献管理",
+        "H2 先看看是否适合你",
+        "H2 从这里开始",
+        "H2 我们核对了什么",
+        "H2 信息不对，告诉我们",
+        "H2 也可以看看"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "本页目录",
+          "页脚导航"
+        ],
+        "aside": [
+          "detail-aside / 资源摘要"
+        ],
+        "sections": 6
+      },
+      "tabCount": 29,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a :: 写作阅读",
+        "a :: 使用条件",
+        "a :: 如何开始",
+        "a :: 核验说明",
+        "a :: 问题反馈",
+        "a :: 来源说明",
+        "a :: 版权与下架",
+        "a.text-link :: 打开官方页面 ↗",
+        "a.text-link :: 查看官方信息来源 ↗",
+        "a.portal-button :: 报告资源问题",
+        "a.related-link :: LibreOffice 办公套件 ↗",
+        "a.portal-button :: 前往官方资源 ↗",
+        "a.text-link.report-link :: 报告链接打不开",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 4,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 写作阅读",
+        "a :: 使用条件",
+        "a :: 如何开始",
+        "a :: 核验说明",
+        "a :: 问题反馈",
+        "a :: 来源说明",
+        "a :: 版权与下架",
+        "a.text-link.report-link :: 报告链接打不开",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [
+        [
+          "Zotero",
+          3
+        ]
+      ],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".detail-aside a.portal-button",
+        "index": 20,
+        "text": "前往官方资源 ↗"
+      },
+      "contrasts": [
+        {
+          "selector": ".muted",
+          "ratio": 17.77,
+          "fontSize": 15,
+          "fontWeight": "400",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(255,255,255)"
+        },
+        {
+          "selector": ".form-help",
+          "ratio": 5.87,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".detail-tags span",
+          "ratio": 7.62,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(36, 92, 66)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".image-flag",
+          "ratio": 6.49,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(107, 79, 22)",
+          "bg": "rgb(246,236,214)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "Zotero 文献管理",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "先看看是否适合你",
+          "top": 395
+        },
+        {
+          "tag": "A",
+          "text": "前往官方资源 ↗",
+          "top": 243
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "guide-list",
+      "path": "/guides/",
+      "task": "从指南列表挑一篇能解决当前作业的文章",
+      "status": 200,
+      "title": "使用指南 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 900,
+      "h1Count": 1,
+      "h1Text": "从任务出发的用法说明。",
+      "headingOutline": [
+        "H1 从任务出发的用法说明。",
+        "H2 指南还在整理中"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a.current :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 推荐指南题目",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 这里不重复工具介绍，而是把一次真实的课程任务拆开：先做什么、用哪个入口、哪些条件要先确认。",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 3,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".guide-row",
+        "index": null,
+        "text": null
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "从任务出发的用法说明。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "指南还在整理中",
+          "top": 364
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 487
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "guide-article",
+      "path": "/guides/course-paper-workflow/",
+      "task": "照着文章把资料准备流程走完",
+      "status": 404,
+      "title": "没有找到这个页面 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 900,
+      "h1Count": 1,
+      "h1Text": "这一格书架，还是空的。",
+      "headingOutline": [
+        "H1 这一格书架，还是空的。"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 反馈失效页面",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 2,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".guide-actions .portal-button",
+        "index": null,
+        "text": null
+      },
+      "contrasts": [],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "这一格书架，还是空的。",
+          "top": 197
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 333
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "scenario",
+      "path": "/scenarios/design/",
+      "task": "按场景找工具，比对费用与核验状态",
+      "status": 200,
+      "title": "把想法做出来 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1148,
+      "h1Count": 1,
+      "h1Text": "把想法做出来",
+      "headingOutline": [
+        "H1 把想法做出来",
+        "H2 资源（3）",
+        "H2 换个场景"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 2
+      },
+      "tabCount": 23,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.related-link.scenario-resource :: GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 门",
+        "a.related-link.scenario-resource :: Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放的课程插图。 门",
+        "a.related-link.scenario-resource :: Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意短片提供开放工具",
+        "a.scenario-link :: 文 写好一篇报告 文献、阅读与排版",
+        "a.scenario-link :: 码 开始写代码 编程、版本与开发",
+        "a.scenario-link :: 学 选一门公开课 课程、讲义与练习",
+        "a.scenario-link :: 用 让作业更顺手 效率、录屏与协作",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 图像、视频与模型。这一页把设计创作相关的资源与指南放在一起，先看条件，再决定用哪个。",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 1,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".related-link",
+        "index": 9,
+        "text": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".scenario-link strong",
+          "ratio": 17.31,
+          "fontSize": 13,
+          "fontWeight": "500",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "把想法做出来",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "资源（3）",
+          "top": 308
+        },
+        {
+          "tag": "A",
+          "text": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常",
+          "top": 354
+        },
+        {
+          "tag": "A",
+          "text": "Inkscape 矢量绘图 面向图标、示意图和海报的矢量绘图工具，适合尝试可缩放",
+          "top": 475
+        },
+        {
+          "tag": "A",
+          "text": "Blender 三维创作 从三维建模到动画与渲染，为产品设计练习、空间表达和创意",
+          "top": 571
+        },
+        {
+          "tag": "H2",
+          "text": "换个场景",
+          "top": 720
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "about",
+      "path": "/about/",
+      "task": "确认核验状态、版权与反馈承诺的含义（含 /about/#credits 深链）",
+      "status": 200,
+      "title": "收录与核验说明 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 3453,
+      "h1Count": 1,
+      "h1Text": "好资源，也要说清楚。",
+      "headingOutline": [
+        "H1 好资源，也要说清楚。",
+        "H2 收录什么，不收录什么",
+        "H2 如何理解核验状态",
+        "H2 你的反馈，如何到达维护者",
+        "H2 浏览与隐私",
+        "H2 赞助与广告",
+        "H2 图片、版权与下架",
+        "H2 开源协议与项目地址"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 7
+      },
+      "tabCount": 25,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a.current :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a :: Zotero 文献管理",
+        "a :: LibreOffice 办公套件",
+        "a :: GIMP 图像编辑",
+        "a :: VLC 媒体播放器",
+        "a :: OBS Studio 录屏直播",
+        "a :: 反馈页的“版权与下架”",
+        "a :: MIT 协议",
+        "a :: github.com/CreateCN/sanjiang-resources-sites",
+        "a.portal-button :: 回到资源目录",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 三江资源是由本实例维护者独立维护的资源整理项目。为三江学院同学整理的开源工具、开放课程与学生资源",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 反馈页的“版权与下架”",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".portal-button",
+        "index": 17,
+        "text": "回到资源目录"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".prose-section p",
+          "ratio": 17.31,
+          "fontSize": 16,
+          "fontWeight": "400",
+          "fg": "rgb(23, 24, 26)",
+          "bg": "rgb(252,252,251)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "好资源，也要说清楚。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "收录什么，不收录什么",
+          "top": 377
+        },
+        {
+          "tag": "H2",
+          "text": "如何理解核验状态",
+          "top": 838
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "updates",
+      "path": "/updates/",
+      "task": "确认自己报的问题是否被处理",
+      "status": 200,
+      "title": "处理记录 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 900,
+      "h1Count": 1,
+      "h1Text": "反馈处理记录。",
+      "headingOutline": [
+        "H1 反馈处理记录。",
+        "H2 11111111111111"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 0
+      },
+      "tabCount": 19,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.text-link :: Blender 三维创作 ↗",
+        "a.portal-button :: 报告问题或推荐资源",
+        "a.text-link :: 回到资源目录",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 同学报告的问题，处理完成后会在这里说明改了什么。只公开维护者另写的公告，不公开反馈正文、联系方式",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a.text-link :: Blender 三维创作 ↗",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".update-item .text-link",
+        "index": 9,
+        "text": "Blender 三维创作 ↗"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".update-item time",
+          "ratio": 6.02,
+          "fontSize": 12,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(255,255,255)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "反馈处理记录。",
+          "top": 137
+        },
+        {
+          "tag": "H2",
+          "text": "11111111111111",
+          "top": 350
+        },
+        {
+          "tag": "A",
+          "text": "报告问题或推荐资源",
+          "top": 492
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "feedback",
+      "path": "/feedback/",
+      "task": "报告一条链接失效的反馈",
+      "status": 200,
+      "title": "反馈与推荐 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 1292,
+      "h1Count": 1,
+      "h1Text": "一起把书架整理好。",
+      "headingOutline": [
+        "H1 一起把书架整理好。",
+        "H2 提交前，先确认"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [
+          "feedback-side / (无 aria-label)"
+        ],
+        "sections": 0
+      },
+      "tabCount": 22,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a.current :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "select#feedback-resource :: 其他问题或推荐新资源 Zotero 文献管理 LibreOffice 办公套件 GIMP 图像编",
+        "select#feedback-kind :: 链接失效 费用或资格变化 信息有误 推荐资源 版权与下架 其他建议",
+        "input#feedback-title :: 例如：某资源的学生资格说明已变化",
+        "textarea#feedback-body :: 请描述遇到的问题，或推荐资源的官方链接与用途。至少 10 个字符。",
+        "button.portal-button :: 提交站内反馈",
+        "a.text-link :: 反馈与隐私说明",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": {
+        "element": "p.page-lead :: 链接失效、信息变化，或发现了值得分享的资源？无需账户，直接告诉维护者。",
+        "widthPx": 585,
+        "fontSizePx": 17,
+        "lineHeight": "30.6px",
+        "approxCharsPerLine": 34
+      },
+      "inlineStyledElements": 1,
+      "catalogAnchorLinks": 1,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a.text-link :: 反馈与隐私说明",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": "#feedback-title",
+        "index": 11,
+        "text": "feedback-title"
+      },
+      "contrasts": [
+        {
+          "selector": ".page-lead",
+          "ratio": 5.87,
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(252,252,251)"
+        },
+        {
+          "selector": ".form-help",
+          "ratio": 6.02,
+          "fontSize": 13,
+          "fontWeight": "400",
+          "fg": "rgb(82, 104, 90)",
+          "bg": "rgb(255,255,255)"
+        }
+      ],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "一起把书架整理好。",
+          "top": 137
+        },
+        {
+          "tag": "BUTTON",
+          "text": "提交站内反馈",
+          "top": 875
+        },
+        {
+          "tag": "H2",
+          "text": "提交前，先确认",
+          "top": 328
+        }
+      ]
+    },
+    {
+      "viewport": "1440",
+      "page": "not-found",
+      "path": "/definitely-not-a-page/",
+      "task": "点进坏链接后回到有效内容",
+      "status": 404,
+      "title": "没有找到这个页面 · 三江资源",
+      "lang": "zh-CN",
+      "overflowPx": 0,
+      "pageHeight": 900,
+      "h1Count": 1,
+      "h1Text": "这一格书架，还是空的。",
+      "headingOutline": [
+        "H1 这一格书架，还是空的。"
+      ],
+      "headingSkips": [],
+      "landmarks": {
+        "main": 1,
+        "nav": [
+          "主要导航",
+          "面包屑",
+          "页脚导航"
+        ],
+        "aside": [],
+        "sections": 1
+      },
+      "tabCount": 18,
+      "tabOrder": [
+        "a.portal-skip :: 跳到主要内容",
+        "a.portal-brand :: 三 三江资源 同学们的开放工具书架",
+        "a :: 资源目录",
+        "a :: 使用指南",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a.portal-admin :: 管理入口 ↗",
+        "a :: 首页",
+        "a.portal-button :: 浏览资源目录",
+        "a.text-link :: 反馈失效页面",
+        "a :: 使用指南",
+        "a :: 处理记录",
+        "a :: 收录说明",
+        "a :: 反馈与推荐",
+        "a :: 管理入口",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "prose": null,
+      "inlineStyledElements": 2,
+      "catalogAnchorLinks": 2,
+      "externalLinksMissingRel": 0,
+      "smallTargets": [
+        "a :: 首页",
+        "a :: 三匠资源站",
+        "a :: Commit 9f54530",
+        "a :: MIT 协议"
+      ],
+      "repeats": [],
+      "firstTabFocus": {
+        "tag": "A",
+        "text": "跳到主要内容",
+        "outline": "solid 3px rgb(36, 92, 66)",
+        "outlineOffset": "4px",
+        "boxShadow": "none"
+      },
+      "keyControl": {
+        "selector": ".empty-page .portal-button",
+        "index": 9,
+        "text": "浏览资源目录"
+      },
+      "contrasts": [],
+      "firstScreen": [
+        {
+          "tag": "H1",
+          "text": "这一格书架，还是空的。",
+          "top": 197
+        },
+        {
+          "tag": "A",
+          "text": "浏览资源目录",
+          "top": 333
+        }
+      ]
+    }
+  ],
+  "states": {
+    "fakeReceipt": {
+      "text": "反馈已保存，感谢你的帮助。 回执编号：FORGED-1234。仅表示已接收，不代表问题已解决；请勿重复提交。",
+      "role": "status",
+      "shownWithoutSubmission": true
+    },
+    "emptySubmit": {
+      "statusText": "",
+      "activeElement": "feedback-title",
+      "invalidFields": [
+        "feedback-title",
+        "feedback-body"
+      ],
+      "statusRole": "status"
+    },
+    "feedbackFieldHints": [
+      {
+        "id": "feedback-resource",
+        "describedBy": null,
+        "hintNext": null
+      },
+      {
+        "id": "feedback-kind",
+        "describedBy": null,
+        "hintNext": null
+      },
+      {
+        "id": "feedback-title",
+        "describedBy": null,
+        "hintNext": null
+      },
+      {
+        "id": "feedback-body",
+        "describedBy": null,
+        "hintNext": "不要填写学号、学生证、验证码等个人信息。反馈不会自动公开。"
+      },
+      {
+        "id": "website",
+        "describedBy": null,
+        "hintNext": null
+      }
+    ],
+    "resourceSelectOptions": 13,
+    "prefill": {
+      "resource": "",
+      "kind": "链接失效",
+      "url": ""
+    },
+    "afterSubmit": {
+      "url": "http://localhost:4399/feedback/?sent=9fgMqBlO_ZypT3f7aNb7dYManghL-rmCIoYFc8AW-Ns",
+      "statusText": "",
+      "notice": "反馈已保存，感谢你的帮助。 回执编号：9fgMqBlO_ZypT3f7aNb7dYManghL-rmCIoYFc8AW-Ns。仅表示已接收，不代表问题已解决；请勿重复提交。",
+      "focus": "BODY",
+      "formReset": {
+        "title": "",
+        "resource": ""
+      }
+    },
+    "detailTabStopsToOfficial": {
+      "count": 19,
+      "stops": [
+        {
+          "tag": "A",
+          "id": "",
+          "text": "跳到主要内容",
+          "cls": "portal-skip",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "三 三江资源",
+          "cls": "portal-brand",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "使用指南",
+          "cls": "",
+          "href": "/guides/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "收录说明",
+          "cls": "",
+          "href": "/about/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "反馈与推荐",
+          "cls": "",
+          "href": "/feedback/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "管理入口 ↗",
+          "cls": "portal-admin",
+          "href": "/admin/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "首页",
+          "cls": "",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "写作阅读",
+          "cls": "",
+          "href": "/?category=writing#catalog"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "使用条件",
+          "cls": "",
+          "href": "#conditions"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "如何开始",
+          "cls": "",
+          "href": "#start"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "核验说明",
+          "cls": "",
+          "href": "#verification"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "问题反馈",
+          "cls": "",
+          "href": "#report"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "来源说明",
+          "cls": "",
+          "href": "/about/#credits"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "版权与下架",
+          "cls": "",
+          "href": "/feedback/?resource=zotero&kind=%E7%89%88%E6%9D%83%E4%B8%8E%E4%B8%8B%E6%9E%B6"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "打开官方页面 ↗",
+          "cls": "text-link",
+          "href": "https://www.zotero.org/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "查看官方信息来源 ↗",
+          "cls": "text-link",
+          "href": "https://www.zotero.org/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "报告资源问题",
+          "cls": "portal-button",
+          "href": "/feedback/?resource=zotero"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "LibreOffice 办公套件 ↗",
+          "cls": "related-link",
+          "href": "/resources/libreoffice/"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "前往官方资源 ↗",
+          "cls": "portal-button",
+          "href": "https://www.zotero.org/"
+        }
+      ]
+    },
+    "guideArticle": {
+      "h2Count": 0,
+      "hasToc": false,
+      "internalLinksInBody": 0,
+      "stickyElements": [
+        "portal-skip"
+      ],
+      "tableOverflow": []
+    },
+    "aboutDeepLink": {
+      "hash": "#credits",
+      "scrollY": 814,
+      "targetTop": 2302,
+      "headingText": "图片、版权与下架",
+      "inPageToc": 0
+    },
+    "scenarioPage": {
+      "resourceLinks": 3,
+      "hasFilter": false,
+      "hasCount": false,
+      "resourceTextSample": "GIMP 图像编辑 处理社团海报、课程配图和照片，使用图层、选区与修图工具完成常见图像编辑。 门槛待确认 范围待确认 免费 ↗",
+      "otherScenes": 4,
+      "catalogLink": "/#catalog"
+    },
+    "notFound": {
+      "status": "没有找到这个页面 · 三江资源",
+      "h1": "这一格书架，还是空的。",
+      "actions": [
+        "首页",
+        "浏览资源目录",
+        "反馈失效页面"
+      ],
+      "hasSearch": false,
+      "hasCatalog": false,
+      "linksToCatalogAnchor": [
+        "/#catalog",
+        "/#catalog"
+      ]
+    },
+    "updates": {
+      "items": 1,
+      "firstItem": "2026-10-21 链接失效 11111111111111 11111111111111111111111111111111 Blender 三维创作 ↗",
+      "hasFilter": false,
+      "kinds": [
+        "链接失效"
+      ]
+    },
+    "guideList": {
+      "rows": [],
+      "hasMeta": false
+    }
+  }
+}
