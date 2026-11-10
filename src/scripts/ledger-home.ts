@@ -1,4 +1,6 @@
 /* 首页交互：筛选、URL 同步和行内展开。CSS 处理控件反馈，WAAPI 处理结果和面板。 */
+import { catalogDensity } from '../lib/catalog-density';
+
 const EASE_OUT = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -21,10 +23,15 @@ const indicator = document.querySelector<HTMLElement>('.ledger-nav__indicator');
 const toolbar = document.querySelector<HTMLElement>('.ledger-toolbar');
 const catalog = document.querySelector<HTMLElement>('#catalog');
 const directoryTitle = document.querySelector<HTMLElement>('#directory-title');
+const shell = catalog?.closest<HTMLElement>('.ledger-shell');
+const rail = nav?.closest<HTMLElement>('.ledger-rail');
+const fewReset = document.querySelector<HTMLButtonElement>('#few-reset');
 
 let category = 'all';
 let lastCount: number | null = null;
 let countAnimation: Animation | undefined;
+let catalogScroll: AbortController | undefined;
+let catalogMotion: Animation | undefined;
 const resultAnimations: Animation[] = [];
 const disclosureAnimations = new Set<Animation>();
 
@@ -53,27 +60,24 @@ function cancelResultAnimations() {
 function moveIndicator(animate: boolean) {
   if (!nav) return;
   const active = nav.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
-  const railHidden = !active || active.getBoundingClientRect().height === 0;
   const targets = [pill, indicator];
-  if (railHidden || window.matchMedia('(max-width: 1080px)').matches) {
+  if (!active || active.offsetHeight === 0 || window.matchMedia('(max-width: 1080px)').matches) {
     for (const target of targets) if (target) target.style.opacity = '0';
     return;
   }
-  const navRect = nav.getBoundingClientRect();
-  const rect = active.getBoundingClientRect();
-  const x = Math.round(rect.left - navRect.left);
-  const y = Math.round(rect.top - navRect.top);
+  const x = active.offsetLeft;
+  const y = active.offsetTop;
   const motion = animate && canAnimate();
   if (pill) {
     pill.style.opacity = '1';
-    pill.style.width = `${rect.width}px`;
-    pill.style.height = `${rect.height}px`;
+    pill.style.width = `${active.offsetWidth}px`;
+    pill.style.height = `${active.offsetHeight}px`;
     pill.style.transform = `translate(${x}px, ${y}px)`;
     pill.style.transition = motion ? '' : 'none';
   }
   if (indicator) {
     indicator.style.opacity = '1';
-    indicator.style.height = `${Math.max(12, rect.height - 12)}px`;
+    indicator.style.height = `${Math.max(12, active.offsetHeight - 12)}px`;
     indicator.style.transform = `translate(${x}px, ${y + 6}px)`;
     indicator.style.transition = motion ? '' : 'none';
   }
@@ -174,7 +178,13 @@ function syncCategoryButtons() {
   }
 }
 
-function applyFilter(historyMode?: 'push' | 'replace') {
+function applyFilter(historyMode?: 'push' | 'replace', landing?: 'scroll' | 'focus') {
+  catalogScroll?.abort();
+  const previousTop = landing === 'scroll' && canAnimate() ? catalog?.getBoundingClientRect().top : undefined;
+  catalogMotion?.cancel();
+  // 先保住当前滚动位置，再缩短结果列表，避免吸顶侧栏被网格底部推走。
+  if (landing || shell?.style.minBlockSize) reserveCatalogSpace(scrollY);
+
   const query = (input?.value ?? '').trim();
   const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const kind = typeSelect?.value ?? 'all';
@@ -201,7 +211,7 @@ function applyFilter(historyMode?: 'push' | 'replace') {
     // 精选行只在"筛选生效"时参与命中；默认视图由精选条代表它（02 §6）。
     const hide = row === featuredRow && !filtering ? true : !matched;
     if (hide && row.open) collapse(row);
-    if (animateResults && !hide && row.hidden && entering.length < 3) entering.push(row);
+    if (animateResults && previousTop === undefined && !hide && row.hidden && entering.length < 3) entering.push(row);
     row.hidden = hide;
     if (!hide) visible += 1;
   }
@@ -210,6 +220,8 @@ function applyFilter(historyMode?: 'push' | 'replace') {
   syncCategoryButtons();
   moveIndicator(Boolean(historyMode));
   if (empty) empty.hidden = visible > 0;
+  if (catalog) catalog.dataset.density = catalogDensity(visible);
+  if (fewReset) fewReset.hidden = !filtering;
   if (visible !== lastCount) {
     setCount(visible, animateResults);
     lastCount = visible;
@@ -234,6 +246,7 @@ function applyFilter(historyMode?: 'push' | 'replace') {
       else window.history.replaceState(null, '', url);
     }
   }
+  if (landing) scrollToCatalog(landing === 'focus', previousTop);
 }
 
 function restore() {
@@ -246,8 +259,41 @@ function restore() {
   if (platformSelect) platformSelect.value = [...platformSelect.options].some((option) => option.value === params.get('platform')) ? (params.get('platform') as string) : 'all';
 }
 
-function scrollToCatalog(focus = false) {
-  catalog?.scrollIntoView({ behavior: focus || reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+function reserveCatalogSpace(top: number) {
+  if (!shell) return;
+  const bounds = shell.getBoundingClientRect();
+  const afterShell = document.body.getBoundingClientRect().bottom - bounds.bottom;
+  const railHeight = rail && getComputedStyle(rail).position === 'sticky'
+    ? rail.offsetHeight
+    : 0;
+  const extent = Math.max(root.clientHeight - afterShell, railHeight);
+  const minimum = Math.ceil(top + extent - bounds.top - scrollY);
+  shell.style.minBlockSize = minimum > 0 ? `${minimum}px` : '';
+}
+
+function scrollToCatalog(focus: boolean, previousTop?: number) {
+  if (!catalog || !toolbar) return;
+  const catalogTop = catalog.getBoundingClientRect().top;
+  const top = Math.max(0, Math.floor(catalogTop + scrollY - toolbar.offsetHeight - 16));
+  if (previousTop !== undefined) {
+    // 精选条出现或收起时，先补偿滚动量，使目录留在原来的屏幕位置。
+    const start = Math.max(0, Math.round(scrollY + catalogTop - previousTop));
+    reserveCatalogSpace(Math.max(start, top));
+    if (start !== scrollY) window.scrollTo({ top: start, behavior: 'instant' });
+    const remaining = previousTop - catalog.getBoundingClientRect().top;
+    catalogMotion = catalog.animate(
+      [{ opacity: 0.9, transform: `translateY(${remaining}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 180, easing: EASE_OUT },
+    );
+  }
+  const currentTop = scrollY;
+  const smooth = !focus && !reducedMotion.matches && Math.abs(top - currentTop) > 1;
+  reserveCatalogSpace(smooth ? Math.max(currentTop, top) : top);
+  if (smooth) {
+    catalogScroll = new AbortController();
+    document.addEventListener('scrollend', () => reserveCatalogSpace(scrollY), { once: true, signal: catalogScroll.signal });
+  }
+  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
   if (focus) directoryTitle?.focus({ preventScroll: true });
 }
 
@@ -279,8 +325,7 @@ function init() {
   shelfButtons.forEach((button) => button.addEventListener('click', (event) => {
     category = button.dataset.category ?? 'all';
     collapseAll();
-    applyFilter('push');
-    scrollToCatalog(event.detail === 0);
+    applyFilter('push', event.detail === 0 ? 'focus' : 'scroll');
   }));
   categoryJump?.addEventListener('click', () => {
     nav?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -291,8 +336,7 @@ function init() {
   platformSelect?.addEventListener('change', () => { collapseAll(); applyFilter('push'); });
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    applyFilter('replace');
-    scrollToCatalog(true);
+    applyFilter('replace', 'focus');
   });
 
   const clearFilter = (focus: boolean) => {
@@ -306,19 +350,20 @@ function init() {
   };
   document.querySelector('#reset-search')?.addEventListener('click', () => clearFilter(true));
   document.querySelector('#empty-reset')?.addEventListener('click', () => clearFilter(true));
+  fewReset?.addEventListener('click', () => clearFilter(true));
   document.querySelectorAll<HTMLButtonElement>('[data-search-term]').forEach((button) => button.addEventListener('click', (event) => {
     if (input) input.value = button.dataset.searchTerm ?? '';
     category = 'all';
     if (typeSelect) typeSelect.value = 'all';
     if (platformSelect) platformSelect.value = 'all';
-    applyFilter('push');
-    scrollToCatalog(event.detail === 0);
+    applyFilter('push', event.detail === 0 ? 'focus' : 'scroll');
   }));
 
   window.addEventListener('popstate', () => { restore(); applyFilter(); });
   reducedMotion.addEventListener('change', (event) => {
     if (!event.matches) return;
     cancelResultAnimations();
+    catalogMotion?.cancel();
     for (const animation of disclosureAnimations) animation.finish();
   });
 
@@ -349,7 +394,11 @@ function init() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  window.addEventListener('resize', () => moveIndicator(false));
+  window.addEventListener('resize', () => {
+    catalogScroll?.abort();
+    shell?.style.removeProperty('min-block-size');
+    moveIndicator(false);
+  });
 
   restore();
   applyFilter();

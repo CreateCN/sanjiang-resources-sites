@@ -7,6 +7,7 @@ import LedgerRow from '../components/LedgerRow.astro';
 import SponsorSlot from '../components/SponsorSlot.astro';
 import '../styles/ledger.css';
 import { getPublishedResources, getCategories } from '../lib/catalog';
+import { catalogDensity, FULL_CATALOG_MIN } from '../lib/catalog-density';
 import { getSettings } from '../server/settings';
 import { getPublicSiteConfig, getSiteOrigin } from '../server/site-config';
 import { getActiveSponsors } from '../server/sponsors';
@@ -43,7 +44,7 @@ const featured = settings.featuredResourceId
   ? resources.find((resource) => resource.id === settings.featuredResourceId)
   : resources[0];
 // ≥6 项才渲染精选条；1–5 项改用行内徽标，不额外占一段版面（02 §6.3）。
-const showFeatured = resources.length >= 6 && Boolean(featured);
+const showFeatured = resources.length >= FULL_CATALOG_MIN && Boolean(featured);
 const initialFeatured = showFeatured && !['q', 'category', 'type', 'platform'].some((key) => Astro.url.searchParams.has(key));
 const verifiedCount = resources.filter((resource) => resource.status === 'verified').length;
 const lastChecked = resources.map((resource) => resource.checkedAt).filter(Boolean).sort().at(-1);
@@ -81,7 +82,7 @@ const jsonLd = [
           {showFeatured && featured && <LedgerFeatured resource={featured} />}
           {/* 脚本接管前由 ledger.css 选择精选条或目录行，始终只显示一个入口。 */}
 
-          <section class="ledger-catalog" id="catalog" aria-labelledby="directory-title">
+          <section class="ledger-catalog" id="catalog" aria-labelledby="directory-title" data-density={catalogDensity(resources.length)}>
             <header class="ledger-catalog__header">
               <h2 class="ledger-catalog__title" id="directory-title" tabindex="-1">资源目录</h2>
               <span class="ledger-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">共 {resources.length} 项</span>
@@ -104,30 +105,31 @@ const jsonLd = [
               {/* 空状态放在 list 之外：role="list" 的直接子元素只能是 listitem，
                   夹在里面的空状态块会让读屏把 12 条资源读成 12 段无归属文本。 */}
               <div class="ledger-empty" id="empty-state" hidden={resources.length > 0}>
+                <h3>{resources.length === 0 ? '这个站点还没有公开资源' : '没有找到匹配的资源'}</h3>
+                <p>{resources.length === 0
+                  ? '有常用的学习工具或课程？欢迎推荐。收录说明里可以查看费用与使用条件的核对标准。'
+                  : '试试更短的关键词，或清除筛选条件，查看全部资源。'}</p>
+                <div class="ledger-empty__actions">
                   {resources.length === 0
-                    ? <>
-                        <h3>这个站点还没有公开资源</h3>
-                        <p>维护者发布内容后会出现在这里。现在可以先读收录标准，确认费用与使用条件该怎么写。</p>
-                        <ol class="ledger-empty__steps">
-                          <li><b>01</b>阅读收录说明，确认费用与资格怎么写。</li>
-                          <li><b>02</b>提交想看的资源，维护者评估后入库。</li>
-                          <li><b>03</b>资源发布后，这里会出现分类、目录与搜索。</li>
-                        </ol>
-                        <div class="ledger-empty__actions">
-                          <a class="ledger-btn ledger-btn--primary" href="/about/">了解收录标准</a>
-                          <a class="ledger-btn" href="/feedback/">推荐一个资源</a>
-                        </div>
-                      </>
-                    : <>
-                        <h3>没有找到匹配的资源</h3>
-                        <p>换一个用途关键词，或清除分类、类型与平台限制再试试。</p>
-                        <div class="ledger-empty__actions">
-                          <button class="ledger-btn ledger-btn--primary" type="button" id="empty-reset">查看全部资源</button>
-                          <a class="ledger-btn" href="/feedback/">推荐一个资源</a>
-                        </div>
-                      </>}
+                    ? <a class="ledger-btn ledger-btn--primary" href="/about/">了解收录标准</a>
+                    : <button class="ledger-btn ledger-btn--primary" type="button" id="empty-reset">查看全部资源</button>}
+                  <a class="ledger-btn" href="/feedback/">推荐一个资源</a>
                 </div>
+              </div>
             </div>
+
+            {resources.length > 0 && (
+              <div class="ledger-next">
+                <div>
+                  <strong>还想多看几项？</strong>
+                  <p>也欢迎推荐你常用的工具或课程。</p>
+                </div>
+                <div class="ledger-next__actions">
+                  <button class="ledger-btn" type="button" id="few-reset" hidden>查看全部资源</button>
+                  <a class="ledger-btn" href="/feedback/">推荐一个资源</a>
+                </div>
+              </div>
+            )}
 
             {promotionSponsor && <SponsorSlot sponsor={promotionSponsor} variant="catalog" />}
 

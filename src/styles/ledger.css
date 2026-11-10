@@ -120,7 +120,7 @@ html:not(.js-ready) [data-featured-strip] {
   font-size: 13px;
   text-align: left;
   cursor: pointer;
-  transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
 }
 .ledger-nav button:hover {
   background: var(--surface-2);
@@ -144,17 +144,6 @@ html:not(.js-ready) [data-featured-strip] {
 .ledger-nav.is-js button[aria-pressed="true"] {
   background: none;
 }
-.ledger-nav.is-js button[aria-pressed="true"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
 .ledger-rail__note {
   display: grid;
   gap: 6px;
@@ -207,11 +196,12 @@ html:not(.js-ready) [data-featured-strip] {
   border: 1px solid var(--ink-4);
   border-radius: var(--r-sm);
   background: var(--surface);
-  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease);
 }
-.ledger-search:focus-within {
-  border-color: var(--ink-3);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+.ledger-search:has(input:focus) {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .ledger-search svg {
   flex: none;
@@ -234,6 +224,13 @@ html:not(.js-ready) [data-featured-strip] {
 }
 .ledger-search input::placeholder {
   color: var(--ink-3);
+}
+.ledger-search:has(input:focus) input:focus-visible {
+  outline: none;
+}
+.ledger-search input::selection {
+  background: var(--accent);
+  color: #fff;
 }
 .ledger-search button {
   flex: none;
@@ -539,6 +536,16 @@ html:not(.js-ready) [data-featured-strip] {
   font: 500 11.5px/1.4 var(--font-ui);
   letter-spacing: 0;
 }
+.ledger-catalog[data-density="empty"] .ledger-thead {
+  display: none;
+}
+.ledger-catalog[data-density="few"] .ledger-row__summary {
+  padding-block: 14px;
+}
+.ledger-catalog[data-density="few"] .ledger-row__summary-text {
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
 
 .ledger-row {
   border-bottom: 1px solid var(--line);
@@ -799,6 +806,7 @@ html:not(.js-ready) [data-featured-strip] {
 .ledger-empty {
   padding: var(--s8) var(--s5);
   text-align: center;
+  background: var(--surface-2);
   border-bottom: 1px solid var(--line);
 }
 .ledger-empty h3 {
@@ -813,33 +821,42 @@ html:not(.js-ready) [data-featured-strip] {
   font-size: 13px;
   line-height: 1.8;
 }
-.ledger-empty__steps {
-  display: grid;
-  gap: var(--s2);
-  max-width: 46ch;
-  margin: var(--s5) auto 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-2);
-  font-size: 12.5px;
-  line-height: 1.7;
-  text-align: left;
-}
-.ledger-empty__steps li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: var(--s2);
-}
-.ledger-empty__steps b {
-  color: var(--ink-3);
-  font: 400 11.5px/1.8 var(--font-mono);
-}
 .ledger-empty__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--s2) var(--s3);
   margin-top: var(--s5);
+}
+
+/* 少量结果可以多读两行摘要，读完后继续找或推荐资源。 */
+.ledger-next {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  margin-block: var(--s3) var(--s4);
+  padding: var(--s3) var(--s4);
+  border-inline-start: 2px solid var(--accent-line);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.ledger-catalog[data-density="few"] .ledger-next {
+  display: flex;
+}
+.ledger-next p {
+  color: var(--ink-2);
+}
+.ledger-next__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+@media (pointer: coarse) {
+  :is(.ledger-empty__actions, .ledger-next__actions) .ledger-btn {
+    min-height: 44px;
+  }
 }
 
 /* ---------------- 放大文字阅读（02 §1.11 / 09 组件验收 4） ---------------- */
@@ -890,9 +907,6 @@ html:not(.js-ready) [data-featured-strip] {
   .ledger-nav.is-js button[aria-pressed="true"] {
     background: var(--accent-quiet);
     border-color: var(--accent-line);
-  }
-  .ledger-nav.is-js button[aria-pressed="true"]::before {
-    display: none;
   }
   .ledger-nav button b {
     margin-left: 4px;
@@ -1077,9 +1091,6 @@ html:not(.js-ready) [data-featured-strip] {
   .ledger-body {
     padding: 14px var(--s4) var(--s9);
   }
-  .ledger-intro {
-    padding-bottom: var(--s3);
-  }
   .ledger-intro h1 {
     font-size: clamp(25px, 8vw, 30px);
   }
@@ -1216,7 +1227,7 @@ html:not(.js-ready) [data-featured-strip] {
   .ledger-intro > :is(h1, p) {
     animation: ledger-intro-in 180ms var(--ease);
   }
-  .ledger :is(.ledger-nav button, .ledger-search button, .ledger-category-jump, .ledger-btn):active {
+  .ledger :is(.ledger-search button, .ledger-category-jump, .ledger-btn):active {
     transform: translateY(1px) scale(0.99);
   }
 }

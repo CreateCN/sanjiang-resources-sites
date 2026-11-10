@@ -38,28 +38,41 @@ test("手机和桌面实际加载响应式 WebP，原图回退地址保留", asy
 });
 
 test("首页、搜索、分类、空结果及可分享网址", async () => {
-  const page = await browser.newPage();
+  const page = await browser.newPage({ viewport: { width: 1133, height: 903 } });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(base);
+  const catalog = page.locator("#catalog");
+  assert.equal(await catalog.getAttribute("data-density"), "full");
   assert.equal(
     await page.locator("[data-resource]:visible").count(),
     resources.length,
   );
   await page.locator("#search").fill("Python");
   assert.equal(await page.locator("[data-resource]:visible").count(), 1);
+  assert.equal(await catalog.getAttribute("data-density"), "few");
+  assert.ok(await catalog.getByRole("button", { name: "查看全部资源" }).isVisible());
   assert.equal(new URL(page.url()).searchParams.get("q"), "Python");
   await page.reload();
   assert.equal(await page.locator("#search").inputValue(), "Python");
   assert.equal(await page.locator("[data-resource]:visible").count(), 1);
   await page.locator("#search").fill("没有这个资源xyz");
   assert.ok(await page.locator("#empty-state").isVisible());
+  assert.equal(await catalog.getAttribute("data-density"), "empty");
+  assert.ok(await page.locator(".ledger-thead").isHidden());
   await page.locator("#reset-search").click();
   assert.equal(
     await page.locator("[data-resource]:visible").count(),
     resources.length,
   );
   await page.locator('.filter-button[data-category="design"]').click();
+  await page.waitForFunction(() => {
+    const gap = document.querySelector("#directory-title").getBoundingClientRect().top
+      - document.querySelector(".ledger-toolbar").getBoundingClientRect().bottom;
+    const firstCategory = document.querySelector('#ledger-nav [data-category="all"]');
+    return gap >= 15 && gap <= 18 && firstCategory.getBoundingClientRect().top >= 0;
+  });
+  assert.equal(await catalog.getAttribute("data-density"), "few");
   assert.equal(
     await page.locator("[data-resource]:visible").count(),
     resources.filter((r) => r.category === "design").length,
@@ -95,6 +108,70 @@ test("顶部导航返回资源首页后可继续切换，目录深链仍可定�
     await page.waitForFunction(() => document.querySelector("#catalog")?.matches(":target") && scrollY > 0);
   } finally {
     await page.close();
+  }
+});
+test("跨页导航等宽，切到短列表时侧栏和目录标题保持原位", async () => {
+  const page = await browser.newPage({ viewport: { width: 1133, height: 903 } });
+  try {
+    const navPositions = () => page.locator(".portal-header nav > a").evaluateAll((links) =>
+      links.map((link) => {
+        const { x, width } = link.getBoundingClientRect();
+        return [x, width];
+      }),
+    );
+    await page.goto(`${base}/guides/`);
+    const guide = await navPositions();
+    assert.equal(new Set(guide.map(([, width]) => width)).size, 1);
+    await page.goto(base);
+    assert.deepEqual(await navPositions(), guide);
+
+    await page.locator('#ledger-nav [data-category="all"]').click();
+    await page.waitForFunction(() => {
+      const gap = document.querySelector("#directory-title").getBoundingClientRect().top
+        - document.querySelector(".ledger-toolbar").getBoundingClientRect().bottom;
+      return gap >= 15 && gap <= 18;
+    });
+    const writing = page.locator('#ledger-nav [data-category="writing"]');
+    const titleTop = await page.locator("#directory-title").evaluate((title) => title.getBoundingClientRect().top);
+    await writing.evaluate((button) => {
+      button.addEventListener("click", () => {
+        const rail = button.closest(".ledger-rail");
+        const title = document.querySelector("#directory-title");
+        const positions = [];
+        function sample() {
+          positions.push([rail.getBoundingClientRect().top, title.getBoundingClientRect().top]);
+          if (positions.length < 16) requestAnimationFrame(sample);
+          else button.dataset.catalogPositions = JSON.stringify(positions);
+        }
+        requestAnimationFrame(sample);
+      }, { capture: true, once: true });
+    });
+    await writing.click();
+    await page.waitForFunction(() => document.querySelector('[data-catalog-positions]'));
+    const positions = JSON.parse(await writing.getAttribute("data-catalog-positions"));
+    assert.ok(positions.every(([rail, title]) => Math.abs(rail) < 1 && Math.abs(title - titleTop) < 2), JSON.stringify(positions));
+  } finally {
+    await page.close();
+  }
+});
+test("公开页断网时显示独立恢复页，恢复网络后可重新加载", async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  try {
+    await page.goto(base);
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    await context.setOffline(true);
+    const url = `${base}/guides/`;
+    const response = await page.goto(url);
+    assert.equal(response.status(), 503);
+    assert.equal(page.url(), url);
+    assert.ok(await page.getByRole("heading", { name: "页面暂时无法加载" }).isVisible());
+    await context.setOffline(false);
+    await page.getByRole("link", { name: "重新加载" }).click();
+    await page.getByRole("heading", { name: "使用指南", exact: true }).waitFor();
+    assert.equal(page.url(), url);
+  } finally {
+    await context.close();
   }
 });
 test("公开页包含 canonical、OG 与时效说明", async () => {

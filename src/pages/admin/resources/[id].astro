@@ -90,11 +90,9 @@ const valueOf = (key: string) => { const value = (resource as unknown as Record<
 <style>
   .media-upload { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .media-upload input[type=file] { max-width: 320px; }
-  .media-status { flex-basis: 100%; color: #52675d; font-size: 14px; }
+  .media-status { flex-basis: 100%; color: var(--ink-2); font-size: 14px; }
   .media-status:empty { display: none; }
-  .media-preview img { max-width: 100%; height: auto; border: 1px solid #e6ebe3; }
-  /* .field 的 display:flex 会覆盖 UA 的 [hidden]，必须显式关掉。 */
-  #scope-institutions-field[hidden] { display: none; }
+  .media-preview img { max-width: 100%; height: auto; border: 1px solid var(--line); }
 </style>
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-resource-editor]');

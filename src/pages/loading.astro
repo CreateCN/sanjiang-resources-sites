@@ -1,0 +1,16 @@
+---
+import LoadingNotice from '../components/LoadingNotice.astro';
+export const prerender = true;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>页面加载提示 · 三匠资源站</title>
+  </head>
+  <body class="navigation-loading-page">
+    <LoadingNotice />
+  </body>
+</html>

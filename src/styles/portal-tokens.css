@@ -1,0 +1,52 @@
+/* 前台与管理工作台共用的颜色、排版、间距与动效刻度。 */
+:root {
+  --accent: var(--portal-green, #245c42);
+  --accent-hover: var(--portal-green-dark, #183e2d);
+  --accent-quiet: color-mix(in srgb, var(--accent) 7%, #ffffff);
+  --accent-line: color-mix(in srgb, var(--accent) 22%, #ffffff);
+
+  --paper: #fcfcfb;
+  --surface: #ffffff;
+  --surface-2: #f7f7f4;
+  --surface-3: #f1f1ed;
+  --line: #e7e6e1;
+  --line-strong: #d5d4ce;
+
+  --ink: #17181a;
+  --ink-2: #4b4c50;
+  --ink-3: #6b6d71;
+  --ink-4: #86878b;
+
+  --ok: #2f6b4f;
+  --warn-ink: #7d5410;
+  --warn-bg: #faf3e4;
+  --warn-line: #ecdcbb;
+
+  --font-ui: "Inter", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --s9: 56px;
+  --s10: 72px;
+  --s11: 96px;
+
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --shadow-1: 0 1px 1px rgba(23, 24, 26, 0.04);
+  --shadow-2: 0 12px 32px -20px rgba(23, 24, 26, 0.28);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --t-fast: 120ms;
+  --t-base: 180ms;
+}

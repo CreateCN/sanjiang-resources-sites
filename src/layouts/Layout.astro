@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import CommitVersion from '../components/CommitVersion.astro';
+import LoadingNotice from '../components/LoadingNotice.astro';
 import { UPSTREAM, deriveThemeTokens } from '../lib/site-config';
 import { getPublicSiteConfig, getBrandAssets, getSiteOrigin } from '../server/site-config';
 import { isDemoContent } from '../server/demo';
@@ -89,7 +90,12 @@ const demo = isDemoContent();
         </div>
       </div>
     </footer>
+    <dialog id="navigation-loading" class="navigation-loading-dialog" aria-labelledby="navigation-loading-title">
+      <LoadingNotice waiting siteName={site.name} />
+    </dialog>
     <script>
+      import '../scripts/navigation-loading';
+
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }

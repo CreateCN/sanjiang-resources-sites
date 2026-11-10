@@ -1,0 +1,124 @@
+---
+interface Props { waiting?: boolean; siteName?: string; }
+const { waiting = false, siteName = '三匠资源站' } = Astro.props;
+const Heading = waiting ? 'h2' : 'h1';
+---
+<section class="loading-notice">
+  <p class="loading-notice__label">{siteName}</p>
+  <Heading id="navigation-loading-title">{waiting ? '正在打开页面' : '页面暂时无法加载'}</Heading>
+  <p class="loading-notice__message">
+    {waiting ? '连接比平时慢，请稍候。' : '连接超时，或服务器暂时无法响应。请检查网络后重试。'}
+  </p>
+  {waiting && <span class="loading-notice__progress" aria-hidden="true"></span>}
+  <div class="loading-notice__actions">
+    {waiting
+      ? <button type="button" data-cancel-navigation autofocus>停止等待</button>
+      : <><a class="loading-notice__retry" href="">重新加载</a><a href="/">返回首页</a></>}
+  </div>
+</section>
+<style is:inline>
+  .navigation-loading-page, .navigation-loading-dialog {
+    background: #f7f9f5;
+    background: var(--portal-paper, #f7f9f5);
+    color: #182322;
+    font: 15px/1.65 "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .navigation-loading-page {
+    margin: 0;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+  }
+  .navigation-loading-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .navigation-loading-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+  .loading-notice {
+    box-sizing: border-box;
+    width: min(100% - 32px, 430px);
+    padding: clamp(20px, 5vw, 34px);
+    background: #fff;
+    border: 1px solid #dce4dc;
+    border-top: 3px solid var(--portal-green, #245c42);
+  }
+  .loading-notice__label {
+    margin: 0 0 10px;
+    color: var(--portal-green, #245c42);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .loading-notice :is(h1, h2) {
+    margin: 0;
+    font-size: clamp(23px, 5vw, 30px);
+    line-height: 1.3;
+  }
+  .loading-notice__message {
+    margin: 10px 0 0;
+    color: #495950;
+  }
+  .loading-notice__progress {
+    display: block;
+    position: relative;
+    width: 70px;
+    height: 3px;
+    margin-top: 18px;
+    background: #e1e9e2;
+    overflow: hidden;
+  }
+  .loading-notice__progress::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 24px;
+    background: var(--portal-green, #245c42);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .loading-notice__progress::after {
+      animation: navigation-progress 1.1s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes navigation-progress {
+    to { transform: translateX(46px); }
+  }
+  .loading-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .loading-notice__actions :is(a, button) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #77857b;
+    border-radius: 4px;
+    background: #fff;
+    color: #245c42;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .loading-notice__actions .loading-notice__retry {
+    border-color: #245c42;
+    background: #245c42;
+    color: #fff;
+  }
+  .loading-notice__actions :focus-visible {
+    outline: 2px solid #245c42;
+    outline-offset: 2px;
+  }
+</style>

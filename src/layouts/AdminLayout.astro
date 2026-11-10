@@ -5,24 +5,98 @@ import { noticeBoard } from '../lib/notices';
 import { deriveThemeTokens } from '../lib/site-config';
 import { getPublicSiteConfig, getBrandAssets } from '../server/site-config';
 import CommitVersion from '../components/CommitVersion.astro';
+import AdminNavigation from '../components/AdminNavigation.astro';
 interface Props { title: string; session?: Session; }
 const { title, session } = Astro.props;
 const site = getPublicSiteConfig();
 const assets = getBrandAssets();
 const theme = deriveThemeTokens(site.accentColor);
-const themeStyle = `--green:${theme.accent};--green-hover:${theme.accentHover};--surface:${theme.soft}`;
+const themeStyle = `--portal-green:${theme.accent};--portal-green-dark:${theme.accentHover};--portal-soft:${theme.soft};--portal-softest:${theme.softest}`;
 // Astro 对 <title> 的表达式边界会拆开相邻静态文本，先拼成单个字符串再输出。
 const pageTitle = `${title} · ${site.name}管理`;
 const path = Astro.url.pathname;
 const notices = session ? noticeBoard() : undefined;
+const isAdmin = session?.user.role === 'admin';
+const brandMark = [...site.name.trim()][0] ?? '书';
 Astro.response.headers.set('Cache-Control', 'no-store');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-const links = [{url:'/admin/',name:'工作概览'}, {url:'/admin/notices/',name:`公告${notices && notices.count > 0 ? ` (${notices.count})` : ''}`}, {url:'/admin/resources/',name:'资源管理'}, {url:'/admin/guides/',name:'指南管理'}, {url:'/admin/reviews/',name:'复核队列'}, {url:'/admin/reports/',name:'反馈处理'}, {url:'/admin/security/',name:'账户安全'}, ...(session?.user.role === 'admin' ? [{url:'/admin/metrics/',name:'数据概览'}, {url:'/admin/maintenance/',name:'维护状态'}, {url:'/admin/settings/',name:'站点与首页'}, {url:'/admin/media/',name:'媒体库'}, {url:'/admin/sponsors/',name:'赞助位'}, {url:'/admin/import/',name:'导入导出'}, {url:'/admin/categories/',name:'分类管理'}, {url:'/admin/users/',name:'人员与权限'}, {url:'/admin/trash/',name:'回收站'}, {url:'/admin/audit/',name:'操作记录'}] : [])];
+const groups = [
+  { title: '工作台', links: [
+    { url: '/admin/', name: '工作概览' },
+    { url: '/admin/notices/', name: `公告${notices && notices.count > 0 ? ` (${notices.count})` : ''}` },
+    ...(isAdmin ? [{ url: '/admin/metrics/', name: '数据概览' }] : []),
+  ] },
+  { title: '内容维护', links: [
+    { url: '/admin/resources/', name: '资源管理' },
+    { url: '/admin/guides/', name: '指南管理' },
+    { url: '/admin/reviews/', name: '复核队列' },
+    { url: '/admin/reports/', name: '反馈处理' },
+    ...(isAdmin ? [
+      { url: '/admin/media/', name: '媒体库' },
+      { url: '/admin/categories/', name: '分类管理' },
+      { url: '/admin/sponsors/', name: '赞助位' },
+      { url: '/admin/import/', name: '导入导出' },
+      { url: '/admin/trash/', name: '回收站' },
+    ] : []),
+  ] },
+  { title: '站点与账户', links: [
+    { url: '/admin/security/', name: '账户安全' },
+    ...(isAdmin ? [
+      { url: '/admin/settings/', name: '站点与首页' },
+      { url: '/admin/maintenance/', name: '维护状态' },
+      { url: '/admin/users/', name: '人员与权限' },
+      { url: '/admin/audit/', name: '操作记录' },
+    ] : []),
+  ] },
+].map(({ title, links }) => ({
+  title,
+  links: links.map((link) => ({ ...link, current: link.url === '/admin/' ? path === link.url : path.startsWith(link.url) })),
+}));
+const currentSection = groups.flatMap((group) => group.links).find((link) => link.current)?.name ?? title;
 ---
-<!doctype html><html lang="zh-CN" style={themeStyle}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content={site.accentColor}/><title>{pageTitle}</title><link rel="icon" type={assets.faviconType} href={assets.faviconUrl}/></head><body>
+<!doctype html>
+<html lang="zh-CN" style={themeStyle}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content={site.accentColor} />
+  <title>{pageTitle}</title>
+  <link rel="icon" type={assets.faviconType} href={assets.faviconUrl} />
+</head>
+<body>
 <a href="#admin-main" class="skip">跳到主要内容</a>
-<header class="admin-header"><a class="admin-brand" href="/admin/">{site.name} <span>管理工作台</span></a><div><a href="/admin/notices/" class="notice-bell">公告{notices && notices.count > 0 ? ` · ${notices.count}` : ''}</a><a href="/" target="_blank" rel="noopener noreferrer">查看前台 ↗</a>{session && <form action="/api/logout/" method="post"><input type="hidden" name="csrf" value={session.csrfToken}/><button>退出登录</button></form>}</div></header>
-<div class:list={['admin-shell', { 'no-sidebar': !session }]}>{session && <aside class="admin-sidebar"><div class="account"><strong>{session.user.username}</strong><span>{session.user.role === 'admin' ? '管理员' : '内容编辑者'}</span></div><nav aria-label="后台导航">{links.map((link) => <a href={link.url} aria-current={(link.url === '/admin/' ? path === link.url : path.startsWith(link.url)) ? 'page' : undefined}>{link.name}</a>)}</nav><p class="sidebar-note">草稿不会自动公开。<br/>发布与权限变更仅限管理员。</p></aside>}<main id="admin-main"><div class="admin-title"><h1>{title}</h1>{session && <span class="role-label">{session.user.role === 'admin' ? '发布与管理权限' : '草稿编辑与反馈处理'}</span>}</div><slot/></main></div>
+<header class="admin-header">
+  <a class="admin-brand" href="/admin/">
+    {assets.logoUrl
+      ? <img class="admin-brand__logo" src={assets.logoUrl} alt="" width="32" height="32" />
+      : <span class="admin-brand__mark" aria-hidden="true">{brandMark}</span>}
+    <span class="admin-brand__text"><strong>{site.name}</strong><span>管理工作台</span></span>
+  </a>
+  <div class="admin-header__actions">
+    {session && <a href="/admin/notices/" class="notice-bell">公告{notices && notices.count > 0 ? ` · ${notices.count}` : ''}</a>}
+    <a href="/" target="_blank" rel="noopener noreferrer">查看前台 <span aria-hidden="true">↗</span></a>
+    {session && <form action="/api/logout/" method="post">
+      <input type="hidden" name="csrf" value={session.csrfToken} />
+      <button class="secondary" type="submit">退出登录</button>
+    </form>}
+  </div>
+</header>
+<div class:list={['admin-shell', { 'no-sidebar': !session }]}>
+  {session && <aside class="admin-sidebar" aria-label="管理导航">
+    <div class="account"><strong>{session.user.username}</strong><span>{isAdmin ? '管理员' : '内容编辑者'}</span></div>
+    <div class="admin-nav-desktop"><AdminNavigation groups={groups} /></div>
+    <details class="admin-nav-mobile">
+      <summary><span>后台导航</span><strong>{currentSection}</strong><span aria-hidden="true" class="admin-nav-mobile__chevron">›</span></summary>
+      <AdminNavigation groups={groups} />
+    </details>
+    <p class="sidebar-note">草稿不会自动公开。<br />发布与权限变更仅限管理员。</p>
+  </aside>}
+  <main id="admin-main" tabindex="-1">
+    <div class="admin-title"><h1>{title}</h1>{session && <span class="role-label">{isAdmin ? '发布与管理权限' : '草稿编辑与反馈处理'}</span>}</div>
+    <slot />
+  </main>
+</div>
 <script>
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-admin-form]')) {
     form.addEventListener('submit', async (event) => {
@@ -34,12 +108,13 @@ const links = [{url:'/admin/',name:'工作概览'}, {url:'/admin/notices/',name:
       const controls = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement>('input:not([type=hidden]),textarea,select,button')].filter((control) => !control.disabled);
       // A control named "action" shadows the native form.action property.
       const endpoint = form.getAttribute('action') ?? '';
+      const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
       try {
         const body = new FormData(form);
-        const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
         if (submitter?.name) body.append(submitter.name, submitter.value);
         // Keep the submitted snapshot stable until success or error is known.
         for (const control of controls) control.disabled = true;
+        submitter?.setAttribute('aria-busy', 'true');
         const response = await fetch(endpoint, {method:'POST',body,headers:{Accept:'application/json'}});
         if (response.redirected && response.ok) { form.dispatchEvent(new Event('draft-saved')); window.location.assign(response.url); return; }
         const result = await response.json().catch(() => ({}));
@@ -47,14 +122,13 @@ const links = [{url:'/admin/',name:'工作概览'}, {url:'/admin/notices/',name:
         form.dispatchEvent(new Event('draft-saved'));
         window.location.reload();
       } catch (error) { if (status) status.textContent = error instanceof Error ? error.message : '请求失败，页面输入仍保留。'; }
-      finally { for (const control of controls) control.disabled = false; }
+      finally {
+        for (const control of controls) control.disabled = false;
+        submitter?.removeAttribute('aria-busy');
+      }
     });
   }
 </script>
 {site.showProjectAttribution && <footer class="admin-version-footer"><CommitVersion /></footer>}
-<style is:global>
-  /* 强调色自定义后，主按钮 hover 必须跟着派生色走；危险/次要按钮保留各自语义色。 */
-  body button:hover:not(.danger):not(.secondary),
-  body .button:hover:not(.danger):not(.secondary) { background: var(--green-hover); }
-</style>
-</body></html>
+</body>
+</html>

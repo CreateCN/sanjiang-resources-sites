@@ -1,0 +1,16 @@
+---
+interface Props {
+  groups: { title: string; links: { url: string; name: string; current: boolean }[] }[];
+}
+const { groups } = Astro.props;
+---
+<nav class="admin-nav" aria-label="后台导航">
+  {groups.map((group) => (
+    <div class="admin-nav__group">
+      <p class="admin-nav__label">{group.title}</p>
+      {group.links.map((link) => (
+        <a href={link.url} aria-current={link.current ? 'page' : undefined}>{link.name}</a>
+      ))}
+    </div>
+  ))}
+</nav>

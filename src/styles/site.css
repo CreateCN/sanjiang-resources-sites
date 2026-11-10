@@ -1,3 +1,5 @@
+@import "./portal-tokens.css";
+
 :root {
   --portal-paper: #f7f9f5;
   --portal-white: #ffffff;
@@ -20,6 +22,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--portal-scroll-padding);
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
@@ -203,10 +206,12 @@ a:hover {
   margin-top: 3px;
 }
 .portal-header nav {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 5em;
   flex: none;
   align-items: center;
-  gap: clamp(12px, 2.5vw, 24px);
+  gap: clamp(8px, 1.5vw, 16px);
   font-size: 13px;
 }
 .portal-header nav > a {
@@ -226,6 +231,8 @@ a:hover {
 .portal-nav__line {
   position: absolute;
   inset: auto 0 -2px;
+  width: 2em;
+  margin-inline: auto;
   height: 2px;
   background: var(--accent);
   pointer-events: none;
@@ -1050,6 +1057,7 @@ a:hover {
     font-size: 15px;
   }
   .portal-header nav {
+    grid-auto-columns: 38px;
     gap: 2px;
   }
   .portal-header nav > a {
@@ -1439,65 +1447,6 @@ a:hover {
 .portal-footer-legal{flex-basis:100%;margin-top:14px;padding-top:14px;border-top:1px solid #d3ddd0;line-height:1.9}
 .portal-footer-legal a{text-decoration:underline;text-underline-offset:3px;color:var(--portal-green)}
 .portal-footer-legal a:hover{color:var(--portal-green-dark)}
-
-/* ==========================================================================
-   中性面与文本 tokens（04 实施计划 C7 / 02 设计系统 §1）
-   --------------------------------------------------------------------------
-   与旧 --portal-* 并存：后台 admin.css 仍在读 --portal-soft / --portal-green，
-   这里只新增语义 token，并把前台"纸色 / 正文色 / 焦点环 / 页头"切到新 token。
-   强调色不在本文件写死，--accent 只转述服务端注入的 --portal-green。
-   ========================================================================== */
-:root {
-  --accent: var(--portal-green);
-  --accent-hover: var(--portal-green-dark);
-  --accent-quiet: color-mix(in srgb, var(--accent) 7%, #ffffff);
-  --accent-line: color-mix(in srgb, var(--accent) 22%, #ffffff);
-
-  --paper: #fcfcfb;
-  --surface: #ffffff;
-  --surface-2: #f7f7f4;
-  --surface-3: #f1f1ed;
-  --line: #e7e6e1;
-  --line-strong: #d5d4ce;
-
-  --ink: #17181a;
-  --ink-2: #4b4c50;
-  --ink-3: #6b6d71;
-  --ink-4: #86878b;
-
-  --ok: #2f6b4f;
-  --warn-ink: #7d5410;
-  --warn-bg: #faf3e4;
-  --warn-line: #ecdcbb;
-
-  --font-ui: "Inter", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
-    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 20px;
-  --s6: 24px;
-  --s7: 32px;
-  --s8: 40px;
-  --s9: 56px;
-  --s10: 72px;
-  --s11: 96px;
-
-  --r-xs: 3px;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
-
-  --shadow-1: 0 1px 1px rgba(23, 24, 26, 0.04);
-  --shadow-2: 0 12px 32px -20px rgba(23, 24, 26, 0.28);
-
-  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
-  --t-fast: 120ms;
-  --t-base: 180ms;
-}
 
 body {
   background: var(--paper);

@@ -89,6 +89,29 @@ test('未登录后台被重定向，登录后进入工作台', async () => {
   await page.close();
 });
 
+test('手机后台导航可展开，资源列表可按分类查找并直接打开编辑', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await login(page, 'rootadmin', 'root-password-123');
+    const menu = page.locator('.admin-nav-mobile');
+    assert.equal(await menu.getAttribute('open'), null);
+    await menu.locator('summary').press('Enter');
+    await page.getByRole('navigation', { name: '后台导航' }).getByRole('link', { name: '资源管理' }).click();
+    await page.waitForURL(`${base}/admin/resources/`);
+    assert.equal(await menu.getAttribute('open'), null);
+    const filter = page.locator('#resource-filter');
+    await filter.fill('无匹配测试');
+    assert.ok(await page.getByText('没有找到匹配的资源。', { exact: false }).isVisible());
+    await filter.fill('写作阅读');
+    const table = page.getByRole('region', { name: '资源列表' });
+    await table.getByRole('link', { name: 'Zotero 文献管理', exact: true }).click();
+    await page.waitForURL(`${base}/admin/resources/zotero/`);
+    assert.match(await page.locator('h1').textContent(), /Zotero 文献管理/);
+  } finally {
+    await page.close();
+  }
+});
+
 test('管理员保存草稿后前台不可见，发布后可见，撤回后消失', async () => {
   const page = await browser.newPage();
   page.on('dialog', (dialog) => dialog.accept());
