@@ -1,0 +1,2218 @@
+{
+ "before": "reports/ui-audit/gap-closeout/g7",
+ "after": "reports/ui-audit/gap-closeout/g2",
+ "metrics": [
+  {
+   "key": "home@375",
+   "height": [
+    2799,
+    2799,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    31585,
+    32751,
+    1166
+   ],
+   "deadPct": [
+    21,
+    20.2
+   ],
+   "deadRules": [
+    76,
+    76
+   ],
+   "totalRules": [
+    362,
+    377
+   ],
+   "home": {
+    "fullyVisibleRows": [
+     1,
+     1
+    ],
+    "firstRowTop": [
+     546,
+     546
+    ],
+    "sponsors": [
+     [
+      {
+       "cls": "sponsor-slot sponsor-sidebar",
+       "height": 48,
+       "top": 130
+      },
+      {
+       "cls": "sponsor-slot sponsor-catalog",
+       "height": 188,
+       "top": 2016
+      }
+     ],
+     [
+      {
+       "cls": "sponsor-slot sponsor-sidebar",
+       "height": 48,
+       "top": 130
+      },
+      {
+       "cls": "sponsor-slot sponsor-catalog",
+       "height": 188,
+       "top": 2016
+      }
+     ]
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "key": "resource-detail@375",
+   "height": [
+    3104,
+    3104,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    46.4,
+    46.4
+   ],
+   "deadRules": [
+    172,
+    172
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "guides-list@375",
+   "height": [
+    1096,
+    1096,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    67.1,
+    67.1
+   ],
+   "deadRules": [
+    249,
+    249
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "guide-article@375",
+   "height": [
+    2811,
+    2811,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    59.8,
+    59.8
+   ],
+   "deadRules": [
+    222,
+    222
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "scenario@375",
+   "height": [
+    1654,
+    1654,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    63.9,
+    63.9
+   ],
+   "deadRules": [
+    237,
+    237
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "about@375",
+   "height": [
+    5296,
+    5296,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    53.4,
+    53.4
+   ],
+   "deadRules": [
+    198,
+    198
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "updates@375",
+   "height": [
+    1114,
+    1114,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    66.8,
+    66.8
+   ],
+   "deadRules": [
+    248,
+    248
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "feedback@375",
+   "height": [
+    1680,
+    1680,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    58,
+    58
+   ],
+   "deadRules": [
+    215,
+    215
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "not-found@375",
+   "height": [
+    1222,
+    1222,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    64.4,
+    64.4
+   ],
+   "deadRules": [
+    239,
+    239
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "key": "admin-login@375",
+   "height": [
+    859,
+    859,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    14742,
+    14742,
+    0
+   ],
+   "deadPct": [
+    60.6,
+    60.6
+   ],
+   "deadRules": [
+    103,
+    103
+   ],
+   "totalRules": [
+    170,
+    170
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "home@768",
+   "height": [
+    2062,
+    2062,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    31585,
+    32751,
+    1166
+   ],
+   "deadPct": [
+    21,
+    20.2
+   ],
+   "deadRules": [
+    76,
+    76
+   ],
+   "totalRules": [
+    362,
+    377
+   ],
+   "home": {
+    "fullyVisibleRows": [
+     5,
+     5
+    ],
+    "firstRowTop": [
+     546,
+     546
+    ],
+    "sponsors": [
+     [
+      {
+       "cls": "sponsor-slot sponsor-sidebar",
+       "height": 48,
+       "top": 119
+      },
+      {
+       "cls": "sponsor-slot sponsor-catalog",
+       "height": 188,
+       "top": 1497
+      }
+     ],
+     [
+      {
+       "cls": "sponsor-slot sponsor-sidebar",
+       "height": 48,
+       "top": 119
+      },
+      {
+       "cls": "sponsor-slot sponsor-catalog",
+       "height": 188,
+       "top": 1497
+      }
+     ]
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "key": "resource-detail@768",
+   "height": [
+    2829,
+    2829,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    46.4,
+    46.4
+   ],
+   "deadRules": [
+    172,
+    172
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "guides-list@768",
+   "height": [
+    1024,
+    1024,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    67.1,
+    67.1
+   ],
+   "deadRules": [
+    249,
+    249
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "guide-article@768",
+   "height": [
+    2204,
+    2204,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    59.8,
+    59.8
+   ],
+   "deadRules": [
+    222,
+    222
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "scenario@768",
+   "height": [
+    1296,
+    1296,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    63.9,
+    63.9
+   ],
+   "deadRules": [
+    237,
+    237
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "about@768",
+   "height": [
+    3383,
+    3383,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    53.4,
+    53.4
+   ],
+   "deadRules": [
+    198,
+    198
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "updates@768",
+   "height": [
+    1024,
+    1024,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    66.8,
+    66.8
+   ],
+   "deadRules": [
+    248,
+    248
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "feedback@768",
+   "height": [
+    1391,
+    1391,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    58,
+    58
+   ],
+   "deadRules": [
+    215,
+    215
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "not-found@768",
+   "height": [
+    1024,
+    1024,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    64.4,
+    64.4
+   ],
+   "deadRules": [
+    239,
+    239
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "key": "admin-login@768",
+   "height": [
+    1071,
+    1071,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    14742,
+    14742,
+    0
+   ],
+   "deadPct": [
+    60.6,
+    60.6
+   ],
+   "deadRules": [
+    103,
+    103
+   ],
+   "totalRules": [
+    170,
+    170
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "home@1440",
+   "height": [
+    1707,
+    1339,
+    -368
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    31585,
+    32751,
+    1166
+   ],
+   "deadPct": [
+    21,
+    20.2
+   ],
+   "deadRules": [
+    76,
+    76
+   ],
+   "totalRules": [
+    362,
+    377
+   ],
+   "home": {
+    "fullyVisibleRows": [
+     7,
+     9
+    ],
+    "firstRowTop": [
+     442,
+     376
+    ],
+    "sponsors": [
+     [
+      {
+       "cls": "sponsor-slot sponsor-sidebar",
+       "height": 227,
+       "top": 653
+      },
+      {
+       "cls": "sponsor-slot sponsor-catalog",
+       "height": 188,
+       "top": 1171
+      }
+     ],
+     [
+      {
+       "cls": "sponsor-slot sponsor-sidebar",
+       "height": 227,
+       "top": 653
+      },
+      {
+       "cls": "sponsor-slot sponsor-catalog",
+       "height": 40,
+       "top": 1017
+      }
+     ]
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "key": "resource-detail@1440",
+   "height": [
+    2672,
+    2672,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    46.4,
+    46.4
+   ],
+   "deadRules": [
+    172,
+    172
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "guides-list@1440",
+   "height": [
+    900,
+    900,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    67.1,
+    67.1
+   ],
+   "deadRules": [
+    249,
+    249
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "guide-article@1440",
+   "height": [
+    2321,
+    2321,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    59.8,
+    59.8
+   ],
+   "deadRules": [
+    222,
+    222
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "scenario@1440",
+   "height": [
+    1304,
+    1304,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    63.9,
+    63.9
+   ],
+   "deadRules": [
+    237,
+    237
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "about@1440",
+   "height": [
+    3567,
+    3567,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    53.4,
+    53.4
+   ],
+   "deadRules": [
+    198,
+    198
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "updates@1440",
+   "height": [
+    932,
+    932,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    66.8,
+    66.8
+   ],
+   "deadRules": [
+    248,
+    248
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "feedback@1440",
+   "height": [
+    1218,
+    1218,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    58,
+    58
+   ],
+   "deadRules": [
+    215,
+    215
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": []
+  },
+  {
+   "key": "not-found@1440",
+   "height": [
+    1038,
+    1038,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    34014,
+    34014,
+    0
+   ],
+   "deadPct": [
+    64.4,
+    64.4
+   ],
+   "deadRules": [
+    239,
+    239
+   ],
+   "totalRules": [
+    371,
+    371
+   ],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "key": "admin-login@1440",
+   "height": [
+    947,
+    947,
+    0
+   ],
+   "overflow": [
+    -15,
+    -15
+   ],
+   "cssRawBytes": [
+    14742,
+    14742,
+    0
+   ],
+   "deadPct": [
+    60.6,
+    60.6
+   ],
+   "deadRules": [
+    103,
+    103
+   ],
+   "totalRules": [
+    170,
+    170
+   ],
+   "consoleErrors": []
+  }
+ ],
+ "styleDiffCount": 87,
+ "styleDiffs": [
+  {
+   "key": "home@1440",
+   "el": "23|body||",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1707.25px",
+     "after": "1339.08px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "45|main||2",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1421.17px",
+     "after": "1053px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "46|div|ledger|2.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1421.17px",
+     "after": "1053px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "47|div|ledger-shell|2.0.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1421.17px",
+     "after": "1053px"
+    },
+    {
+     "prop": "grid-template-rows",
+     "before": "1421.17px",
+     "after": "1053px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "83|div|ledger-main|2.0.0.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1421.17px",
+     "after": "1053px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "84|div|ledger-toolbar|2.0.0.1.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "57px",
+     "after": "49px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "86|label|sr-only|2.0.0.1.0.0.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "27.5px",
+     "after": "23.5px"
+    },
+    {
+     "prop": "bottom",
+     "before": "27.5px",
+     "after": "23.5px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "97|label|sr-only|2.0.0.1.0.2",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "27.5px",
+     "after": "23.5px"
+    },
+    {
+     "prop": "bottom",
+     "before": "27.5px",
+     "after": "23.5px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "104|label|sr-only|2.0.0.1.0.4",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "27.5px",
+     "after": "23.5px"
+    },
+    {
+     "prop": "bottom",
+     "before": "27.5px",
+     "after": "23.5px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "115|div|ledger-body|2.0.0.1.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1364.17px",
+     "after": "1004px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "16px",
+     "after": "12px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "72px",
+     "after": "20px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "116|header|ledger-intro|2.0.0.1.1.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "149.656px",
+     "after": "115.812px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "16px",
+     "after": "8px"
+    },
+    {
+     "prop": "row-gap",
+     "before": "12px",
+     "after": "8px"
+    },
+    {
+     "prop": "column-gap",
+     "before": "12px",
+     "after": "8px"
+    },
+    {
+     "prop": "grid-template-rows",
+     "before": "51.8438px 25.1875px 32.625px",
+     "after": "40.7969px 22.3906px 28.625px"
+    }
+   ],
+   "changedCount": 5
+  },
+  {
+   "key": "home@1440",
+   "el": "117|h1||2.0.0.1.1.0.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "51.8438px",
+     "after": "40.7969px"
+    },
+    {
+     "prop": "font-size",
+     "before": "43.2px",
+     "after": "34px"
+    },
+    {
+     "prop": "line-height",
+     "before": "51.84px",
+     "after": "40.8px"
+    },
+    {
+     "prop": "letter-spacing",
+     "before": "-1.296px",
+     "after": "-1.02px"
+    }
+   ],
+   "changedCount": 4
+  },
+  {
+   "key": "home@1440",
+   "el": "118|p||2.0.0.1.1.0.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "25.1875px",
+     "after": "22.3906px"
+    },
+    {
+     "prop": "line-height",
+     "before": "25.2px",
+     "after": "22.4px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "119|div|ledger-hints|2.0.0.1.1.0.2",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "32.625px",
+     "after": "28.625px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "121|button||2.0.0.1.1.0.2.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "32.625px",
+     "after": "28.625px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "6px",
+     "after": "4px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "6px",
+     "after": "4px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "122|button||2.0.0.1.1.0.2.2",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "32.625px",
+     "after": "28.625px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "6px",
+     "after": "4px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "6px",
+     "after": "4px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "123|button||2.0.0.1.1.0.2.3",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "32.625px",
+     "after": "28.625px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "6px",
+     "after": "4px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "6px",
+     "after": "4px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "124|a|ledger-featured|2.0.0.1.1.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "80px",
+     "after": "72px"
+    },
+    {
+     "prop": "margin-bottom",
+     "before": "16px",
+     "after": "12px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 4
+  },
+  {
+   "key": "home@1440",
+   "el": "138|section|ledger-catalog|2.0.0.1.1.2",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "1030.52px",
+     "after": "772.188px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "139|header|ledger-catalog__header|2.0.0.1.1.2.0",
+   "changed": [
+    {
+     "prop": "margin-bottom",
+     "before": "8px",
+     "after": "4px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "142|div|ledger-table|2.0.0.1.1.2.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "763.25px",
+     "after": "671.25px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "143|div|ledger-thead|2.0.0.1.1.2.1.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "33.0938px",
+     "after": "29.0938px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "8px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "8px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "149|div||2.0.0.1.1.2.1.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "729.156px",
+     "after": "641.156px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "151|summary|ledger-row__summary|2.0.0.1.1.2.1.1.0.0",
+   "changed": [
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "202|details|ledger-row|2.0.0.1.1.2.1.1.1",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "203|summary|ledger-row__summary|2.0.0.1.1.2.1.1.1.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "210|span|portal-sr-only|2.0.0.1.1.2.1.1.1.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "393.859px",
+     "after": "324.016px"
+    },
+    {
+     "prop": "bottom",
+     "before": "1026.31px",
+     "after": "727.984px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "213|span|portal-sr-only|2.0.0.1.1.2.1.1.1.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "403.891px",
+     "after": "334.047px"
+    },
+    {
+     "prop": "bottom",
+     "before": "1016.28px",
+     "after": "717.953px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "216|span|portal-sr-only|2.0.0.1.1.2.1.1.1.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "412.984px",
+     "after": "343.141px"
+    },
+    {
+     "prop": "bottom",
+     "before": "1007.19px",
+     "after": "708.859px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "254|details|ledger-row|2.0.0.1.1.2.1.1.2",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "255|summary|ledger-row__summary|2.0.0.1.1.2.1.1.2.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "262|span|portal-sr-only|2.0.0.1.1.2.1.1.2.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "458.75px",
+     "after": "380.906px"
+    },
+    {
+     "prop": "bottom",
+     "before": "961.422px",
+     "after": "671.094px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "265|span|portal-sr-only|2.0.0.1.1.2.1.1.2.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "468.781px",
+     "after": "390.938px"
+    },
+    {
+     "prop": "bottom",
+     "before": "951.391px",
+     "after": "661.062px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "268|span|portal-sr-only|2.0.0.1.1.2.1.1.2.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "477.875px",
+     "after": "400.031px"
+    },
+    {
+     "prop": "bottom",
+     "before": "942.297px",
+     "after": "651.969px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "306|details|ledger-row|2.0.0.1.1.2.1.1.3",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "307|summary|ledger-row__summary|2.0.0.1.1.2.1.1.3.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "314|span|portal-sr-only|2.0.0.1.1.2.1.1.3.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "523.641px",
+     "after": "437.797px"
+    },
+    {
+     "prop": "bottom",
+     "before": "896.531px",
+     "after": "614.203px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "317|span|portal-sr-only|2.0.0.1.1.2.1.1.3.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "533.672px",
+     "after": "447.828px"
+    },
+    {
+     "prop": "bottom",
+     "before": "886.5px",
+     "after": "604.172px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "320|span|portal-sr-only|2.0.0.1.1.2.1.1.3.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "542.766px",
+     "after": "456.922px"
+    },
+    {
+     "prop": "bottom",
+     "before": "877.406px",
+     "after": "595.078px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "358|details|ledger-row|2.0.0.1.1.2.1.1.4",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "359|summary|ledger-row__summary|2.0.0.1.1.2.1.1.4.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "366|span|portal-sr-only|2.0.0.1.1.2.1.1.4.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "588.531px",
+     "after": "494.688px"
+    },
+    {
+     "prop": "bottom",
+     "before": "831.641px",
+     "after": "557.312px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "369|span|portal-sr-only|2.0.0.1.1.2.1.1.4.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "598.562px",
+     "after": "504.719px"
+    },
+    {
+     "prop": "bottom",
+     "before": "821.609px",
+     "after": "547.281px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "372|span|portal-sr-only|2.0.0.1.1.2.1.1.4.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "607.656px",
+     "after": "513.812px"
+    },
+    {
+     "prop": "bottom",
+     "before": "812.516px",
+     "after": "538.188px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "410|details|ledger-row|2.0.0.1.1.2.1.1.5",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "411|summary|ledger-row__summary|2.0.0.1.1.2.1.1.5.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "418|span|portal-sr-only|2.0.0.1.1.2.1.1.5.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "653.422px",
+     "after": "551.578px"
+    },
+    {
+     "prop": "bottom",
+     "before": "766.75px",
+     "after": "500.422px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "421|span|portal-sr-only|2.0.0.1.1.2.1.1.5.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "663.453px",
+     "after": "561.609px"
+    },
+    {
+     "prop": "bottom",
+     "before": "756.719px",
+     "after": "490.391px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "424|span|portal-sr-only|2.0.0.1.1.2.1.1.5.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "672.547px",
+     "after": "570.703px"
+    },
+    {
+     "prop": "bottom",
+     "before": "747.625px",
+     "after": "481.297px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "462|details|ledger-row|2.0.0.1.1.2.1.1.6",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "463|summary|ledger-row__summary|2.0.0.1.1.2.1.1.6.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "470|span|portal-sr-only|2.0.0.1.1.2.1.1.6.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "718.312px",
+     "after": "608.469px"
+    },
+    {
+     "prop": "bottom",
+     "before": "701.859px",
+     "after": "443.531px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "473|span|portal-sr-only|2.0.0.1.1.2.1.1.6.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "728.344px",
+     "after": "618.5px"
+    },
+    {
+     "prop": "bottom",
+     "before": "691.828px",
+     "after": "433.5px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "476|span|portal-sr-only|2.0.0.1.1.2.1.1.6.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "737.438px",
+     "after": "627.594px"
+    },
+    {
+     "prop": "bottom",
+     "before": "682.734px",
+     "after": "424.406px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "514|details|ledger-row|2.0.0.1.1.2.1.1.7",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  },
+  {
+   "key": "home@1440",
+   "el": "515|summary|ledger-row__summary|2.0.0.1.1.2.1.1.7.0",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "63.8906px",
+     "after": "55.8906px"
+    },
+    {
+     "prop": "padding-top",
+     "before": "10px",
+     "after": "6px"
+    },
+    {
+     "prop": "padding-bottom",
+     "before": "10px",
+     "after": "6px"
+    }
+   ],
+   "changedCount": 3
+  },
+  {
+   "key": "home@1440",
+   "el": "522|span|portal-sr-only|2.0.0.1.1.2.1.1.7.0.1.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "783.203px",
+     "after": "665.359px"
+    },
+    {
+     "prop": "bottom",
+     "before": "636.969px",
+     "after": "386.641px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "525|span|portal-sr-only|2.0.0.1.1.2.1.1.7.0.2.0",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "793.234px",
+     "after": "675.391px"
+    },
+    {
+     "prop": "bottom",
+     "before": "626.938px",
+     "after": "376.609px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "528|span|portal-sr-only|2.0.0.1.1.2.1.1.7.0.3.1",
+   "changed": [
+    {
+     "prop": "top",
+     "before": "802.328px",
+     "after": "684.484px"
+    },
+    {
+     "prop": "bottom",
+     "before": "617.844px",
+     "after": "367.516px"
+    }
+   ],
+   "changedCount": 2
+  },
+  {
+   "key": "home@1440",
+   "el": "566|details|ledger-row|2.0.0.1.1.2.1.1.8",
+   "changed": [
+    {
+     "prop": "height",
+     "before": "64.8906px",
+     "after": "56.8906px"
+    }
+   ],
+   "changedCount": 1
+  }
+ ],
+ "shotDiff": [
+  {
+   "file": "about-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 5136480
+  },
+  {
+   "file": "about-375.png",
+   "diffPixels": 0,
+   "totalPixels": 1986000
+  },
+  {
+   "file": "about-768.png",
+   "diffPixels": 0,
+   "totalPixels": 2598144
+  },
+  {
+   "file": "admin-login-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 1363680
+  },
+  {
+   "file": "admin-login-375.png",
+   "diffPixels": 0,
+   "totalPixels": 322125
+  },
+  {
+   "file": "admin-login-768.png",
+   "diffPixels": 0,
+   "totalPixels": 822528
+  },
+  {
+   "file": "feedback-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 1753920
+  },
+  {
+   "file": "feedback-375.png",
+   "diffPixels": 0,
+   "totalPixels": 630000
+  },
+  {
+   "file": "feedback-768.png",
+   "diffPixels": 0,
+   "totalPixels": 1068288
+  },
+  {
+   "file": "guide-article-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 3342240
+  },
+  {
+   "file": "guide-article-375.png",
+   "diffPixels": 0,
+   "totalPixels": 1054125
+  },
+  {
+   "file": "guide-article-768.png",
+   "diffPixels": 0,
+   "totalPixels": 1692672
+  },
+  {
+   "file": "guides-list-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 1296000
+  },
+  {
+   "file": "guides-list-375.png",
+   "diffPixels": 0,
+   "totalPixels": 411000
+  },
+  {
+   "file": "guides-list-768.png",
+   "diffPixels": 0,
+   "totalPixels": 786432
+  },
+  {
+   "file": "home-1440.png",
+   "size": [
+    [
+     1440,
+     1707
+    ],
+    [
+     1440,
+     1339
+    ]
+   ]
+  },
+  {
+   "file": "home-375.png",
+   "diffPixels": 0,
+   "totalPixels": 1049625
+  },
+  {
+   "file": "home-768.png",
+   "diffPixels": 0,
+   "totalPixels": 1583616
+  },
+  {
+   "file": "not-found-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 1494720
+  },
+  {
+   "file": "not-found-375.png",
+   "diffPixels": 0,
+   "totalPixels": 458250
+  },
+  {
+   "file": "not-found-768.png",
+   "diffPixels": 0,
+   "totalPixels": 786432
+  },
+  {
+   "file": "resource-detail-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 3847680
+  },
+  {
+   "file": "resource-detail-375.png",
+   "diffPixels": 0,
+   "totalPixels": 1164000
+  },
+  {
+   "file": "resource-detail-768.png",
+   "diffPixels": 0,
+   "totalPixels": 2172672
+  },
+  {
+   "file": "scenario-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 1877760
+  },
+  {
+   "file": "scenario-375.png",
+   "diffPixels": 0,
+   "totalPixels": 620250
+  },
+  {
+   "file": "scenario-768.png",
+   "diffPixels": 0,
+   "totalPixels": 995328
+  },
+  {
+   "file": "updates-1440.png",
+   "diffPixels": 0,
+   "totalPixels": 1342080
+  },
+  {
+   "file": "updates-375.png",
+   "diffPixels": 0,
+   "totalPixels": 417750
+  },
+  {
+   "file": "updates-768.png",
+   "diffPixels": 0,
+   "totalPixels": 786432
+  }
+ ]
+}

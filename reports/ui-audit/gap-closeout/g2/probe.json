@@ -1,0 +1,1717 @@
+{
+ "meta": {
+  "base": "http://127.0.0.1:4396",
+  "at": "2026-11-27T11:54:04.860Z",
+  "widths": [
+   375,
+   768,
+   1440
+  ],
+  "props": [
+   "display",
+   "position",
+   "top",
+   "right",
+   "bottom",
+   "left",
+   "float",
+   "clear",
+   "width",
+   "height",
+   "min-width",
+   "min-height",
+   "max-width",
+   "max-height",
+   "margin-top",
+   "margin-right",
+   "margin-bottom",
+   "margin-left",
+   "padding-top",
+   "padding-right",
+   "padding-bottom",
+   "padding-left",
+   "border-top-width",
+   "border-right-width",
+   "border-bottom-width",
+   "border-left-width",
+   "border-top-style",
+   "border-right-style",
+   "border-bottom-style",
+   "border-left-style",
+   "border-top-color",
+   "border-right-color",
+   "border-bottom-color",
+   "border-left-color",
+   "border-top-left-radius",
+   "border-top-right-radius",
+   "border-bottom-right-radius",
+   "border-bottom-left-radius",
+   "box-sizing",
+   "font-family",
+   "font-size",
+   "font-weight",
+   "font-style",
+   "line-height",
+   "letter-spacing",
+   "color",
+   "background-color",
+   "background-image",
+   "text-align",
+   "text-decoration-line",
+   "text-decoration-color",
+   "text-overflow",
+   "white-space",
+   "overflow-wrap",
+   "word-break",
+   "overflow-x",
+   "overflow-y",
+   "row-gap",
+   "column-gap",
+   "grid-template-columns",
+   "grid-template-rows",
+   "grid-column-start",
+   "grid-column-end",
+   "grid-row-start",
+   "grid-row-end",
+   "flex-direction",
+   "flex-wrap",
+   "flex-grow",
+   "flex-shrink",
+   "flex-basis",
+   "align-items",
+   "align-self",
+   "justify-content",
+   "order",
+   "z-index",
+   "opacity",
+   "visibility",
+   "outline-width",
+   "outline-style",
+   "outline-color",
+   "outline-offset",
+   "box-shadow",
+   "transform",
+   "transition-property",
+   "transition-duration",
+   "animation-name",
+   "animation-duration",
+   "list-style-type",
+   "list-style-position",
+   "vertical-align",
+   "object-fit",
+   "cursor",
+   "user-select",
+   "appearance",
+   "aspect-ratio",
+   "scroll-margin-top",
+   "isolation",
+   "filter",
+   "clip-path",
+   "contain"
+  ]
+ },
+ "pages": [
+  {
+   "key": "home",
+   "path": "/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/",
+   "status": "为学习，找到好工具 · 三匠资源站",
+   "pageHeight": 2799,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 10927
+    },
+    {
+     "url": "index.B9lEJecA.css",
+     "decoded": 22124,
+     "transfer": 22424
+    }
+   ],
+   "cssRawBytes": 32751,
+   "inlineStyleBytes": 4413,
+   "cssom": {
+    "total": 377,
+    "dead": 76,
+    "deadPct": 20.2,
+    "keyframesTotal": 2,
+    "keyframesDead": 2,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 49
+     },
+     {
+      "href": "(inline)",
+      "rules": 20,
+      "dead": 8
+     },
+     {
+      "href": "index.B9lEJecA.css",
+      "rules": 217,
+      "dead": 13
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   },
+   "home": {
+    "visibleRows": 11,
+    "fullyVisibleRows": 1,
+    "firstRowTop": 546,
+    "sponsors": [
+     {
+      "cls": "sponsor-slot sponsor-sidebar",
+      "height": 48,
+      "top": 130
+     },
+     {
+      "cls": "sponsor-slot sponsor-catalog",
+      "height": 188,
+      "top": 2016
+     }
+    ]
+   }
+  },
+  {
+   "key": "resource-detail",
+   "path": "/resources/zotero/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/resources/zotero/",
+   "status": "Zotero 文献管理 · 三匠资源站",
+   "pageHeight": 3104,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 23687
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 172,
+    "deadPct": 46.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 49
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 117
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "guides-list",
+   "path": "/guides/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/guides/",
+   "status": "使用指南 · 三匠资源站",
+   "pageHeight": 1096,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 249,
+    "deadPct": 67.1,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 192
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "guide-article",
+   "path": "/guides/writing-report-with-zotero/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/guides/writing-report-with-zotero/",
+   "status": "用 Zotero 完成一份课程报告的完整路径（含格式与引用检查） · 三匠资源站",
+   "pageHeight": 2811,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 222,
+    "deadPct": 59.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 165
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "scenario",
+   "path": "/scenarios/writing/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/scenarios/writing/",
+   "status": "写好一篇报告 · 三匠资源站",
+   "pageHeight": 1654,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 237,
+    "deadPct": 63.9,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 180
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "about",
+   "path": "/about/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/about/",
+   "status": "收录与核验说明 · 三匠资源站",
+   "pageHeight": 5296,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 198,
+    "deadPct": 53.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 141
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "updates",
+   "path": "/updates/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/updates/",
+   "status": "处理记录 · 三匠资源站",
+   "pageHeight": 1114,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 248,
+    "deadPct": 66.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 54
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 188
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "feedback",
+   "path": "/feedback/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/feedback/",
+   "status": "反馈与推荐 · 三匠资源站",
+   "pageHeight": 1680,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 215,
+    "deadPct": 58,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 42
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 167
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "not-found",
+   "path": "/this-page-does-not-exist-xyz/",
+   "width": 375,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "url": "/this-page-does-not-exist-xyz/",
+   "status": "没有找到这个页面 · 三匠资源站",
+   "pageHeight": 1222,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 239,
+    "deadPct": 64.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 54
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 179
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "admin-login",
+   "path": "/admin/login/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/admin/login/",
+   "status": "登录管理工作台 · 三匠资源站管理",
+   "pageHeight": 859,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "audit.EDi61jBJ.css",
+     "decoded": 14742,
+     "transfer": 15042
+    }
+   ],
+   "cssRawBytes": 14742,
+   "inlineStyleBytes": 303,
+   "cssom": {
+    "total": 170,
+    "dead": 103,
+    "deadPct": 60.6,
+    "keyframesTotal": 1,
+    "keyframesDead": 1,
+    "sheets": [
+     {
+      "href": "audit.EDi61jBJ.css",
+      "rules": 167,
+      "dead": 103
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     }
+    ]
+   }
+  },
+  {
+   "key": "home",
+   "path": "/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/",
+   "status": "为学习，找到好工具 · 三匠资源站",
+   "pageHeight": 2062,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 10927
+    },
+    {
+     "url": "index.B9lEJecA.css",
+     "decoded": 22124,
+     "transfer": 22424
+    }
+   ],
+   "cssRawBytes": 32751,
+   "inlineStyleBytes": 4413,
+   "cssom": {
+    "total": 377,
+    "dead": 76,
+    "deadPct": 20.2,
+    "keyframesTotal": 2,
+    "keyframesDead": 2,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 49
+     },
+     {
+      "href": "(inline)",
+      "rules": 20,
+      "dead": 8
+     },
+     {
+      "href": "index.B9lEJecA.css",
+      "rules": 217,
+      "dead": 13
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   },
+   "home": {
+    "visibleRows": 11,
+    "fullyVisibleRows": 5,
+    "firstRowTop": 546,
+    "sponsors": [
+     {
+      "cls": "sponsor-slot sponsor-sidebar",
+      "height": 48,
+      "top": 119
+     },
+     {
+      "cls": "sponsor-slot sponsor-catalog",
+      "height": 188,
+      "top": 1497
+     }
+    ]
+   }
+  },
+  {
+   "key": "resource-detail",
+   "path": "/resources/zotero/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/resources/zotero/",
+   "status": "Zotero 文献管理 · 三匠资源站",
+   "pageHeight": 2829,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 23687
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 172,
+    "deadPct": 46.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 49
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 117
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "guides-list",
+   "path": "/guides/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/guides/",
+   "status": "使用指南 · 三匠资源站",
+   "pageHeight": 1024,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 249,
+    "deadPct": 67.1,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 192
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "guide-article",
+   "path": "/guides/writing-report-with-zotero/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/guides/writing-report-with-zotero/",
+   "status": "用 Zotero 完成一份课程报告的完整路径（含格式与引用检查） · 三匠资源站",
+   "pageHeight": 2204,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 222,
+    "deadPct": 59.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 165
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "scenario",
+   "path": "/scenarios/writing/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/scenarios/writing/",
+   "status": "写好一篇报告 · 三匠资源站",
+   "pageHeight": 1296,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 237,
+    "deadPct": 63.9,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 180
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "about",
+   "path": "/about/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/about/",
+   "status": "收录与核验说明 · 三匠资源站",
+   "pageHeight": 3383,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 198,
+    "deadPct": 53.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 141
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "updates",
+   "path": "/updates/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/updates/",
+   "status": "处理记录 · 三匠资源站",
+   "pageHeight": 1024,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 248,
+    "deadPct": 66.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 54
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 188
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "feedback",
+   "path": "/feedback/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/feedback/",
+   "status": "反馈与推荐 · 三匠资源站",
+   "pageHeight": 1391,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 215,
+    "deadPct": 58,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 42
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 167
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "not-found",
+   "path": "/this-page-does-not-exist-xyz/",
+   "width": 768,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "url": "/this-page-does-not-exist-xyz/",
+   "status": "没有找到这个页面 · 三匠资源站",
+   "pageHeight": 1024,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 239,
+    "deadPct": 64.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 54
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 179
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "admin-login",
+   "path": "/admin/login/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/admin/login/",
+   "status": "登录管理工作台 · 三匠资源站管理",
+   "pageHeight": 1071,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "audit.EDi61jBJ.css",
+     "decoded": 14742,
+     "transfer": 15042
+    }
+   ],
+   "cssRawBytes": 14742,
+   "inlineStyleBytes": 303,
+   "cssom": {
+    "total": 170,
+    "dead": 103,
+    "deadPct": 60.6,
+    "keyframesTotal": 1,
+    "keyframesDead": 1,
+    "sheets": [
+     {
+      "href": "audit.EDi61jBJ.css",
+      "rules": 167,
+      "dead": 103
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     }
+    ]
+   }
+  },
+  {
+   "key": "home",
+   "path": "/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/",
+   "status": "为学习，找到好工具 · 三匠资源站",
+   "pageHeight": 1339,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 10927
+    },
+    {
+     "url": "index.B9lEJecA.css",
+     "decoded": 22124,
+     "transfer": 22424
+    }
+   ],
+   "cssRawBytes": 32751,
+   "inlineStyleBytes": 4413,
+   "cssom": {
+    "total": 377,
+    "dead": 76,
+    "deadPct": 20.2,
+    "keyframesTotal": 2,
+    "keyframesDead": 2,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 49
+     },
+     {
+      "href": "(inline)",
+      "rules": 20,
+      "dead": 8
+     },
+     {
+      "href": "index.B9lEJecA.css",
+      "rules": 217,
+      "dead": 13
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   },
+   "home": {
+    "visibleRows": 11,
+    "fullyVisibleRows": 9,
+    "firstRowTop": 376,
+    "sponsors": [
+     {
+      "cls": "sponsor-slot sponsor-sidebar",
+      "height": 227,
+      "top": 653
+     },
+     {
+      "cls": "sponsor-slot sponsor-catalog",
+      "height": 40,
+      "top": 1017
+     }
+    ]
+   }
+  },
+  {
+   "key": "resource-detail",
+   "path": "/resources/zotero/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/resources/zotero/",
+   "status": "Zotero 文献管理 · 三匠资源站",
+   "pageHeight": 2672,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 23687
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 172,
+    "deadPct": 46.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 49
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 117
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "guides-list",
+   "path": "/guides/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/guides/",
+   "status": "使用指南 · 三匠资源站",
+   "pageHeight": 900,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 249,
+    "deadPct": 67.1,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 192
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "guide-article",
+   "path": "/guides/writing-report-with-zotero/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/guides/writing-report-with-zotero/",
+   "status": "用 Zotero 完成一份课程报告的完整路径（含格式与引用检查） · 三匠资源站",
+   "pageHeight": 2321,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 222,
+    "deadPct": 59.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 165
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "scenario",
+   "path": "/scenarios/writing/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/scenarios/writing/",
+   "status": "写好一篇报告 · 三匠资源站",
+   "pageHeight": 1304,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 237,
+    "deadPct": 63.9,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 180
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "about",
+   "path": "/about/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/about/",
+   "status": "收录与核验说明 · 三匠资源站",
+   "pageHeight": 3567,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 198,
+    "deadPct": 53.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 51
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 141
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "updates",
+   "path": "/updates/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/updates/",
+   "status": "处理记录 · 三匠资源站",
+   "pageHeight": 932,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 248,
+    "deadPct": 66.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 54
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 188
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "feedback",
+   "path": "/feedback/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/feedback/",
+   "status": "反馈与推荐 · 三匠资源站",
+   "pageHeight": 1218,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 215,
+    "deadPct": 58,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 42
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 167
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "not-found",
+   "path": "/this-page-does-not-exist-xyz/",
+   "width": 1440,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "url": "/this-page-does-not-exist-xyz/",
+   "status": "没有找到这个页面 · 三匠资源站",
+   "pageHeight": 1038,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.B7PhRFCm.css",
+     "decoded": 10627,
+     "transfer": 0
+    },
+    {
+     "url": "_slug_.CN9DDS7Z.css",
+     "decoded": 23387,
+     "transfer": 0
+    }
+   ],
+   "cssRawBytes": 34014,
+   "inlineStyleBytes": 2793,
+   "cssom": {
+    "total": 371,
+    "dead": 239,
+    "deadPct": 64.4,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.B7PhRFCm.css",
+      "rules": 125,
+      "dead": 54
+     },
+     {
+      "href": "_slug_.CN9DDS7Z.css",
+      "rules": 228,
+      "dead": 179
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   }
+  },
+  {
+   "key": "admin-login",
+   "path": "/admin/login/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/admin/login/",
+   "status": "登录管理工作台 · 三匠资源站管理",
+   "pageHeight": 947,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "audit.EDi61jBJ.css",
+     "decoded": 14742,
+     "transfer": 15042
+    }
+   ],
+   "cssRawBytes": 14742,
+   "inlineStyleBytes": 303,
+   "cssom": {
+    "total": 170,
+    "dead": 103,
+    "deadPct": 60.6,
+    "keyframesTotal": 1,
+    "keyframesDead": 1,
+    "sheets": [
+     {
+      "href": "audit.EDi61jBJ.css",
+      "rules": 167,
+      "dead": 103
+     },
+     {
+      "href": "(inline)",
+      "rules": 3,
+      "dead": 0
+     }
+    ]
+   }
+  }
+ ]
+}

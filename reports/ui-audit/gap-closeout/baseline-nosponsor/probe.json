@@ -1,0 +1,292 @@
+{
+ "meta": {
+  "base": "http://127.0.0.1:4397",
+  "at": "2026-11-27T11:47:22.249Z",
+  "widths": [
+   375,
+   768,
+   1440
+  ],
+  "props": [
+   "display",
+   "position",
+   "top",
+   "right",
+   "bottom",
+   "left",
+   "float",
+   "clear",
+   "width",
+   "height",
+   "min-width",
+   "min-height",
+   "max-width",
+   "max-height",
+   "margin-top",
+   "margin-right",
+   "margin-bottom",
+   "margin-left",
+   "padding-top",
+   "padding-right",
+   "padding-bottom",
+   "padding-left",
+   "border-top-width",
+   "border-right-width",
+   "border-bottom-width",
+   "border-left-width",
+   "border-top-style",
+   "border-right-style",
+   "border-bottom-style",
+   "border-left-style",
+   "border-top-color",
+   "border-right-color",
+   "border-bottom-color",
+   "border-left-color",
+   "border-top-left-radius",
+   "border-top-right-radius",
+   "border-bottom-right-radius",
+   "border-bottom-left-radius",
+   "box-sizing",
+   "font-family",
+   "font-size",
+   "font-weight",
+   "font-style",
+   "line-height",
+   "letter-spacing",
+   "color",
+   "background-color",
+   "background-image",
+   "text-align",
+   "text-decoration-line",
+   "text-decoration-color",
+   "text-overflow",
+   "white-space",
+   "overflow-wrap",
+   "word-break",
+   "overflow-x",
+   "overflow-y",
+   "row-gap",
+   "column-gap",
+   "grid-template-columns",
+   "grid-template-rows",
+   "grid-column-start",
+   "grid-column-end",
+   "grid-row-start",
+   "grid-row-end",
+   "flex-direction",
+   "flex-wrap",
+   "flex-grow",
+   "flex-shrink",
+   "flex-basis",
+   "align-items",
+   "align-self",
+   "justify-content",
+   "order",
+   "z-index",
+   "opacity",
+   "visibility",
+   "outline-width",
+   "outline-style",
+   "outline-color",
+   "outline-offset",
+   "box-shadow",
+   "transform",
+   "transition-property",
+   "transition-duration",
+   "animation-name",
+   "animation-duration",
+   "list-style-type",
+   "list-style-position",
+   "vertical-align",
+   "object-fit",
+   "cursor",
+   "user-select",
+   "appearance",
+   "aspect-ratio",
+   "scroll-margin-top",
+   "isolation",
+   "filter",
+   "clip-path",
+   "contain"
+  ]
+ },
+ "pages": [
+  {
+   "key": "home",
+   "path": "/",
+   "width": 375,
+   "consoleErrors": [],
+   "url": "/",
+   "status": "为学习，找到好工具 · 三匠资源站",
+   "pageHeight": 2540,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.8y3f8z9u.css",
+     "decoded": 32388,
+     "transfer": 32688
+    },
+    {
+     "url": "index.DTSdHti8.css",
+     "decoded": 20958,
+     "transfer": 21258
+    }
+   ],
+   "cssRawBytes": 53346,
+   "inlineStyleBytes": 4413,
+   "cssom": {
+    "total": 671,
+    "dead": 401,
+    "deadPct": 59.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.8y3f8z9u.css",
+      "rules": 434,
+      "dead": 358
+     },
+     {
+      "href": "(inline)",
+      "rules": 20,
+      "dead": 17
+     },
+     {
+      "href": "index.DTSdHti8.css",
+      "rules": 202,
+      "dead": 20
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   },
+   "home": {
+    "visibleRows": 11,
+    "fullyVisibleRows": 2,
+    "firstRowTop": 490,
+    "sponsors": []
+   }
+  },
+  {
+   "key": "home",
+   "path": "/",
+   "width": 768,
+   "consoleErrors": [],
+   "url": "/",
+   "status": "为学习，找到好工具 · 三匠资源站",
+   "pageHeight": 1799,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.8y3f8z9u.css",
+     "decoded": 32388,
+     "transfer": 32688
+    },
+    {
+     "url": "index.DTSdHti8.css",
+     "decoded": 20958,
+     "transfer": 21258
+    }
+   ],
+   "cssRawBytes": 53346,
+   "inlineStyleBytes": 4413,
+   "cssom": {
+    "total": 671,
+    "dead": 401,
+    "deadPct": 59.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.8y3f8z9u.css",
+      "rules": 434,
+      "dead": 358
+     },
+     {
+      "href": "(inline)",
+      "rules": 20,
+      "dead": 17
+     },
+     {
+      "href": "index.DTSdHti8.css",
+      "rules": 202,
+      "dead": 20
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   },
+   "home": {
+    "visibleRows": 11,
+    "fullyVisibleRows": 6,
+    "firstRowTop": 486,
+    "sponsors": []
+   }
+  },
+  {
+   "key": "home",
+   "path": "/",
+   "width": 1440,
+   "consoleErrors": [],
+   "url": "/",
+   "status": "为学习，找到好工具 · 三匠资源站",
+   "pageHeight": 1505,
+   "overflow": -15,
+   "cssResources": [
+    {
+     "url": "about.8y3f8z9u.css",
+     "decoded": 32388,
+     "transfer": 32688
+    },
+    {
+     "url": "index.DTSdHti8.css",
+     "decoded": 20958,
+     "transfer": 21258
+    }
+   ],
+   "cssRawBytes": 53346,
+   "inlineStyleBytes": 4413,
+   "cssom": {
+    "total": 671,
+    "dead": 401,
+    "deadPct": 59.8,
+    "keyframesTotal": 3,
+    "keyframesDead": 3,
+    "sheets": [
+     {
+      "href": "about.8y3f8z9u.css",
+      "rules": 434,
+      "dead": 358
+     },
+     {
+      "href": "(inline)",
+      "rules": 20,
+      "dead": 17
+     },
+     {
+      "href": "index.DTSdHti8.css",
+      "rules": 202,
+      "dead": 20
+     },
+     {
+      "href": "(inline)",
+      "rules": 15,
+      "dead": 6
+     }
+    ]
+   },
+   "home": {
+    "visibleRows": 11,
+    "fullyVisibleRows": 7,
+    "firstRowTop": 442,
+    "sponsors": []
+   }
+  }
+ ]
+}

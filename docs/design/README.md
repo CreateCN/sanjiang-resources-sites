@@ -29,6 +29,7 @@
 | [第三阶段 · C 方案前端实现说明](ui-refresh/06-frontend-impl.md) | 落点清单、组件拆分、回滚方式、与设计文档的差异 |
 | [第二轮 R2 · 非目录页视觉系统](ui-refresh/07-r2-visual-system.md) | C+「一页一档」：页框/档头带/事实表规则、token 增量、组件状态矩阵、三档基线实测 |
 | [第四阶段 · 内页迁移实现说明](ui-refresh/08-inner-pages-impl.md) | `pages.css` + `PageHead` 的落点、状态矩阵、测试契约、回滚与 R2 实测（含与 07 规格的对齐结果） |
+| [G2/G5/G7 收口与 G4 决定](ui-refresh/09-gap-closeout.md) | 2026-11-27：页高双口径达标、依赖归零、site.css 剪枝 −25.6KB、Tab 14→7；G4 明确不做；内页死规则残留与手机既有回归如实记录 |
 | [最终验收实测](ui-refresh/README.md) | 375/768/1440 三档指标 + 四套测试门禁结果 |
 
 ### 产品化与复审记录
