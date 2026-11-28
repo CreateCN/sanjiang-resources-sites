@@ -29,3 +29,9 @@ public/images/optimized/
 /reports/ui-audit/r2/db-gate/
 /reports/ui-audit/r2/logs/
 /reports/ui-audit/r2/tmp/
+
+# G2/G5/G7 收口测量夹具库（seed-site.mjs + r2-guide-fixtures.mjs 可重建）
+/reports/ui-audit/gap-closeout/db/
+/reports/ui-audit/gap-closeout/db-nosponsor/
+/reports/ui-audit/gap-closeout/db-ci/
+/reports/ui-audit/gap-closeout/*.log
