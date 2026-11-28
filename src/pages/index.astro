@@ -58,12 +58,8 @@ const jsonLd = [
 <Layout title="为学习，找到好工具" jsonLd={jsonLd}>
   <div class="ledger" data-initial-featured={initialFeatured ? '' : undefined} data-resource-count={resources.length}>
     <div class="ledger-shell">
-      <LedgerRail
-        categories={railCategories}
-        total={resources.length}
-        sponsor={sidebarSponsor}
-      />
-
+      {/* G3（09-gap-closeout）：main 在 DOM 里先于侧栏，键盘第 7 站即到搜索；
+          视觉位置由 ledger.css 的显式 grid 定位还原（桌面左栏、手机顶部 chip 条）。 */}
       <div class="ledger-main">
         <FilterBar kinds={kinds} showCategoryJump={railCategories.length > 0} />
 
@@ -140,6 +136,12 @@ const jsonLd = [
           </section>
         </div>
       </div>
+
+      <LedgerRail
+        categories={railCategories}
+        total={resources.length}
+        sponsor={sidebarSponsor}
+      />
     </div>
   </div>
 </Layout>

@@ -58,6 +58,9 @@ html:not(.js-ready) [data-featured-strip] {
   height: calc(100vh - var(--portal-header-height));
   min-width: 0;
   padding: var(--s5) var(--s5) var(--s5);
+  /* G3：DOM 里侧栏在 main 之后，显式放回左列。 */
+  grid-column: 1;
+  grid-row: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-right: 1px solid var(--line);
@@ -165,6 +168,9 @@ html:not(.js-ready) [data-featured-strip] {
 /* ---------------- 工具条（吸顶） ---------------- */
 .ledger-main {
   min-width: 0;
+  /* G3：DOM 里 main 先于侧栏（键盘先到搜索），视觉位置用显式 grid 定位还原。 */
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .ledger-toolbar {
@@ -885,6 +891,13 @@ html:not(.js-ready) [data-featured-strip] {
     overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+    /* G3：单列时侧栏（chip 条）仍在视觉上排第一行。 */
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ledger-main {
+    grid-column: 1;
+    grid-row: 2;
   }
   .ledger-rail__label,
   .ledger-rail__note {
@@ -1253,5 +1266,79 @@ html:not(.js-ready) [data-featured-strip] {
   }
   .ledger-row__panelwrap {
     height: auto !important;
+  }
+}
+
+/* ---------------- G2 桌面页高预算（09-gap-closeout，2026-11-27） ----------------
+   双口径：12 项夹具 @1440×900，无赞助 ≤1300px、含赞助 ≤1400px。
+   只收紧 ≥1081 的垂直节奏；≤1080 的手机/平板保持 G1/G6 已验收数字，逐像素不变。
+   目录赞助位照移动侧栏先例压成单行紧凑条（作用域限 .ledger-catalog，后台预览不受影响）。 */
+@media (min-width: 1081px) {
+  .ledger-toolbar {
+    padding-block: 6px;
+  }
+  .ledger-body {
+    padding-block: 12px 20px;
+  }
+  .ledger-intro {
+    gap: var(--s2);
+    padding-bottom: var(--s2);
+  }
+  .ledger-intro h1 {
+    font-size: clamp(30px, 3vw, 34px);
+  }
+  .ledger-intro p {
+    line-height: 1.6;
+  }
+  .ledger-hints button {
+    padding-block: 4px;
+  }
+  .ledger-featured {
+    margin-bottom: var(--s3);
+    padding-block: 6px;
+  }
+  .ledger-catalog__header {
+    margin-bottom: var(--s1);
+  }
+  .ledger-thead {
+    padding-block: 6px;
+  }
+  .ledger-row__summary {
+    padding-block: 6px;
+  }
+  .ledger-footnote {
+    margin-top: var(--s2);
+  }
+  .ledger-catalog .sponsor-catalog {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px var(--s3);
+    margin: 0 0 var(--s3);
+    padding: 8px 12px;
+    border-left: 2px solid var(--accent-line);
+  }
+  .ledger-catalog .sponsor-catalog .sponsor-label {
+    grid-column: 1;
+  }
+  .ledger-catalog .sponsor-catalog .sponsor-title {
+    grid-column: 2;
+    margin-top: 0;
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ledger-catalog .sponsor-catalog .sponsor-body,
+  .ledger-catalog .sponsor-catalog .sponsor-byline,
+  .ledger-catalog .sponsor-catalog .sponsor-media {
+    display: none;
+  }
+  .ledger-catalog .sponsor-catalog .sponsor-link {
+    grid-column: 3;
+    margin-top: 0;
+    font-size: 12px;
+    white-space: nowrap;
   }
 }
