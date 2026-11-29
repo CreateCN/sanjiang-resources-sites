@@ -25,7 +25,7 @@ function fixture(prefix) {
 function insertReport(database, title) {
   const db = new DatabaseSync(database);
   try {
-    db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
+    db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL');
     db.prepare("INSERT INTO reports (kind,title,body,created_at) VALUES ('其他',?,?,?)")
       .run(title, `${title} 的反馈正文，长度足够。`, new Date().toISOString());
   } finally { db.close(); }
@@ -63,7 +63,7 @@ test('restore replaces a database that still has a stale WAL and does not replay
     // A crashed writer leaves commits in -wal without checkpointing the main file.
     const write = `import { DatabaseSync } from 'node:sqlite';
       const db = new DatabaseSync(process.env.DATABASE_PATH);
-      db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
+      db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL');
       db.prepare("INSERT INTO reports (kind,title,body,created_at) VALUES ('其他',?,?,?)")
         .run('after-backup-report', '备份之后的新反馈，长度足够。', new Date().toISOString());
       console.log('written');
@@ -111,7 +111,7 @@ test('restore refuses while another process holds the database open', async () =
   const child = spawn(process.execPath, ['--input-type=module', '-e', `
     import { DatabaseSync } from 'node:sqlite';
     const db = new DatabaseSync(process.env.DATABASE_PATH);
-    db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000');
+    db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL');
     db.prepare('SELECT 1').get();
     console.log('ready');
     setInterval(() => {}, 1000);

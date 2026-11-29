@@ -36,6 +36,26 @@ export class InitializationError extends Error {
   }
 }
 
+/**
+ * 多进程同时打开同一个新库时，WAL 切换与写事务可能立即返回 SQLITE_BUSY
+ * （busy handler 不覆盖所有 WAL 竞争场景，busy_timeout 也救不了）。
+ * 打开→迁移→初始化整条链路幂等：对 locked 错误做有限重试，后到者会看到
+ * 先到者提交的初始化标记，走 already-initialized 正常退出。
+ * 非 BUSY 错误（含 InitializationError）原样抛出，不重试。
+ */
+export function retryOnBusy<T>(operation: () => T, attempts = 6, baseDelayMs = 100): T {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return operation();
+    } catch (error) {
+      const busy = error instanceof Error && /database is locked|SQLITE_BUSY/i.test(error.message);
+      if (!busy || attempt >= attempts - 1) throw error;
+      const wait = new Int32Array(new SharedArrayBuffer(4));
+      Atomics.wait(wait, 0, 0, baseDelayMs * (attempt + 1));
+    }
+  }
+}
+
 /** 未配置默认 empty；非法值直接失败，不能静默当成空站。 */
 export function parseInitMode(raw: string | null | undefined): InitMode {
   const value = (raw ?? '').trim().toLowerCase();

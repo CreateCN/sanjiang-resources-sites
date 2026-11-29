@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { applyMigrations } from '../src/server/migrations.ts';
 import {
-  describeCounts, InitializationError, initializeDatabase, inspectInitialization, normalizeInstanceName, parseInitMode,
+  describeCounts, InitializationError, initializeDatabase, inspectInitialization, normalizeInstanceName, parseInitMode, retryOnBusy,
 } from '../src/server/initialization.ts';
 
 const USAGE = '用法：npm run site:init -- --mode empty|demo [--name "实例名称"] [--adopt]';
@@ -61,31 +61,36 @@ if (argumentError) {
   const db = new DatabaseSync(databasePath);
   try {
     chmodSync(databasePath, 0o600);
-    db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
-    applyMigrations(db);
-    const before = inspectInitialization(db);
-    if (before.state === 'initialized') {
-      if (before.mode && before.mode !== mode) {
-        fail(`实例已按 ${before.mode} 模式初始化，不自动转换；需要清库请自行备份后重建`);
+    // 整条链路幂等；WAL 竞争下可能立即 SQLITE_BUSY，有限重试（见 retryOnBusy）。
+    retryOnBusy(() => {
+      // busy_timeout 必须先于 journal_mode=WAL：切换 WAL 需要排他锁，
+      // 另一进程正在写时，未设 busy_timeout 的 WAL 切换会立即 SQLITE_BUSY（并发初始化竞争）。
+      db.exec('PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;');
+      applyMigrations(db);
+      const before = inspectInitialization(db);
+      if (before.state === 'initialized') {
+        if (before.mode && before.mode !== mode) {
+          fail(`实例已按 ${before.mode} 模式初始化，不自动转换；需要清库请自行备份后重建`);
+        } else {
+          console.log(JSON.stringify({ status: 'already-initialized', mode: before.mode ?? mode, name, written: false }));
+        }
+      } else if (before.state === 'legacy') {
+        console.log(JSON.stringify({ status: 'existing-legacy', mode: before.mode, written: false, message: '已有旧实例（seeded），只迁移，不写入' }));
+      } else if (before.state === 'anomalous' && !adopt) {
+        fail(`检测到业务数据但缺少初始化标记（${describeCounts(before.counts)}）。确认数据归属后可加 --adopt 显式接管；接管只补配置与标记，不写示例内容`);
       } else {
-        console.log(JSON.stringify({ status: 'already-initialized', mode: before.mode ?? mode, name, written: false }));
+        const result = initializeDatabase(db, { mode, name, adopt });
+        console.log(JSON.stringify({
+          status: result.written ? 'initialized' : 'already-initialized',
+          state: result.state,
+          mode: result.mode ?? mode,
+          name: result.name,
+          written: result.written,
+          counts: result.counts,
+          database: databasePath,
+        }));
       }
-    } else if (before.state === 'legacy') {
-      console.log(JSON.stringify({ status: 'existing-legacy', mode: before.mode, written: false, message: '已有旧实例（seeded），只迁移，不写入' }));
-    } else if (before.state === 'anomalous' && !adopt) {
-      fail(`检测到业务数据但缺少初始化标记（${describeCounts(before.counts)}）。确认数据归属后可加 --adopt 显式接管；接管只补配置与标记，不写示例内容`);
-    } else {
-      const result = initializeDatabase(db, { mode, name, adopt });
-      console.log(JSON.stringify({
-        status: result.written ? 'initialized' : 'already-initialized',
-        state: result.state,
-        mode: result.mode ?? mode,
-        name: result.name,
-        written: result.written,
-        counts: result.counts,
-        database: databasePath,
-      }));
-    }
+    });
   } catch (error) {
     if (error instanceof InitializationError) fail(error.message);
     else fail(error instanceof Error ? error.message : '初始化失败');
