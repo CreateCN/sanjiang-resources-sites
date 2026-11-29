@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# R06 素材矩阵：默认镜像缺席旧截图；兼容镜像含旧截图；旧库详情由 picture/srcset 降级为占位。
+# R06 素材矩阵：默认镜像缺席旧截图；兼容镜像含旧截图；旧库详情按 02 §5 不渲染图片槽位（无占位文字、无 404 引用）。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION="$(node -p "require('./package.json').version")"
@@ -62,7 +62,7 @@ grep -q '/images/zotero-interface.png' "$WORK/compat.html"
 grep -q 'srcset=' "$WORK/compat.html"
 docker stop -t 5 "$COMPAT_NAME" >/dev/null
 
-echo "== default image: old URL 404, detail uses placeholder =="
+echo "== default image: old URL 404, detail omits image slot =="
 DEFAULT_NAME="sj-assets-default-$$"
 CONTAINERS+=("$DEFAULT_NAME")
 docker run -d --name "$DEFAULT_NAME" "${USER_ARGS[@]}" -p "127.0.0.1:4562:4321" -v "$WORK/data:/app/data" \
@@ -70,8 +70,10 @@ docker run -d --name "$DEFAULT_NAME" "${USER_ARGS[@]}" -p "127.0.0.1:4562:4321" 
 wait_up "http://127.0.0.1:4562"
 [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4562/images/zotero-interface.png)" = "404" ]
 curl -fsS http://127.0.0.1:4562/resources/legacy-shot/ > "$WORK/default.html"
-grep -q '图片已下架或不可用' "$WORK/default.html"
+# 02 §5（59b60a2 起）：不可渲染图片不渲染槽位、不塞占位文字、不输出指向 404 的引用。
 ! grep -q '/images/zotero-interface.png' "$WORK/default.html"
 ! grep -q 'srcset=' "$WORK/default.html"
+! grep -q '<figure class="page-figure"' "$WORK/default.html"
+! grep -q 'class="media-missing"' "$WORK/default.html"
 
 echo "ASSET SMOKE PASS"
